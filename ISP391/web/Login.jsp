@@ -64,12 +64,13 @@
                                         <span toggle="#password-field" class="fa fa-fw fa-eye field-icon toggle-password"></span>
                                     </div>
                                     <div>
-                                        <img id="captchaImage" src="CaptchaServlet" alt="Captcha Image">
-                                        <button onclick="refreshCaptcha()">Refresh</button>
+                                        <img id="captchaImage" src="CaptchaServlet" alt="Captcha Image">                                        
+                                        <button class="btn btn-primary btn-lg" onclick="refreshCaptcha()">Refresh</button>
                                     </div>
-                                    <div>                          
+                                    
+                                    <div >                          
                                         <label for="userEnteredCaptcha">Verify Captcha:</label>
-                                        <input type="text" name="userEnteredCaptcha" id="userEnteredCaptcha" required>                                    
+                                        <input type="text" name="userEnteredCaptcha" id="userEnteredCaptcha" class="form-control" required>                                    
                                     </div>
                                     <p class ="text-danger">${mess1}</p>
                                     <div class="form-group">
