@@ -2,7 +2,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 <%@ page import="java.io.IOException" %>
-<%@ page import="controller.CaptchaGenerator" %>
+<%@ page import="controller.CaptchaServlet" %>
 <!doctype html>
 <html lang="en">
     <head>
@@ -105,7 +105,7 @@
                                             <a href="#">Forgot Password</a>
                                         </div>
                                     </div>
-                                    <p class="text-center">Have a count? <a data-toggle="tab" href="login">Sign In</a></p>                                    
+                                    <p class="text-center">Have a count? <a  href="Login.jsp">Sign In</a></p>                                    
                                 </form>
                             </div>
                         </div>

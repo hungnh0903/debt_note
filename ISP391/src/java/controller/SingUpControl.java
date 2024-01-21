@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.sql.Timestamp;
+import until.HashPass;
 
 /**
  *
@@ -52,10 +53,11 @@ public class SingUpControl extends HttpServlet {
                     String phone = request.getParameter("phone");
                     String email = request.getParameter("email");
                     Users user = daoSign.getUserName(userName);
+                    String hashedPassword = HashPass.toSHA1(password);
                     int isAdmin = 0;
                     Timestamp currentTimestamp = new Timestamp(System.currentTimeMillis());
                     if (user == null) {
-                        int n = daoSign.insertUsers(new Users(0, fullName, userName, password, address, phone,
+                        int n = daoSign.insertUsers(new Users(0, fullName, userName, hashedPassword, address, phone,
                                 email, isAdmin, currentTimestamp, null, userName, 0, null, " "));
 //                    System.out.println("Successful");
                         request.setAttribute("mess1", "Register successful");

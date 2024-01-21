@@ -28,6 +28,7 @@ import javax.mail.internet.MimeUtility;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.mail.MessagingException;
+import until.HashPass;
 
 /**
  *
@@ -140,10 +141,12 @@ public class ForgotPassword extends HttpServlet {
         // enter new password
         if (service.equals("newPassword")) {
             String newPassword = request.getParameter("password");
+
             Users user = (Users) mySession.getAttribute("user");
             RequestDispatcher dispatcher = null;
             if (newPassword != null) {
-                int n = dao.resetPassword(newPassword, user.getUid());
+                String newHashPassword = HashPass.toSHA1(newPassword);
+                int n = dao.resetPassword(newHashPassword, user.getUid());
                 if (n > 0) {
                     request.setAttribute("mess1", "Reset Success");
                     dispatcher = request.getRequestDispatcher("Login.jsp");

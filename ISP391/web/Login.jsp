@@ -84,11 +84,11 @@
                                             </label>
                                         </div>
                                         <div class="w-50 text-md-right">
-                                            <a href="#">Forgot Password</a>
+                                            <a href="ForgotPassword.jsp">Forgot Password</a>
                                         </div>
                                     </div>
                                 </form>
-                                <p class="text-center">Not a member? <a data-toggle="tab" href="#signup">Sign Up</a></p>
+                                <p class="text-center">Not a member? <a  href="SignUp.jsp">Sign Up</a></p>
                             </div>
                         </div>
                     </div>
