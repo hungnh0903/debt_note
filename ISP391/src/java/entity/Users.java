@@ -72,8 +72,6 @@ public class Users {
         this.userName = userName;
     }
 
-
-
     public String getPassword() {
         return password;
     }
