@@ -6,11 +6,10 @@ package dao;
 
 import entity.Users;
 import java.sql.PreparedStatement;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Timestamp;
-import java.util.Arrays;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -71,6 +70,55 @@ public class DAOUser {
       
 
         return null;
+    }
+    
+    public Users getUser(String sql){
+        Users user = null;
+        try {
+            Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,ResultSet.CONCUR_UPDATABLE);
+            ResultSet rs = state.executeQuery(sql);
+            
+            while (rs.next()) {
+                int userId = rs.getInt(1);
+                String fullName = rs.getString(2);
+                String userName = rs.getString(3);
+                String password = rs.getString(4);
+                String address = rs.getString(5);
+                String phone = rs.getString(6);
+                String email = rs.getString(7);
+                int isAdmin = rs.getInt(8);
+                Timestamp createdAt = rs.getTimestamp(9);
+                Timestamp updatedAt = rs.getTimestamp(10);
+                String createdBy = rs.getString(11);
+                int isDelete = rs.getInt(12);
+                Timestamp deletedAt = rs.getTimestamp(13);
+                String deletedBy= rs.getString(14);
+                
+                user = new Users(userId, fullName, userName, password, address, phone, email,
+                        isAdmin, createdAt, updatedAt, createdBy, isDelete, deletedAt, deletedBy);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return user;
+    }
+    
+    public int resetPassword(String newPassword, int userId){
+        int n = 0;
+        String sql = "UPDATE Users "
+                + "   SET password = '"+newPassword+"' "
+                + "   WHERE userId = "+userId ;
+        try {
+            Statement state = db.getConnection().createStatement();
+            n = state.executeUpdate(sql);
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally{
+            db.closeConnection();
+        }
+        return n;
     }
 
     public static void main(String[] args) {

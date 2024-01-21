@@ -61,7 +61,7 @@ public class DBContext {
 
         } catch (ClassNotFoundException | SQLException ex) {
             Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
-        } 
+        }
         //finally {
 //            if (conn != null) {
 //                try {
@@ -72,18 +72,19 @@ public class DBContext {
 //            }
 //        }
     }
+
     public void closeConnection() {
-    try {
-        if (conn != null && !conn.isClosed()) {
-            conn.close();
-            System.out.println("Connection closed");
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+                System.out.println("Connection closed");
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
         }
-    } catch (SQLException ex) {
-        Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
     }
-}
-    
-        public Connection getConnection() {
+
+    public Connection getConnection() {
         try {
             if (conn == null || conn.isClosed()) {
                 String connectionString = "jdbc:mysql://" + DB_HOST + ":" + DB_PORT + "/" + DB_NAME;
