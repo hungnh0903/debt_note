@@ -19,11 +19,11 @@ import java.util.logging.Logger;
  *
  * @author PC
  */
-public class DAO {
+public class DAOUser {
 
     private DBContext db;
 
-    public DAO() {
+    public DAOUser() {
         db = DBContext.getInstance();
     }
 
@@ -42,7 +42,7 @@ public class DAO {
                         rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14)));
             }
         } catch (SQLException ex) {
-            Logger.getLogger(DAO.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         }
         return vector;
     }
@@ -66,7 +66,7 @@ public class DAO {
             }
 
         } catch (SQLException ex) {
-            Logger.getLogger(DAO.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } 
       
 
@@ -74,7 +74,7 @@ public class DAO {
     }
 
     public static void main(String[] args) {
-        DAO dao = new DAO();
+        DAOUser dao = new DAOUser();
 //        Vector<Users> vector = dao.getUsers();
 //        for (Users o : vector) {
 //            System.out.println(o);

@@ -4,7 +4,7 @@
  */
 package controller;
 
-import dao.DAO;
+import dao.DAOUser;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -40,7 +40,7 @@ public class LoginControl extends HttpServlet {
         String userEnteredCaptcha = request.getParameter("userEnteredCaptcha");
         HttpSession mySession = request.getSession();
         String actualCaptcha = (String) mySession.getAttribute("captcha");
-        DAO dao = new DAO();
+        DAOUser dao = new DAOUser();
         Users a = dao.login(username, password);
         
         if (userEnteredCaptcha.equals(actualCaptcha)) {

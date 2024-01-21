@@ -2,7 +2,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ page import="jakarta.servlet.http.HttpSession" %>
 <%@ page import="java.io.IOException" %>
-<%@ page import="controller.CaptchaGenerator" %>
+<%@ page import="controller.CaptchaServlet" %>
 <!doctype html>
 <html lang="en">
     <head>
