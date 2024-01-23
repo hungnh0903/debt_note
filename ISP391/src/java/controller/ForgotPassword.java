@@ -42,6 +42,9 @@ public class ForgotPassword extends HttpServlet {
         String service = request.getParameter("service");
         DAOUser dao = new DAOUser();
         HttpSession mySession = request.getSession();
+        if (service.equals("changePassword")) {
+            response.sendRedirect("ForgotPassword.jsp");
+        }
         // reset password
         if (service.equals("forgotPassword")) {
             Random random = new Random();

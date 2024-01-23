@@ -31,7 +31,7 @@ public class LogoutControl extends HttpServlet {
             session.invalidate();
         }
 
-        response.sendRedirect("login.jsp");
+        response.sendRedirect("Login.jsp");
     } 
 
     

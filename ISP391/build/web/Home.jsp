@@ -38,8 +38,8 @@
 
                         <div id="dropdown-setting" class="dropdown-menu">
                             <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
-                            <a class="dropdown-item" href="#">Change Password</a>
-                            <a class="dropdown-item" href="#">Logout</a>
+                            <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
+                            <a class="dropdown-item" href="Logout">Logout</a>
                         </div>
                     </div>
                 </div>     

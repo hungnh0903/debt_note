@@ -92,7 +92,7 @@
                                     </div>
                                     <p class ="text-danger">${mess1}</p>
                                     <div class="form-group">
-                                        <button type="submit" class="form-control btn btn-primary rounded submit px-3" name="submit">Sign Up</button>
+                                        <button type="submit" class="form-control btn btn-primary rounded submit px-3" name="submit" value="submitInfo">Sign Up</button>
                                     </div>
                                     <div class="form-group d-md-flex">
                                         <div class="w-50 text-left">
@@ -100,9 +100,6 @@
                                                 <input type="checkbox" checked>
                                                 <span class="checkmark"></span>
                                             </label>
-                                        </div>
-                                        <div class="w-50 text-md-right">
-                                            <a href="#">Forgot Password</a>
                                         </div>
                                     </div>
                                     <p class="text-center">Have a count? <a  href="Login.jsp">Sign In</a></p>                                    
