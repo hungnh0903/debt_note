@@ -50,8 +50,8 @@ public class LoginControl extends HttpServlet {
             request.getRequestDispatcher("Login.jsp").forward(request, response);
         } else {
             HttpSession session = request.getSession();
-            session.setAttribute("acc", a);
-            response.sendRedirect("newhtml.html");
+            session.setAttribute("username", a);
+            response.sendRedirect("Home.jsp");
         }
         } else {
             // Captcha is incorrect, show an error message and generate a new captcha
