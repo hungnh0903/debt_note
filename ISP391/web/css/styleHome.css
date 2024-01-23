@@ -1,0 +1,256 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Jan 21, 2024, 4:09:18 PM
+    Author     : User
+*/
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+#header{
+    height: 60px;
+    background-color: #f5f5f5;
+}
+
+.container{
+    max-width: 100%; /* Tạo container có chiều rộng tối đa là 100% của viewport */
+}
+
+#logo a, #logo h4{
+    float:left;
+}
+
+#logo a img{
+    height: 60px;
+    width: auto;
+    margin-right: 0px;
+}
+
+#logo h4{
+    padding-left: 4px;
+    height: 60px;
+    line-height: 60px;
+    width: auto;
+    color: brown;
+}
+
+#search input, #search button{
+    float: left;
+    padding-top: 0px;
+}
+
+#search input{
+    width: 330px;
+    height: 40px;
+    color: #495057;
+    padding-left: 20px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    background: #f5f5f5;
+}
+
+#search button{
+    height: 40px;
+    font-size: 22px;
+    color: #FFF;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 9px;
+    background: green;
+    border: none;
+    border-radius: 0 10px 10px 0;
+}
+
+#user{
+    padding-top: 8px;
+    padding-left: 100px;
+}
+
+#user a{
+    padding-right: 20px; 
+}
+
+#box1{
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    border-radius: 100%;
+    transition: all 2s;
+    border: 3px solid grey;
+}
+
+#box1:hover{
+    cursor: pointer;
+    border: solid brown;
+    border-width: 6px;
+}
+
+#dropdown-menu{
+    right: 0; /* Sử dụng right: 0 để di chuyển sang bên trái */
+    left: auto; /* Đảm bảo left không còn áp dụng */
+}
+
+#menu{
+    margin: 20px;
+    background: #f5f5f5;
+}
+#menu-top{
+    height: 70px;
+    background-color: gainsboro;
+}
+
+#menu-top-left el1{
+    height: 15px;
+    line-height: 15px;
+}
+
+#el1 H3{
+    color: black;
+}
+
+#menu-top-left el2{
+    height: 5px;
+    line-height: 5px;
+}
+
+#menu-top-right{
+    padding-top: 5px;
+}
+
+#box2{
+    width: 40px;
+    height: 40px;
+    line-height: 20px;
+    border-radius: 10%;
+    transition: all 2s;
+    border: 3px solid;
+    background-color: #01d28e;
+}
+
+#box2:hover{
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+}
+
+#menu-top-right{
+    padding-top: 15px;
+    padding-left: 370px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.data-table .rt-odd {
+    background-color: #f2f2f2;
+}
+
+.data-table input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.data-table button {
+    padding: 8px 12px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.btn-info, .btn-outline-success, .btn-warning {
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn-info {
+    background-color: #4CAF50; /* Green */
+}
+
+.btn-outline-success {
+    background-color: white;
+    color: #4CAF50;
+    border: 1px solid #4CAF50;
+}
+
+.btn-warning {
+    background-color: #f1c40f; /* Yellow */
+}
+
+.pagination-bottom {
+    margin-top: 20px;
+}
+
+.-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.-previous, .-next {
+    flex: 1;
+}
+
+.-center {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.-pageJump {
+    margin-right: 10px;
+}
+
+.-pageSizeOptions select {
+    padding: 8px;
+}
+
+/* Responsive design for small screens */
+@media only screen and (max-width: 768px) {
+    .data-table th, .data-table td {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    .data-table button {
+        padding: 6px 10px;
+        margin-right: 2px;
+    }
+
+    .btn-info, .btn-outline-success, .btn-warning {
+        padding: 8px 16px;
+        font-size: 14px;
+        margin: 2px 1px;
+    }
+
+    .-pageSizeOptions select {
+        padding: 6px;
+    }
+}
