@@ -1,5 +1,7 @@
 <!doctype html>
-
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page import="jakarta.servlet.http.HttpSession" %>
 <html>
     <head>
         <meta charset='utf-8'>
@@ -22,7 +24,12 @@
                                 <path d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415"/>
                                 </svg>
                             </div>
-                            <h4 class="text-center mb-4">Password Reset</h4>
+                            <%
+                                    if(request.getAttribute("header")!=null)
+                                    {
+                                    out.print("<h4 class='text-center mb-4'>"+request.getAttribute("header")+"</h4>");
+                                    }
+                            %>
                         </div>
                         <div class="card border border-light-subtle rounded-4">
                             <div class="card-body p-3 p-md-4 p-xl-5">
@@ -43,7 +50,7 @@
                                         </div>
                                         <div class="col-12">
                                             <div class="d-grid">
-                                                <button class="btn btn-success btn-lg" type="submit">Reset</button>
+                                                <button class="btn btn-success btn-lg" type="submit" name="submit" value="submit">Reset</button>
                                             </div>
                                         </div>
                                     </div>

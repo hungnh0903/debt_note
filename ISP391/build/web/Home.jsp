@@ -9,6 +9,7 @@
     <head>
         <title>TODO supply a title</title>
         <link rel="stylesheet" href="./css/bootstrap.css" />
+        
         <link rel="stylesheet" href="./font/css/all.css" />
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
@@ -37,8 +38,8 @@
                         <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
 
                         <div id="dropdown-setting" class="dropdown-menu">
-                            <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
-                            <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
+                            <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
+                            <a class="dropdown-item" href="ForgotPassword?service=changePassword&submit=access">Change Password</a>
                             <a class="dropdown-item" href="Logout">Logout</a>
                         </div>
                     </div>

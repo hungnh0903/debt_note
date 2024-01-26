@@ -43,7 +43,34 @@ public class ForgotPassword extends HttpServlet {
         DAOUser dao = new DAOUser();
         HttpSession mySession = request.getSession();
         if (service.equals("changePassword")) {
-            response.sendRedirect("ForgotPassword.jsp");
+            String submit = request.getParameter("submit");
+            if (submit.equals("submit")) {
+                String newPassword = request.getParameter("password");
+                Users user = (Users) mySession.getAttribute("user");
+                RequestDispatcher dispatcher = null;
+                
+                if (newPassword != null) {
+                    String newHashPassword = HashPass.toSHA1(newPassword);
+                    int n = dao.resetPassword(newHashPassword, user.getUid());
+                    if (n > 0) {
+                        request.setAttribute("mess1", "Reset Success");
+                        dispatcher = request.getRequestDispatcher("Home.jsp");
+                    } else {
+                        request.setAttribute("mess1", "Reset Failed");
+                        dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
+                    }
+                    dispatcher.forward(request, response);
+                } else {
+                    request.setAttribute("mess1", "Reset failed because new password is null");
+                    dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
+                    dispatcher.forward(request, response);
+                }
+                
+            } else {
+                RequestDispatcher dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
+                request.setAttribute("header", "Change Password");
+                dispatcher.forward(request, response);
+            }
         }
         // reset password
         if (service.equals("forgotPassword")) {
@@ -130,7 +157,7 @@ public class ForgotPassword extends HttpServlet {
 
             if (value.equals(otp)) {
                 request.setAttribute("email", request.getParameter("email"));
-                request.setAttribute("status", "success");
+                request.setAttribute("header", "Reset Password");
                 dispatcher = request.getRequestDispatcher("NewPassword.jsp");
                 dispatcher.forward(request, response);
 
@@ -159,7 +186,7 @@ public class ForgotPassword extends HttpServlet {
                 }
                 dispatcher.forward(request, response);
             } else {
-                request.setAttribute("mess1", "reset Failed because new password is null");
+                request.setAttribute("mess1", "Reset failed because new password is null");
                 dispatcher = request.getRequestDispatcher("Login.jsp");
                 dispatcher.forward(request, response);
             }

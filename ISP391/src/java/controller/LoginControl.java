@@ -50,7 +50,7 @@ public class LoginControl extends HttpServlet {
             request.getRequestDispatcher("Login.jsp").forward(request, response);
         } else {
             HttpSession session = request.getSession();
-            session.setAttribute("username", a);
+            session.setAttribute("user", a);
             response.sendRedirect("Home.jsp");
         }
         } else {
