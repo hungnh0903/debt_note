@@ -1,0 +1,112 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dao;
+
+import entity.Users;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.util.Vector;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ *
+ * @author PC
+ */
+public class DAOAdmin {
+
+    private DBContext db;
+
+    public DAOAdmin() {
+        db = DBContext.getInstance();
+    }
+
+    public Vector<Users> viewUsers() {
+        Vector<Users> vector = new Vector<>();
+        try {
+
+            String sql = "select * from Users";
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                vector.add(new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14)));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return vector;
+    }
+
+    public int updateAdmin(String fullname, String userName, String pass, String address, String phone, String email, int isAdmin) {
+        int n = 0;
+        String sql = "UPDATE Users "
+                + "SET fullName = '" + fullname + "', "
+                + "password = '" + pass + "', "
+                + "address = '" + address + "', "
+                + "phone = '" + phone + "', "
+                + "email = '" + email + "', "
+                + "isAdmin = '" + isAdmin + "' "
+                + "WHERE userName = '" + userName + "'";
+        try {
+            Statement state = db.getConnection().createStatement();
+            n = state.executeUpdate(sql);
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+
+    public void updateIsDeleteAndDeleteBy(String userName) {
+        String sql = "UPDATE Users SET isDelete = 1, deletedBy = 'Admin' WHERE userName = ?";
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, userName);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+    }
+
+    public Vector<Users> searchUser(String user) {
+        Vector<Users> vector = new Vector<>();
+        try {
+            String sql = "select * from Users "
+                    + "where `userName` like ?";
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, "%" + user + "%");
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                vector.add(new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14)));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return vector;
+    }
+
+    public static void main(String[] args) {
+        DAOAdmin dao = new DAOAdmin();
+        dao.updateIsDeleteAndDeleteBy("");
+    }
+}
