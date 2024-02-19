@@ -48,6 +48,17 @@ public class Dept {
         this.deleteBy = deleteBy;
         this.description = description;
     }
+    
+    public Dept(int deptId, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
+        this.deptId = deptId;
+        this.partnerName = partnerName;
+        this.partnerAddress = partnerAddress;
+        this.partnerPhone = partnerPhone;
+        this.partnerEmail = partnerEmail;
+        this.totalAmount = totalAmount;
+        this.createdDate = createdDate;
+        
+    }
 
 
 
