@@ -49,9 +49,9 @@ public class DaoSignUp extends DAOUser {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-//        finally {
-//            db.closeConnection();
-//        }
+        finally {
+            db.closeConnection();
+        }
         System.out.println(sql);
         return n;
     }
@@ -71,9 +71,9 @@ public class DaoSignUp extends DAOUser {
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
-//        finally {
-//            db.closeConnection();
-//        }
+        finally {
+            db.closeConnection();
+        }
         return vector;
     }
 
