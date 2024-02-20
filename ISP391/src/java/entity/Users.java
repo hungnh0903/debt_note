@@ -31,6 +31,9 @@ public class Users {
     public Users() {
     }
 
+    public Users(int uid) {
+        this.uid = uid;
+    }
     public Users(int uid, String fullName, String userName, String password, String address, String phone, String email, int isAdmin, Timestamp createdDate, Timestamp updateAt, String createBy, int isDelete, Timestamp deleteAt, String deleteBy) {
         this.uid = uid;
         this.fullName = fullName;

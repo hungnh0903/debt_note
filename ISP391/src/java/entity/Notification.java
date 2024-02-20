@@ -11,6 +11,7 @@ import java.sql.Timestamp;
  * @author PC
  */
 public class Notification {
+
     private int messId;
     private String messType;
     private int senderId;
@@ -23,6 +24,10 @@ public class Notification {
     public Notification() {
     }
 
+    public Notification(int messId) {
+        this.messId = messId;
+    }
+
     public Notification(int messId, String messType, int senderId, String messContent, Timestamp createdDate, int isDelete, Timestamp deleteAt, String deleteBy) {
         this.messId = messId;
         this.messType = messType;
@@ -33,7 +38,6 @@ public class Notification {
         this.deleteAt = deleteAt;
         this.deleteBy = deleteBy;
     }
-
 
     public int getMessId() {
         return messId;
@@ -103,6 +107,5 @@ public class Notification {
     public String toString() {
         return "Notifications{" + "messId=" + messId + ", messType=" + messType + ", senderId=" + senderId + ", messContent=" + messContent + ", createdDate=" + createdDate + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + '}';
     }
-    
-    
+
 }
