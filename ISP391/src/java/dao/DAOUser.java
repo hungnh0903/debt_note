@@ -42,6 +42,8 @@ public class DAOUser {
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
         }
         return vector;
     }
@@ -66,9 +68,9 @@ public class DAOUser {
 
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
-        } 
-      
-
+        } finally {
+            db.closeConnection();
+        }       
         return null;
     }
     

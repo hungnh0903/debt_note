@@ -32,16 +32,21 @@
         <div class="container">
             <div class="table-wrapper">
                 <div class="table-title">
-                    <div class="row">
+                    <div class="home-button">
+                        <a href="Home.jsp" title="Home" >
+                            <i class="fa fa-home"></i>
+                        </a>
+                        </div>
+                    <div class="row">                        
                         <div class="col-sm-6">
                             <h2>Admin <b>Control</b></h2>
                         </div>
                         <div class="search-container">
                             <form action="SearchAdmin" method="post" class="form-inline my-2 my-lg-0">
-                            <div id="search" class="col-lg-6 col-md-6 col-sm-12">
-                        <input value="${keep}" placeholder="Tìm kiếm" type="text" name="search" style="background-color: #000000"/>
-                        <button type="submit" name="submit"><i class="fa fa-search"></i></button>
-                    </div>
+                                <div id="search" class="col-lg-6 col-md-6 col-sm-12">
+                                    <input value="${keep}" placeholder="Tìm kiếm" type="text" name="search" style="background-color: #000000"/>
+                                    <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+                                </div>
                             </form>
                         </div>
                         <!--                        <div class="col-sm-6">
@@ -159,7 +164,12 @@
                             </div>
                             <div class="form-group">
                                 <label>isAdmin</label>
-                                <input name="isAdmin" type="text" class="form-control"  required>
+                                <div class="switch-container">
+                                    <input type="checkbox" name="isAdmin" class="switch-checkbox" id="isAdminCheckbox" >
+                                    <label for="isAdminCheckbox" class="switch-label">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
                             </div>
 
                         </div>
@@ -194,14 +204,24 @@
                     $('input[name="address"]').val(address);
                     $('input[name="phone"]').val(phone);
                     $('input[name="email"]').val(email);
-                    $('input[name="isAdmin"]').val(isAdmin);
+                    if (isAdmin === 1) {
+                        $('#isAdminCheckbox').prop('checked', true);
+                    } else {
+                        $('#isAdminCheckbox').prop('checked', false);
+                    }
 
                     // Hiển thị modal
                     $('#editEmployeeModal').modal('show');
                 });
             });
         </script>
-
-
+        <script>
+            $(document).ready(function () {
+                $('.switch-checkbox').change(function () {
+                    var isChecked = $(this).prop('checked');
+                    $('input[name="isAdmin"]').val(isChecked ? 1 : 0);
+                });
+            });
+        </script>
     </body>
 </html>
