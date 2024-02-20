@@ -27,6 +27,7 @@
                 font-weight: bold;
             }
         </style>
+        <script src="javascript.js"></script>
 
     </head>
     <body>

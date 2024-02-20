@@ -1,9 +1,10 @@
-<%-- 
++<%-- 
     Document   : Home
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
---%>
+---%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
 <!DOCTYPE html>
 <html>
     <head>
@@ -31,15 +32,35 @@
                         <input placeholder="Tìm kiếm" type="text" name="search" style="background-color: #ffffff"/>
                         <button type="submit" name="submit"><i class="fa fa-search"></i></button>
                     </div>
+                    <div class="col-lg-2 col-md-2 col-sm-12 user_message">
+                        <div id="user" >     
 
-                    <div id="user" class="col-lg-2 col-md-2 col-sm-12">  
-                        <a href="url"><i class="fas fa-bell"></i></a>
-                        <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
+                            <button id="bell box1" data-toggle="dropdown" aria-expanded="false" ><i style="color: brown" class="fa fa-bell"></i></button>
 
-                        <div id="dropdown-setting" class="dropdown-menu">
-                            <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
-                            <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
-                            <a class="dropdown-item" href="Logout">Logout</a>
+                            <div id="dropdown-setting" class="dropdown-menu">
+
+                                <%
+                                ResultSet rs = (ResultSet)request.getAttribute("rs");
+                                if (rs != null) {
+                                while (rs.next()) {
+                                %>
+                                <a class="dropdown-item" href="#">
+                                    <p><%=rs.getString("messageType")%></p>
+                                    <p><strong><%=rs.getString("userName")%></strong><%=rs.getString("messageContent")%></p>
+                                    <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>">Delete</a>
+                                </a>
+                                <%}}%>
+
+                            </div>
+
+                        </div>
+                        <div id="user" >     
+                            <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
+                            <div id="dropdown-setting" class="dropdown-menu">
+                                <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
+                                <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
+                                <a class="dropdown-item" href="Logout">Logout</a>
+                            </div>
                         </div>
                     </div>
                 </div>     

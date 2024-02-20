@@ -131,7 +131,7 @@ public class SingUpControl extends HttpServlet {
                     }else {
                         st = "Unsuccessful! Sign up again please";
                         request.setAttribute("mess1", st);
-                        response.sendRedirect("/SignUp.jsp");
+                        response.sendRedirect("SignUp.jsp");
                     }
                     
                 }
