@@ -45,7 +45,7 @@ public class DAODebt {
         return n;
     }
 
-    public ArrayList payingDebt(int index, int userID) {
+    public ArrayList pagingDebt(int index, int userID) {
         ArrayList<Dept> list = new ArrayList();
         String query = "SELECT * FROM Debts "
                 + " WHERE userID = " + userID
@@ -122,7 +122,7 @@ public class DAODebt {
         DAODebt dao = new DAODebt();
         int n = dao.totalDebt(3);
         System.out.println(n);
-//        ArrayList<Dept> list = dao.payingDebt(3);
+//        ArrayList<Dept> list = dao.pagingDebt(3);
 //        for (Dept dept : list) {
 //            System.out.println(dept);
 //        }

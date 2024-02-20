@@ -61,7 +61,7 @@ public class LoginControl extends HttpServlet {
                 }
                 HttpSession session = request.getSession();
                 session.setAttribute("user", a);
-                ArrayList<Dept> list = daoDebt.payingDebt(1,a.getUid());
+                ArrayList<Dept> list = daoDebt.pagingDebt(1,a.getUid());
                 request.setAttribute("index", 1);
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);

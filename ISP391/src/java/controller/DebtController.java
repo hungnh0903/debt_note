@@ -32,7 +32,7 @@ public class DebtController extends HttpServlet {
         String service = request.getParameter("service");
         HttpSession session = request.getSession();
         Users user = (Users) session.getAttribute("user");
-        if (service.equals("paying")) {
+        if (service.equals("paging")) {
             int index = Integer.parseInt(request.getParameter("index"));
             // get total page
             DAODebt dao = new DAODebt();
@@ -41,7 +41,7 @@ public class DebtController extends HttpServlet {
             if (count % 3 != 0) {
                 endPage++;
             }
-            ArrayList<Dept> list = daoDebt.payingDebt(index, user.getUid());
+            ArrayList<Dept> list = daoDebt.pagingDebt(index, user.getUid());
             request.setAttribute("index", index);
             request.setAttribute("list", list);
             request.setAttribute("endPage", endPage);
@@ -58,7 +58,7 @@ public class DebtController extends HttpServlet {
                 if (count % 3 != 0) {
                     endPage++;
                 }
-                ArrayList<Dept> list = daoDebt.payingDebt(1, user.getUid());
+                ArrayList<Dept> list = daoDebt.pagingDebt(1, user.getUid());
                 request.setAttribute("index", 1);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
@@ -106,7 +106,7 @@ public class DebtController extends HttpServlet {
                         request.setAttribute("mess1", "Wrong information create new debt again!");
                         request.getRequestDispatcher("AddDebt.jsp").forward(request, response);
                     } else {
-                        ArrayList<Dept> list = daoDebt.payingDebt(1, user.getUid());
+                        ArrayList<Dept> list = daoDebt.pagingDebt(1, user.getUid());
                         request.setAttribute("index", 1);
                         request.setAttribute("endPage", endPage);
                         request.setAttribute("list", list);
@@ -114,7 +114,7 @@ public class DebtController extends HttpServlet {
                         request.getRequestDispatcher("Home.jsp").forward(request, response);
                     }
                 } else {
-                    ArrayList<Dept> list = daoDebt.payingDebt(1, user.getUid());
+                    ArrayList<Dept> list = daoDebt.pagingDebt(1, user.getUid());
                     request.setAttribute("index", 1);
                     request.setAttribute("endPage", endPage);
                     request.setAttribute("list", list);
