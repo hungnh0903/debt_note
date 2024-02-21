@@ -45,9 +45,22 @@
                                 while (rs.next()) {
                                 %>
                                 <a class="dropdown-item" href="#">
-                                    <p><%=rs.getString("messageType")%></p>
-                                    <p><strong><%=rs.getString("userName")%></strong><%=rs.getString("messageContent")%></p>
-                                    <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>">Delete</a>
+                                    <div class="notification-list">
+
+                                        <div class="notification-list_content">
+                                            <div class="notification-list_img">
+                                                <img src="https://i.imgur.com/CtAQDCP.jpg">
+                                            </div>
+                                            <div class="notification-list_detail">
+                                                <p><b><%=rs.getString("userName")%></b> reacted to your post</p>
+                                                <p class="text-muted"><%=rs.getString("messageContent")%></p>
+                                                <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
+                                            </div>
+                                        </div>
+                                        <div class="notification-list_feature-img">
+                                            <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>">Delete</a>
+                                        </div>
+                                    </div>
                                 </a>
                                 <%}}%>
 
