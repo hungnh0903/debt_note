@@ -127,6 +127,18 @@ public class DAOMessage {
             return listMess.get(0);
         }
     }
+    
+    public Notification findBySender_Mess (int senderID, String messContent) {
+        String sql = "SELECT * FROM IS1704_ISP391_G2_1.Notifications "
+                + "WHERE senderID = "+ senderID +
+                " AND messageContent = '"+ messContent +"'";
+        Vector<Notification> listMess = getAll(sql);
+        if (listMess.isEmpty()) {
+            return null;
+        } else {
+            return listMess.get(0);
+        }
+    }
 
     public ResultSet getMessages(String sql) {
         try {

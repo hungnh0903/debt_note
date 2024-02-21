@@ -1,0 +1,135 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Feb 21, 2024, 3:43:58 AM
+    Author     : QUYNH TRANG
+*/
+
+
+.home::before {
+    content: "";
+    height: 100%;
+    width: 100%;
+    background-color: rgba(204, 204, 204, 0.3);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease-out;
+    position: absolute;
+}
+
+.home.show::before {
+    opacity: 1;
+    pointer-events: auto;
+
+}
+
+.form_container {
+    position: absolute;
+    max-width: 320px;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 101;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: #005cbf;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease-out;
+}
+
+.home.show .form_container {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+
+.form_close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #000;
+    font-size: 22px;
+    opacity: 0.7;   
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+.dropdown-item .btn-crtnotice{
+    float: inline-end;
+} 
+.dropdown-item .p-crtnotice {
+    opacity: 0;
+    
+}
+.dropdown-item:hover .p-crtnotice  {
+    opacity: 1;
+    
+}
+.form_container h2 {
+    font-size: 20px;
+    color: black;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.input_box {
+    position: relative;
+    margin-top: 30px;
+    width: 100%;
+    height: 40%;
+    border: #7abaff;
+}
+
+.input_box input {
+    height: 100%;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 0 30px;
+    color: #343a40;
+    transform: all 0.2s ease;
+    border-bottom: 1.5px solid #ffffff
+}
+
+.input_box input:focus {
+    border-color: #7abaff;
+}
+
+.input_box i {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%);
+    font-size: 20px;
+    color: #cccccc;
+}
+
+.form_container .button {
+    background: #01d28e;
+    margin-top: 30px;
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 10px;
+}
+
+.send_notice {
+    width: 100px;
+    height: 30px;
+    padding: 0px;
+    text-align: center;
+    transform: translateX(80%);
+    margin: 20px 0px 10px 0px;
+    justify-content: center;
+    align-content: center;
+    color: #003399;
+    border-color: #FFF;
+}

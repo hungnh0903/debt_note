@@ -5,12 +5,16 @@
         <group>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/dao/DaoSignUp.java</file>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/dao/DAOMessage.java</file>
-            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/controller/MessControl.java</file>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/css/styleHome.css</file>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/Home.jsp</file>
-            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/controller/LoginControl.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/Login.jsp</file>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/entity/User_Notification.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/InsertNotification.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/entity/Notification.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/script.js</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/controller/MessControl.java</file>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/entity/Users.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/stylemess.css</file>
             <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/dao/DaoReciever.java</file>
         </group>
     </open-files>

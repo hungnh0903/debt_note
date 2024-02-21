@@ -42,7 +42,7 @@ public class LoginControl extends HttpServlet {
         HttpSession mySession = request.getSession();
         String actualCaptcha = (String) mySession.getAttribute("captcha");
         DAOUser dao = new DAOUser();
-        Users a = dao.login(username, HashPass.toSHA1(password));
+        Users a = dao.login (username, HashPass.toSHA1(password));
         
         if (userEnteredCaptcha.equals(actualCaptcha)) {
             if (a == null) {

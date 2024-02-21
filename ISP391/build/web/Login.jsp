@@ -54,7 +54,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <form action="login" class="signin-form">
+                                <form action="login" method="post" class="signin-form">
                                     <div class="form-group mt-3">
                                         <input name="user" type="text" class="form-control" required>
                                         <label class="form-control-placeholder" for="username">Username</label>

@@ -131,6 +131,17 @@ public class DAOUser {
             return user.get(0);
         }
     }
+    
+    public Users selectUserByUserName (String userName) {
+        String sql = "SELECT * FROM IS1704_ISP391_G2_1.Users WHERE userName = '" + userName + "'";
+        DaoSignUp daoSignUp = new DaoSignUp();
+        Vector<Users> user = daoSignUp.getUsersInfo(sql);
+        if (user.isEmpty()) {
+            return null;
+        } else {
+            return user.get(0);
+        }
+    }
 
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();

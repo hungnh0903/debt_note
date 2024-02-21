@@ -118,9 +118,7 @@ public class DaoReciever {
         DAOMessage daoMess = new DAOMessage();
         Users user = new Users();
 
-        n = dao.insertReciever(new User_Notification(0, daoUser.selectUserByUserId(3), daoMess.selectById(1)));
-        
-//        dao.deleteNotification(19, 5);
+        dao.deleteNotification(19, 5);
         //        Vector<User_Notification> vector = dao.getRecieverAll("SELECT * FROM IS1704_ISP391_G2_1.User_notifications");
         //        if (vector != null & !vector.isEmpty()) {
         //            for (User_Notification user_Notification : vector) {
