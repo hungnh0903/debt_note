@@ -4,7 +4,7 @@
  */
 package controller;
 
-import entity.Dept;
+import entity.Debt;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -34,14 +34,25 @@ public class DebtController extends HttpServlet {
         Users user = (Users) session.getAttribute("user");
         if (service.equals("paging")) {
             int index = Integer.parseInt(request.getParameter("index"));
-            // get total page
-            DAODebt dao = new DAODebt();
-            int count = dao.totalDebt(user.getUid());
-            int endPage = count / 3;
-            if (count % 3 != 0) {
-                endPage++;
+            String keyword = request.getParameter("keyword");
+            ArrayList<Debt> list = new ArrayList<>();
+            int count, endPage;
+            if (keyword.isEmpty()) {
+                count = daoDebt.totalDebt(user.getUid());
+                endPage = count / 3;
+                if (count % 3 != 0) {
+                    endPage++;
+                    list = daoDebt.pagingDebt(index, user.getUid());
+                }
+            } else {
+                count = daoDebt.totalDebtSearch(user.getUid(), keyword);
+                endPage = count / 3;
+                if (count % 3 != 0) {
+                    endPage++;
+                }
+                list = daoDebt.search(index, user.getUid(), keyword);
             }
-            ArrayList<Dept> list = daoDebt.pagingDebt(index, user.getUid());
+            request.setAttribute("keyword", keyword);
             request.setAttribute("index", index);
             request.setAttribute("list", list);
             request.setAttribute("endPage", endPage);
@@ -58,7 +69,7 @@ public class DebtController extends HttpServlet {
                 if (count % 3 != 0) {
                     endPage++;
                 }
-                ArrayList<Dept> list = daoDebt.pagingDebt(1, user.getUid());
+                ArrayList<Debt> list = daoDebt.pagingDebt(1, user.getUid());
                 request.setAttribute("index", 1);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
@@ -98,7 +109,7 @@ public class DebtController extends HttpServlet {
                 boolean isEmailValid = email.isEmpty() || email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$");
 
                 if (isPhoneValid && isEmailValid) {
-                    Dept debt = new Dept(0, user.getUid(), partName, partnerType, address, phone, email,
+                    Debt debt = new Debt(0, user.getUid(), partName, partnerType, address, phone, email,
                             amount, createdDate, user.getUserName(), 0, null, null, description, timestampDueDate);
                     int n = daoDebt.addDebt(debt);
 
@@ -106,7 +117,7 @@ public class DebtController extends HttpServlet {
                         request.setAttribute("mess1", "Wrong information create new debt again!");
                         request.getRequestDispatcher("AddDebt.jsp").forward(request, response);
                     } else {
-                        ArrayList<Dept> list = daoDebt.pagingDebt(1, user.getUid());
+                        ArrayList<Debt> list = daoDebt.pagingDebt(1, user.getUid());
                         request.setAttribute("index", 1);
                         request.setAttribute("endPage", endPage);
                         request.setAttribute("list", list);
@@ -114,7 +125,7 @@ public class DebtController extends HttpServlet {
                         request.getRequestDispatcher("Home.jsp").forward(request, response);
                     }
                 } else {
-                    ArrayList<Dept> list = daoDebt.pagingDebt(1, user.getUid());
+                    ArrayList<Debt> list = daoDebt.pagingDebt(1, user.getUid());
                     request.setAttribute("index", 1);
                     request.setAttribute("endPage", endPage);
                     request.setAttribute("list", list);

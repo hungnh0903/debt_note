@@ -10,7 +10,7 @@ import java.sql.Timestamp;
  *
  * @author PC
  */
-public class Dept_Repayment {
+public class Debt_Repayment {
     
     private int deptRepayId;
     private int deptId;
@@ -22,10 +22,10 @@ public class Dept_Repayment {
     private String deleteBy;
     private Timestamp deleteAt;
 
-    public Dept_Repayment() {
+    public Debt_Repayment() {
     }
 
-    public Dept_Repayment(int deptRepayId, int deptId, double amount, String desciption, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt) {
+    public Debt_Repayment(int deptRepayId, int deptId, double amount, String desciption, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;

@@ -94,8 +94,10 @@
                     </div>
 
                     <div id="search" class="col-lg-6 col-md-6 col-sm-12">
-                        <input placeholder="Tìm kiếm" type="text" name="search" style="background-color: #ffffff"/>
+                        <form action="search" method="get">
+                            <input placeholder="Tìm kiếm" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
                         <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+                        </form>
                     </div>
 
                     <div id="user" class="col-lg-2 col-md-2 col-sm-12">  
@@ -204,21 +206,21 @@
                             <div class="-pagination">
                                 <ul class="pagination-list">
                                     <li class="page-item">
-                                        <a href="DebtController?index=<%=preIndex%>&service=paging" class="page-link">Previous</a>
+                                        <a href="DebtController?index=<%=preIndex%>&service=paging&keyword=${keyword}" class="page-link">Previous</a>
                                     </li>
 
                                     <div class="-center">
                                         <ul class="pagination-list">
                                             <c:forEach begin="1" end="${endPage}" var="i">
                                                 <li class="page-item">
-                                                    <a href="DebtController?index=${i}&service=paging" class="page-link">${i}</a>
+                                                    <a href="DebtController?index=${i}&service=paging&keyword=${keyword}" class="page-link">${i}</a>
                                                 </li>
                                             </c:forEach>
                                         </ul>
                                     </div>
 
                                     <li class="page-item">
-                                        <a href="DebtController?index=<%=nextIndex%>&service=paging" class="page-link">Next</a>
+                                        <a href="DebtController?index=<%=nextIndex%>&service=paging&keyword=${keyword}" class="page-link">Next</a>
                                     </li>
                                 </ul>
                             </div>
@@ -307,7 +309,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a href="DebtController?service=paying&index=1"><button type="button" class="btn btn-secondary">Close</button></a>
+                            <a href="DebtController?service=paging&index=1"><button type="button" class="btn btn-secondary">Close</button></a>
                         </div>
                     </div>
                 </div>

@@ -6,7 +6,7 @@ package controller;
 
 import dao.DAODebt;
 import dao.DAOUser;
-import entity.Dept;
+import entity.Debt;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -61,7 +61,7 @@ public class LoginControl extends HttpServlet {
                 }
                 HttpSession session = request.getSession();
                 session.setAttribute("user", a);
-                ArrayList<Dept> list = daoDebt.pagingDebt(1,a.getUid());
+                ArrayList<Debt> list = daoDebt.pagingDebt(1,a.getUid());
                 request.setAttribute("index", 1);
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);
