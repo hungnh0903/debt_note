@@ -13,6 +13,7 @@ import java.sql.Timestamp;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import until.HashPass;
 
 /**
  *
@@ -52,7 +53,7 @@ public class DAOUser {
         try {
 
             String sql = "select * from Users "
-                    + "where `userName` = ? and `password` = ?";
+                    + "where userName = ? and password = ?";
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
             ps.setString(1, user);
             ps.setString(2, pass);
@@ -68,9 +69,15 @@ public class DAOUser {
 
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+<<<<<<< HEAD
         } finally {
             db.closeConnection();
         }       
+=======
+        } finally{
+            db.closeConnection();
+        }
+>>>>>>> Create_Debt
         return null;
     }
 
@@ -129,8 +136,13 @@ public class DAOUser {
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
+<<<<<<< HEAD
         Users a = dao.login("chann", "123");
         if (a == null) {
+=======
+    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
+    if (a == null){
+>>>>>>> Create_Debt
             System.out.println("nooo");
         } else {
             System.out.println("yesss");

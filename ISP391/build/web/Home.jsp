@@ -61,14 +61,22 @@
             <div class="container">
                 <div class="row">
                     <div id="logo" class="col-lg-4 col-md-4 col-sm-12">
+<<<<<<< HEAD
                         <a href="#"><img src="./images/logo.jpg" alt="alt"/></a>
+=======
+                        <a href="DebtController?service=paging&index=1"><img src="./images/logo.jpg" alt="alt"/></a>
+>>>>>>> Create_Debt
                         <h4>Debt Note</h4>
                     </div>
                     
                     <div id="search" class="col-lg-6 col-md-6 col-sm-12">
                         <form action="search" method="get">
                             <input placeholder="Tìm kiếm" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
+<<<<<<< HEAD
                         <button type="submit" ><i class="fa fa-search"></i></button>
+=======
+                        <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+>>>>>>> Create_Debt
                         </form>
                     </div>
 
@@ -181,21 +189,33 @@
                             <div class="-pagination">
                                 <ul class="pagination-list">
                                     <li class="page-item">
+<<<<<<< HEAD
                                         <a href="DebtController?index=<%=preIndex%>&service=paging" class="page-link">Previous</a>
+=======
+                                        <a href="DebtController?index=<%=preIndex%>&service=paging&keyword=${keyword}" class="page-link">Previous</a>
+>>>>>>> Create_Debt
                                     </li>
 
                                     <div class="-center">
                                         <ul class="pagination-list">
                                             <c:forEach begin="1" end="${endPage}" var="i">
                                                 <li class="page-item">
+<<<<<<< HEAD
                                                     <a href="DebtController?index=${i}&service=paging" class="page-link">${i}</a>
+=======
+                                                    <a href="DebtController?index=${i}&service=paging&keyword=${keyword}" class="page-link">${i}</a>
+>>>>>>> Create_Debt
                                                 </li>
                                             </c:forEach>
                                         </ul>
                                     </div>
 
                                     <li class="page-item">
+<<<<<<< HEAD
                                         <a href="DebtController?index=<%=nextIndex%>&service=paging" class="page-link">Next</a>
+=======
+                                        <a href="DebtController?index=<%=nextIndex%>&service=paging&keyword=${keyword}" class="page-link">Next</a>
+>>>>>>> Create_Debt
                                     </li>
                                 </ul>
                             </div>

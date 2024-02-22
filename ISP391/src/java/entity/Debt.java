@@ -10,7 +10,7 @@ import java.sql.Timestamp;
  *
  * @author PC
  */
-public class Dept {
+public class Debt {
     
     private int deptId;
     private int uid;
@@ -28,12 +28,11 @@ public class Dept {
     private String description;
     private Timestamp dueDate;
     
-    public Dept() {
-        
+    public Debt() {
         
     }
 
-    public Dept(int deptId, int uid, String partnerName, int partnerType, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description, Timestamp dueDate) {
+    public Debt(int deptId, int uid, String partnerName, int partnerType, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description, Timestamp dueDate) {
         this.deptId = deptId;
         this.uid = uid;
         this.partnerName = partnerName;
@@ -50,10 +49,8 @@ public class Dept {
         this.description = description;
         this.dueDate = dueDate;
     }
-
-   
     
-    public Dept(int deptId, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
+    public Debt(int deptId, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
         this.deptId = deptId;
         this.partnerName = partnerName;
         this.partnerAddress = partnerAddress;
@@ -63,10 +60,6 @@ public class Dept {
         this.createdDate = createdDate;
         
     }
-
-    
-
-
 
     public int getDeptId() {
         return deptId;
@@ -172,8 +165,6 @@ public class Dept {
         this.deleteAt = deleteAt;
     }
 
-
-
     public String getDescription() {
         return description;
     }
@@ -182,19 +173,17 @@ public class Dept {
         this.description = description;
     }
 
-    public void setDueDate(Timestamp dueDate) {
-        this.dueDate = dueDate;
-    }
-
     public Timestamp getDueDate() {
         return dueDate;
     }
 
-    
+    public void setDueDate(Timestamp dueDate) {
+        this.dueDate = dueDate;
+    }
+
     @Override
     public String toString() {
-        return "Dept{" + "deptId=" + deptId + ", uid=" + uid + ", partnerName=" + partnerName + ", partnerType=" + partnerType + ", partnerAddress=" + partnerAddress + ", partnerPhone=" + partnerPhone + ", partnerEmail=" + partnerEmail + ", totalAmount=" + totalAmount + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteDate=" + deleteAt + ", description=" + description + '}'+ ", dueDate=" + dueDate + '}';
+        return "Dept{" + "deptId=" + deptId + ", uid=" + uid + ", partnerName=" + partnerName + ", partnerType=" + partnerType + ", partnerAddress=" + partnerAddress + ", partnerPhone=" + partnerPhone + ", partnerEmail=" + partnerEmail + ", totalAmount=" + totalAmount + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteAt=" + deleteAt + ", deleteBy=" + deleteBy + ", description=" + description + ", dueDate=" + dueDate + '}';
     }
-    
-    
+
 }
