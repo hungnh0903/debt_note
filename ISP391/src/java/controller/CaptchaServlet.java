@@ -113,7 +113,7 @@ public class CaptchaServlet extends HttpServlet {
 
         // Draw the text on the image with more distortion
         drawDistortedText(graphics, captchaText, 5);
-        drawHorizontalLines(graphics, 5,4);
+       // drawHorizontalLines(graphics, 5,4);
         
         response.setContentType("image/png");
         ServletOutputStream outputStream = response.getOutputStream();
@@ -123,18 +123,18 @@ public class CaptchaServlet extends HttpServlet {
         
     }
 
-    private static void drawHorizontalLines(Graphics graphics, int numberOfLines, int lineWidth) {
-    Random random = new Random();
-    for (int i = 0; i < numberOfLines; i++) {
-        int y = random.nextInt(CAPTCHA_HEIGHT);
-        graphics.setColor(getRandomColor());
-        
-        // Draw a wider line
-        for (int j = 0; j < lineWidth; j++) {
-            graphics.drawLine(0, y + j, CAPTCHA_WIDTH, y + j);
-        }
-    }
-}
+//    private static void drawHorizontalLines(Graphics graphics, int numberOfLines, int lineWidth) {
+//    Random random = new Random();
+//    for (int i = 0; i < numberOfLines; i++) {
+//        int y = random.nextInt(CAPTCHA_HEIGHT);
+//        graphics.setColor(getRandomColor());
+//        
+//        // Draw a wider line
+//        for (int j = 0; j < lineWidth; j++) {
+//            graphics.drawLine(0, y + j, CAPTCHA_WIDTH, y + j);
+//        }
+//    }
+//}
         private static void addNoiseBackground(Graphics graphics) {
         Random random = new Random();
         for (int i = 0; i < CAPTCHA_WIDTH; i++) {

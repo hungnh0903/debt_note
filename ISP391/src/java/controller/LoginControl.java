@@ -4,7 +4,10 @@
  */
 package controller;
 
+
 import dao.DAOUser;
+import dao.DAODebt;
+import entity.Dept;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -15,6 +18,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
 import until.HashPass;
 
 /**
@@ -43,18 +47,31 @@ public class LoginControl extends HttpServlet {
         String actualCaptcha = (String) mySession.getAttribute("captcha");
         DAOUser dao = new DAOUser();
         Users a = dao.login(username, HashPass.toSHA1(password));
-        
+
         if (userEnteredCaptcha.equals(actualCaptcha)) {
             if (a == null) {
-            request.setAttribute("mess1", "Wrong username or password!!!");
-            request.getRequestDispatcher("Login.jsp").forward(request, response);
-        } else {
-            HttpSession session = request.getSession();
-            session.setAttribute("user", a);
-            response.sendRedirect("Home.jsp");
-        }
+                request.setAttribute("mess1", "Wrong username or password!!!");
+                request.getRequestDispatcher("Login.jsp").forward(request, response);
+            } else {
+                // get total page
+                DAODebt daoDebt = new DAODebt();
+                int count = daoDebt.totalDebt(a.getUid());
+                int endPage = count / 3;
+                if (count % 3 != 0) {
+                    endPage++;
+                }
+                HttpSession session = request.getSession();
+                session.setAttribute("user", a);
+                ArrayList<Dept> list = daoDebt.pagingDebt(1,a.getUid());
+                request.setAttribute("index", 1);
+                request.setAttribute("endPage", endPage);
+                request.setAttribute("count", count);
+                request.setAttribute("list", list);
+                request.getRequestDispatcher("Home.jsp").forward(request, response);
+            }
         } else {
             // Captcha is incorrect, show an error message and generate a new captcha
+
             request.setAttribute("mess1", "Incorrect Captcha. Please try again.");
             RequestDispatcher dispatcher = request.getRequestDispatcher("Login.jsp");
             dispatcher.forward(request, response);
