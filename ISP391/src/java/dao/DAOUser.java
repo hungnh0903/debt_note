@@ -13,6 +13,7 @@ import java.sql.Timestamp;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import until.HashPass;
 
 /**
  *
@@ -42,6 +43,8 @@ public class DAOUser {
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
         }
         return vector;
     }
@@ -50,7 +53,7 @@ public class DAOUser {
         try {
 
             String sql = "select * from Users "
-                    + "where `userName` = ? and `password` = ?";
+                    + "where userName = ? and password = ?";
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
             ps.setString(1, user);
             ps.setString(2, pass);
@@ -66,18 +69,18 @@ public class DAOUser {
 
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
-        } 
-      
-
+        } finally {
+            db.closeConnection();
+        }       
         return null;
     }
-    
-    public Users getUser(String sql){
+
+    public Users getUser(String sql) {
         Users user = null;
         try {
-            Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,ResultSet.CONCUR_UPDATABLE);
+            Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(sql);
-            
+
             while (rs.next()) {
                 int userId = rs.getInt(1);
                 String fullName = rs.getString(2);
@@ -92,8 +95,8 @@ public class DAOUser {
                 String createdBy = rs.getString(11);
                 int isDelete = rs.getInt(12);
                 Timestamp deletedAt = rs.getTimestamp(13);
-                String deletedBy= rs.getString(14);
-                
+                String deletedBy = rs.getString(14);
+
                 user = new Users(userId, fullName, userName, password, address, phone, email,
                         isAdmin, createdAt, updatedAt, createdBy, isDelete, deletedAt, deletedBy);
             }
@@ -104,18 +107,18 @@ public class DAOUser {
         }
         return user;
     }
-    
-    public int resetPassword(String newPassword, int userId){
+
+    public int resetPassword(String newPassword, int userId) {
         int n = 0;
         String sql = "UPDATE Users "
-                + "   SET password = '"+newPassword+"' "
-                + "   WHERE userId = "+userId ;
+                + "   SET password = '" + newPassword + "' "
+                + "   WHERE userId = " + userId;
         try {
             Statement state = db.getConnection().createStatement();
             n = state.executeUpdate(sql);
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
-        } finally{
+        } finally {
             db.closeConnection();
         }
         return n;
@@ -149,7 +152,7 @@ public class DAOUser {
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-    Users a = dao.login("chann","123");
+    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
     if (a == null){
             System.out.println("nooo");
         } else {

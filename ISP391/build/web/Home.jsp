@@ -1,15 +1,19 @@
-+<%-- 
+<%-- 
     Document   : Home
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
+
 ---%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <!DOCTYPE html>
 <html>
     <head>
         <title>TODO supply a title</title>
         <link rel="stylesheet" href="./css/bootstrap.css" />
+
         <link rel="stylesheet" href="./font/css/all.css" />
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
@@ -18,6 +22,41 @@
         <link rel="stylesheet" href="stylemess.css">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .pagination-bottom {
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            .pagination-list {
+                list-style: none;
+                padding: 0;
+                display: flex;
+                align-items: center;
+            }
+
+            .page-item {
+                margin: 0 5px;
+            }
+
+            .page-link {
+                text-decoration: none;
+                color: black; /* Màu chữ đen */
+                padding: 5px 10px;
+                border: 1px solid #ccc; /* Viền xám nhạt */
+                border-radius: 3px;
+            }
+
+            .page-link:hover {
+                background-color: #ccc; /* Màu nền xám nhạt khi di chuột qua */
+            }
+
+            .next-page {
+                background-color: #ccc; /* Màu nền xám nhạt cho nút Next */
+                color: black; /* Màu chữ đen */
+            }
+
+        </style>
     </head>
     <body>
 
@@ -25,13 +64,15 @@
             <div class="container">
                 <div class="row">
                     <div id="logo" class="col-lg-4 col-md-4 col-sm-12">
-                        <a href="#"><img src="./images/logo.jpg" alt="alt"/></a>
-                        <h4>Sổ Ghi Nợ</h4>
+                        <a href="DebtController?service=paging&index=1"><img src="./images/logo.jpg" alt="alt"/></a>
+                        <h4>Debt Note</h4>
                     </div>
-
+                    
                     <div id="search" class="col-lg-6 col-md-6 col-sm-12">
-                        <input placeholder="Tìm kiếm" type="text" name="search" style="background-color: #ffffff"/>
-                        <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+                        <form action="search" method="get">
+                            <input placeholder="Tìm kiếm" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
+                        <button type="submit" ><i class="fa fa-search"></i></button>
+                        </form>
                     </div>
                     <div class="col-lg-2 col-md-2 col-sm-12 user_message">
                         <div id="user" >     
@@ -127,14 +168,13 @@
                 <div class="row">
                     <div id="menu-top-left" class="col-lg-8 col-md-8 col-sm-12">
                         <div id="el1"><H3>Danh Sách Người Dùng</H2></div>
-                        <div id="el2"><p class="small text-muted m-0">Tổng cộng: n bản ghi</p></div>
+                        <div id="el2"><p class="small text-muted m-0">Tổng cộng: ${count} bản ghi</p></div>
                     </div>
                     <div id="menu-top-right" class="col-lg-4 col-md-4 col-sm-12">
-                        <button id="box2"><i class="fas fa-user-plus"></i></button>
+                        <a href="DebtController?service=addDebt"><button id="box2"><i class="fas fa-user-plus"></i></button></a>
                     </div>
                 </div>
             </div>
-
             <div id="menu-main" class="container">
                 <div class="row">
                     <div class="card-body">
@@ -148,7 +188,6 @@
                                     <th>Email</th>
                                     <th>Tổng nợ</th>
                                     <th>Ngày tạo</th>
-                                    <th>Cập nhật</th>
                                     <th>Hành động</th>
                                 </tr>
                                 <tr>
@@ -170,59 +209,69 @@
                                         </div>
                                     </th>
                                     <th>
-                                        <div>
-                                            <input placeholder="Từ" type="text">
-                                            <input placeholder="Đến" type="text">
-                                        </div>
-                                    </th>
-                                    <th>
                                         <button type="button" data-toggle="tooltip" title="Bỏ lọc">Bỏ lọc</button>
                                         <button type="button" data-toggle="tooltip" title="Mở rộng"><<</button>
                                     </th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>
-                                        <div>
-                                            <button type="button" data-toggle="tooltip" title="Chi tiết" class="btn btn-info">Info</button>
-                                            <button type="button" data-toggle="tooltip" title="Thêm phiếu nợ" class="btn btn-outline-success">Add</button>
-                                            <button type="button" data-toggle="tooltip" title="Sửa" class="btn btn-warning">Edit</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <!-- Add more rows as needed -->
+                                <c:forEach items="${list}" var="o">
+                                    <tr>
+                                        <td>${o.deptId}</td>
+                                        <td>${o.partnerName}</td>
+                                        <td>${o.partnerAddress}</td>
+                                        <td>${o.partnerPhone}</td>
+                                        <td>${o.partnerEmail}</td>
+                                        <td>${o.totalAmount} VND</td>
+                                        <td>${o.createdDate}</td>
+                                        <td>
+                                            <div>
+                                                <button type="button" data-toggle="tooltip" title="Chi tiết" class="btn btn-info">Info</button>
+                                                <button type="button" data-toggle="tooltip" title="Thêm phiếu nợ" class="btn btn-outline-success">Add</button>
+                                                <button type="button" data-toggle="tooltip" title="Sửa" class="btn btn-warning">Edit</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
                             </tbody>
                         </table>
-
+                        <%
+                        int index = (Integer)request.getAttribute("index");
+                        int preIndex, nextIndex;
+                        if (index == 0 || index == 1) {
+                            preIndex = 1;
+                        } else {
+                            preIndex = index - 1;
+                        }
+                        
+                        int endPage = (Integer)request.getAttribute("endPage");
+                        if (index == endPage) {
+                            nextIndex = endPage;
+                        } else {
+                            nextIndex = index + 1;
+                        }
+                        %>
                         <div class="pagination-bottom">
                             <div class="-pagination">
-                                <div class="-previous"><button type="button" disabled="" class="-btn">Trước</button></div>
-                                <div class="-center">
-                                    <span class="-pageInfo">Trang
-                                        <div class="-pageJump"><input type="number" value="1"></div> /
-                                        <span class="-totalPages">1</span>
-                                    </span>
-                                    <span class="select-wrap -pageSizeOptions">
-                                        <select>
-                                            <option value="5">5 Bản ghi</option>
-                                            <option value="10">10 Bản ghi</option>
-                                            <option value="20">20 Bản ghi</option>
-                                            <option value="25">25 Bản ghi</option>
-                                            <option value="50">50 Bản ghi</option>
-                                            <option value="100">100 Bản ghi</option>
-                                        </select>
-                                    </span>
-                                </div>
-                                <div class="-next"><button type="button" disabled="" class="-btn">Sau</button></div>
+                                <ul class="pagination-list">
+                                    <li class="page-item">
+                                        <a href="DebtController?index=<%=preIndex%>&service=paging&keyword=${keyword}" class="page-link">Previous</a>
+                                    </li>
+
+                                    <div class="-center">
+                                        <ul class="pagination-list">
+                                            <c:forEach begin="1" end="${endPage}" var="i">
+                                                <li class="page-item">
+                                                    <a href="DebtController?index=${i}&service=paging&keyword=${keyword}" class="page-link">${i}</a>
+                                                </li>
+                                            </c:forEach>
+                                        </ul>
+                                    </div>
+
+                                    <li class="page-item">
+                                        <a href="DebtController?index=<%=nextIndex%>&service=paging&keyword=${keyword}" class="page-link">Next</a>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
                     </div>
