@@ -3,10 +3,12 @@
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
 
----%>
+--%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
+
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 
 <!DOCTYPE html>
 <html>
@@ -78,6 +80,7 @@
                         <div id="user" >     
 
                             <button id="bell" data-toggle="dropdown" aria-expanded="false" ><i style="color: brown" class="fa fa-bell"></i></button>
+
 
                             <div id="dropdown-setting" class="dropdown-menu">
                                 <div class="dropdown-item dropdown-item1">
