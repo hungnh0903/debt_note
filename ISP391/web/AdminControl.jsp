@@ -80,7 +80,6 @@
                     <tbody>
                         <tr>
                             <c:forEach items="${show}" var="o">
-                                <c:if test="${o.isDelete == 0}">
                                 <tr >
                                     <td>${o.uid}</td>      
                                     <td>${o.fullName}</td>  
@@ -93,7 +92,7 @@
                                     <td>${o.createdDate}</td>  
                                     <td>${o.updateAt}</td>
                                     <td>${o.createBy}</td>
-                                    <td>${o.isDelete}</td>
+                                    <td>${o.isDelete == 1 ? 'Yes' : 'No'}</td>
                                     <td>${o.deleteAt}</td>
                                     <td>${o.deleteBy}</td>
 
@@ -109,7 +108,6 @@
 
                                     </td>   
                                 </tr>
-                            </c:if>
                         </c:forEach>
 
                         </tr>    
