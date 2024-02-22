@@ -1,0 +1,227 @@
+<%-- 
+    Document   : ManagerProduct
+    Created on : Dec 28, 2020, 5:19:02 PM
+    Author     : trinh
+--%>
+
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bootstrap CRUD Data Table for Database with Modal Form</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+        <link href="css/search.css" rel="stylesheet" type="text/css"/>
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <style>
+
+            img{
+                width: 200px;
+                height: 120px;
+            }
+        </style>
+    <body>
+        <div class="container">
+            <div class="table-wrapper">
+                <div class="table-title">
+                    <div class="home-button">
+                        <a href="Home.jsp" title="Home" >
+                            <i class="fa fa-home"></i>
+                        </a>
+                        </div>
+                    <div class="row">                        
+                        <div class="col-sm-6">
+                            <h2>Admin <b>Control</b></h2>
+                        </div>
+                        <div class="search-container">
+                            <form action="SearchAdmin" method="post" class="form-inline my-2 my-lg-0">
+                                <div id="search" class="col-lg-6 col-md-6 col-sm-12">
+                                    <input value="${keep}" placeholder="Tìm kiếm" type="text" name="search" style="background-color: #000000"/>
+                                    <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+                                </div>
+                            </form>
+                        </div>
+                        <!--                        <div class="col-sm-6">
+                                                    <a href="#addEmployeeModal"  class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Add New Product</span></a>
+                                                    <a href="#deleteEmployeeModal" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Delete</span></a>						
+                                                </div>-->
+                    </div>
+                </div>
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>User Name</th>
+                            <th>Password</th>
+                            <th>Address</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>isAdmin</th>
+                            <th>createdDate</th>
+                            <th>updateAt</th>
+                            <th>createBy</th>
+                            <th>isDelete</th>
+                            <th>deleteAt</th>
+                            <th>deleteBy</th>
+                            <th>Action</th>
+
+                    </thead>
+                    </tr>
+                    <tbody>
+                        <tr>
+                            <c:forEach items="${show}" var="o">
+                                <c:if test="${o.isDelete == 0}">
+                                <tr >
+                                    <td>${o.uid}</td>      
+                                    <td>${o.fullName}</td>  
+                                    <td>${o.userName}</td>  
+                                    <td>${o.password}</td>
+                                    <td>${o.address}</td>      
+                                    <td>${o.phone}</td>  
+                                    <td>${o.email}</td>  
+                                    <td>${o.isAdmin == 1 ? 'Yes' : 'No'}</td>
+                                    <td>${o.createdDate}</td>  
+                                    <td>${o.updateAt}</td>
+                                    <td>${o.createBy}</td>
+                                    <td>${o.isDelete}</td>
+                                    <td>${o.deleteAt}</td>
+                                    <td>${o.deleteBy}</td>
+
+                                    <td>
+
+                                        <a href="#editEmployeeModal" class="edit" data-toggle="modal"
+                                           data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
+                                           data-password="${o.password}" data-address="${o.address}" data-phone="${o.phone}"
+                                           data-email="${o.email}" data-is-admin="${o.isAdmin}">
+                                            <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
+                                        </a>
+                                        <a href="delete?un=${o.userName}" class="delete" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+
+                                    </td>   
+                                </tr>
+                            </c:if>
+                        </c:forEach>
+
+                        </tr>    
+                    </tbody>
+                </table>    
+
+
+            </div>
+        </div>
+
+        <script src="js/manager.js" type="text/javascript"></script>
+
+
+        <div id="editEmployeeModal" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="edit" method="post">
+
+                        <div class="modal-header">						
+                            <h4 class="modal-title">Edit Profile</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        </div>
+                        <div class="modal-body">
+
+                            <div class="form-group">
+                                <label>User id</label>
+                                <input type="text" name="user_id" id="user_id" value ="user_id" readonly required>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input name="fullname" type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>User Name</label>
+                                <input type="text" name="userName" id="userName" value ="userName"  readonly required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input name="password" type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input name="address" class="form-control"  required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input name="phone" type="text" class="form-control"  required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input name="email" type="text" class="form-control"  required>
+                            </div>
+                            <div class="form-group">
+                                <label>isAdmin</label>
+                                <div class="switch-container">
+                                    <input type="checkbox" name="isAdmin" class="switch-checkbox" id="isAdminCheckbox" >
+                                    <label for="isAdminCheckbox" class="switch-label">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
+                            <input type="submit" class="btn btn-info" value="Save">
+                        </div>
+                    </form>
+
+                </div>
+            </div>                    
+        </div>
+
+        <script>
+            $(document).ready(function () {
+                $('.edit').on('click', function () {
+                    // Lấy thông tin từ thuộc tính data-*
+                    var userId = $(this).data('user-id');
+                    var fullname = $(this).data('fullname');
+                    var username = $(this).data('username');
+                    var password = $(this).data('password');
+                    var address = $(this).data('address');
+                    var phone = $(this).data('phone');
+                    var email = $(this).data('email');
+                    var isAdmin = $(this).data('is-admin');
+
+                    // Đặt giá trị cho các trường trong modal
+                    $('#user_id').val(userId);
+                    $('input[name="fullname"]').val(fullname);
+                    $('#userName').val(username);
+                    $('input[name="password"]').val(password);
+                    $('input[name="address"]').val(address);
+                    $('input[name="phone"]').val(phone);
+                    $('input[name="email"]').val(email);
+                    if (isAdmin === 1) {
+                        $('#isAdminCheckbox').prop('checked', true);
+                    } else {
+                        $('#isAdminCheckbox').prop('checked', false);
+                    }
+
+                    // Hiển thị modal
+                    $('#editEmployeeModal').modal('show');
+                });
+            });
+        </script>
+        <script>
+            $(document).ready(function () {
+                $('.switch-checkbox').change(function () {
+                    var isChecked = $(this).prop('checked');
+                    $('input[name="isAdmin"]').val(isChecked ? 1 : 0);
+                });
+            });
+        </script>
+    </body>
+</html>

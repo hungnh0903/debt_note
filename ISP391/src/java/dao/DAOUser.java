@@ -70,8 +70,7 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }
-
+        }       
         return null;
     }
 

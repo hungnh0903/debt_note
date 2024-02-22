@@ -3,6 +3,7 @@
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
 --%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
@@ -77,6 +78,9 @@
 
                         <div id="dropdown-setting" class="dropdown-menu">
                             <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
+                            <c:if test="${sessionScope.user.isAdmin == 1}">
+                            <a class="dropdown-item" href="admin">Admin Control</a>
+                            </c:if>
                             <a class="dropdown-item" href="ForgotPassword?service=changePassword&submit=access">Change Password</a>
                             <a class="dropdown-item" href="Logout">Logout</a>
                         </div>
