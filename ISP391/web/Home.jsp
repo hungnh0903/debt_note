@@ -48,6 +48,7 @@
                                 ResultSet rs = (ResultSet)request.getAttribute("rs");
                                 if (rs != null) {
                                 while (rs.next()) {
+                                String messageType = rs.getString("messageType");
                                 %>
                                 <a class="dropdown-item" href="#">
                                     <div class="notification-list">
@@ -77,6 +78,9 @@
                             <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
                             <div id="dropdown-setting" class="dropdown-menu">
                                 <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
+                                <c:if test="${sessionScope.user.isAdmin == 1}">
+                                    <a class="dropdown-item" href="admin">Admin Control</a>
+                                </c:if>
                                 <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
                                 <a class="dropdown-item" href="Logout">Logout</a>
                             </div>
@@ -89,7 +93,7 @@
             <div class="form_container">
                 <div class="crt_head">
                     <h2 class="crt_notice">CREATE NOTIFICATION</h2>
-                <i class="fa fa-times form_close"></i>
+                    <i class="fa fa-times form_close"></i>
                 </div>
                 <!-- Notification From -->
                 <div class="form noti_form">

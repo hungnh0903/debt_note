@@ -58,7 +58,8 @@ public class MessControl extends HttpServlet {
                     + "    END AS 'timeSend' "
                     + "FROM IS1704_ISP391_G2_1.User_notifications uno inner JOIN IS1704_ISP391_G2_1.Notifications noti ON uno.messageID = noti.id\n"
                     + " INNER JOIN IS1704_ISP391_G2_1.Users user1 ON user1.id = uno.userID INNER JOIN IS1704_ISP391_G2_1.Users user2 ON user2.id = noti.senderID \n"
-                    + " WHERE user1.id = " + user.getUid() + " AND uno.isDelete = 0");
+                    + " WHERE user1.id = " + user.getUid() + " AND uno.isDelete = 0  "
+                    + "order by uno.createdAt desc");
             // hiển thị ra những thông báo chưa xóa của user
             if (service == null) {
                 service = "mess";
@@ -101,7 +102,7 @@ public class MessControl extends HttpServlet {
                     dispath.forward(request, response);
                 } else {
                     String sql = " select  * from IS1704_ISP391_G2_1.Notifications\n"
-                            + " where senderID = "+ senderID +" AND messageContent = '"+ messContent +"'";
+                            + " where senderID = " + senderID + " AND messageContent = '" + messContent + "'";
                     Vector<Notification> message = daoMess.getAll(sql);
                     User_Notification uno = new User_Notification(0, users, message.get(0));
                     m = daoReciever.insertReciever(uno);
