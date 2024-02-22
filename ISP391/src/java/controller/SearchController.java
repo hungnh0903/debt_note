@@ -5,11 +5,7 @@
 package controller;
 
 import dao.DAODebt;
-<<<<<<< HEAD
-import entity.Dept;
-=======
 import entity.Debt;
->>>>>>> Create_Debt
 import entity.Users;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -49,11 +45,8 @@ public class SearchController extends HttpServlet {
 
             // get total page
             DAODebt daoDebt = new DAODebt();
-<<<<<<< HEAD
-            int count = daoDebt.totalDebtSearch(user.getUid(), keywordString);
-=======
             int count = dao.totalDebtSearch(user.getUid(), keywordString);
->>>>>>> Create_Debt
+
             int endPage = count / 3;
             if (count % 3 != 0) {
                 endPage++;
@@ -64,11 +57,7 @@ public class SearchController extends HttpServlet {
             request.setAttribute("endPage", endPage);
             request.setAttribute("count", count);
 
-<<<<<<< HEAD
-            ArrayList<Dept> list = dao.search(1,userID, keywordString);
-=======
             ArrayList<Debt> list = dao.search(1,userID, keywordString);
->>>>>>> Create_Debt
             request.setAttribute("list", list);
             request.setAttribute("keyword", keywordString);
 

@@ -189,33 +189,21 @@
                             <div class="-pagination">
                                 <ul class="pagination-list">
                                     <li class="page-item">
-<<<<<<< HEAD
-                                        <a href="DebtController?index=<%=preIndex%>&service=paging" class="page-link">Previous</a>
-=======
                                         <a href="DebtController?index=<%=preIndex%>&service=paging&keyword=${keyword}" class="page-link">Previous</a>
->>>>>>> Create_Debt
                                     </li>
 
                                     <div class="-center">
                                         <ul class="pagination-list">
                                             <c:forEach begin="1" end="${endPage}" var="i">
                                                 <li class="page-item">
-<<<<<<< HEAD
-                                                    <a href="DebtController?index=${i}&service=paging" class="page-link">${i}</a>
-=======
                                                     <a href="DebtController?index=${i}&service=paging&keyword=${keyword}" class="page-link">${i}</a>
->>>>>>> Create_Debt
                                                 </li>
                                             </c:forEach>
                                         </ul>
                                     </div>
 
                                     <li class="page-item">
-<<<<<<< HEAD
-                                        <a href="DebtController?index=<%=nextIndex%>&service=paging" class="page-link">Next</a>
-=======
                                         <a href="DebtController?index=<%=nextIndex%>&service=paging&keyword=${keyword}" class="page-link">Next</a>
->>>>>>> Create_Debt
                                     </li>
                                 </ul>
                             </div>

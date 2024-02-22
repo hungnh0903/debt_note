@@ -69,15 +69,9 @@ public class DAOUser {
 
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
-<<<<<<< HEAD
         } finally {
             db.closeConnection();
         }       
-=======
-        } finally{
-            db.closeConnection();
-        }
->>>>>>> Create_Debt
         return null;
     }
 
@@ -136,13 +130,8 @@ public class DAOUser {
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-<<<<<<< HEAD
-        Users a = dao.login("chann", "123");
-        if (a == null) {
-=======
     Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
     if (a == null){
->>>>>>> Create_Debt
             System.out.println("nooo");
         } else {
             System.out.println("yesss");
