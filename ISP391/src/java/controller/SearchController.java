@@ -4,15 +4,17 @@
  */
 package controller;
 
-import dao.DaoDebt;
+import dao.DAODebt;
 import entity.Dept;
+import entity.Users;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.util.Vector;
+import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
 
 /**
  *
@@ -33,17 +35,34 @@ public class SearchController extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        DaoDebt dao = new DaoDebt();
-        String keywordString = request.getParameter("keyword") == null ? "":request.getParameter("keyword");
-//        if (keywordString == null) {
-//            keywordString = "";
-//        }
-//        System.out.println(keywordString);
-        Vector<Dept> debts = dao.search(keywordString);
-        request.setAttribute("debts", debts);
-        request.setAttribute("keyword", keywordString);
+        HttpSession session = request.getSession();
+        Users user = (Users) session.getAttribute("user");
+        if (user != null) {
+            int userID = user.getUid();
+            DAODebt dao = new DAODebt();
 
-        request.getRequestDispatcher("Home.jsp").forward(request, response);
+            String keywordString = request.getParameter("keyword") == null ? "" : request.getParameter("keyword");
+
+            // get total page
+            DAODebt daoDebt = new DAODebt();
+            int count = daoDebt.totalDebtSearch(user.getUid(), keywordString);
+            int endPage = count / 3;
+            if (count % 3 != 0) {
+                endPage++;
+            }
+
+            session.setAttribute("user", user);
+            request.setAttribute("index", 1);
+            request.setAttribute("endPage", endPage);
+            request.setAttribute("count", count);
+
+            ArrayList<Dept> list = dao.search(1,userID, keywordString);
+            request.setAttribute("list", list);
+            request.setAttribute("keyword", keywordString);
+
+            request.getRequestDispatcher("Home.jsp").forward(request, response);
+        }
+
     }
 
     @Override
