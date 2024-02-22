@@ -37,7 +37,7 @@ public class DebtController extends HttpServlet {
             String keyword = request.getParameter("keyword");
             ArrayList<Debt> list = new ArrayList<>();
             int count, endPage;
-            if (keyword.isEmpty()) {
+            if (keyword == null || keyword.isEmpty()) {
                 count = daoDebt.totalDebt(user.getUid());
                 endPage = count / 3;
                 if (count % 3 != 0) {
