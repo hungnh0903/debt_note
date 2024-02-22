@@ -66,7 +66,7 @@ public class LoginControl extends HttpServlet {
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);
                 request.setAttribute("list", list);
-                request.getRequestDispatcher("Home.jsp").forward(request, response);
+                request.getRequestDispatcher("MessControl?service=mess").forward(request, response);
             }
         } else {
             // Captcha is incorrect, show an error message and generate a new captcha

@@ -6,6 +6,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     Created on : Jan 21, 2024, 4:09:18 PM
     Author     : User
 */
+@import url(https://fonts.googleapis.com/css?family=Roboto:300,400,700&display=swap);
 
 *{
     margin: 0;
@@ -67,15 +68,32 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     border-radius: 0 10px 10px 0;
 }
 
+.user_message {
+    display: flex;
+}
+
 #user{
     padding-top: 8px;
-    padding-left: 100px;
+    padding-left: 30px;
 }
 
 #user a{
-    padding-right: 20px; 
+    padding-right: 20px;
 }
 
+#bell {
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    border-radius: 100%;
+    transition: all 2s;
+    border: 3px solid grey;
+}
+#bell:hover {
+    cursor: pointer;
+    border: solid brown;
+    border-width: 6px;
+}
 #box1{
     width: 45px;
     height: 45px;
@@ -85,15 +103,87 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     border: 3px solid grey;
 }
 
+
 #box1:hover{
     cursor: pointer;
     border: solid brown;
     border-width: 6px;
 }
 
-#dropdown-menu{
+.dropdown-menu{
     right: 0; /* Sử dụng right: 0 để di chuyển sang bên trái */
-    left: auto; /* Đảm bảo left không còn áp dụng */
+    left: -167px; /* Đảm bảo left không còn áp dụng */
+    top: 34px;
+    transform: translateX(-43%);
+    max-height: 500px;
+    overflow: scroll;
+}
+
+.dropdown-menu .btn-crtnotice {
+    display: block;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 24px;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.crt_head {
+    display: block;
+}
+.crt_notice {
+    justify-content: center;
+    font-weight: bold;
+}
+.notification-list {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 20px;
+    margin-bottom: 7px;
+    background: #fff;
+    -webkit-box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.notification-list--unread {
+    border-left: 2px solid #29B6F6;
+}
+
+.notification-list .notification-list_content {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.notification-list .notification-list_content .notification-list_img img {
+    height: 48px;
+    width: 48px;
+    border-radius: 50px;
+    margin-right: 20px;
+}
+
+.notification-list .notification-list_content .notification-list_detail p {
+    margin-bottom: 5px;
+    line-height: 1.2;
+}
+
+.notification-list .notification-list_feature-img img {
+    height: 48px;
+    width: 48px;
+    border-radius: 5px;
+    margin-left: 20px;
+
+}
+
+.mess_content {
+    white-space: normal;
+
 }
 
 #menu{
@@ -253,4 +343,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     .-pageSizeOptions select {
         padding: 6px;
     }
+
+
 }

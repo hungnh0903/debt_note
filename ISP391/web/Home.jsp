@@ -2,10 +2,14 @@
     Document   : Home
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
+
 --%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
+
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -17,6 +21,7 @@
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
         <script src="./js/bootstrap.bundle.min.js"></script>
         <link rel="stylesheet" href="./css/styleHome.css">
+        <link rel="stylesheet" href="stylemess.css">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
@@ -71,24 +76,96 @@
                         <button type="submit" ><i class="fa fa-search"></i></button>
                         </form>
                     </div>
+                    <div class="col-lg-2 col-md-2 col-sm-12 user_message">
+                        <div id="user" >     
 
-                    <div id="user" class="col-lg-2 col-md-2 col-sm-12">  
-                        <a href="url"><i class="fas fa-bell"></i></a>
-                        <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
+                            <button id="bell" data-toggle="dropdown" aria-expanded="false" ><i style="color: brown" class="fa fa-bell"></i></button>
 
-                        <div id="dropdown-setting" class="dropdown-menu">
-                            <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
-                            <c:if test="${sessionScope.user.isAdmin == 1}">
-                            <a class="dropdown-item" href="admin">Admin Control</a>
-                            </c:if>
-                            <a class="dropdown-item" href="ForgotPassword?service=changePassword&submit=access">Change Password</a>
-                            <a class="dropdown-item" href="Logout">Logout</a>
+
+                            <div id="dropdown-setting" class="dropdown-menu">
+                                <div class="dropdown-item dropdown-item1">
+                                    <button class="btn-crtnotice" id="form-open"><i class="fa fa-ellipsis-h"  aria-hidden="true" ></i>   
+                                    </button>
+                                    <p class="p-crtnotice">Tạo thông báo</p>
+                                </div>
+                                <%
+                                ResultSet rs = (ResultSet)request.getAttribute("rs");
+                                if (rs != null) {
+                                while (rs.next()) {
+                                String messageType = rs.getString("messageType");
+                                %>
+                                <a class="dropdown-item" href="#">
+                                    <div class="notification-list">
+
+                                        <div class="notification-list_content">
+                                            <div class="notification-list_img">
+                                                <img src="https://i.imgur.com/CtAQDCP.jpg">
+                                            </div>
+                                            <div class="notification-list_detail">
+                                                <p><b><%=rs.getString("userName")%></b> reacted to your post</p>
+                                                <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                                <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
+                                            </div>
+                                        </div>
+                                        <div class="notification-list_feature-img">
+                                            <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>"><i class="fa fa-trash" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </a>
+                                <%}}%>
+
+                            </div>
+
+                        </div>
+                        <div id="user" >     
+                            <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
+                            <div id="dropdown-setting" class="dropdown-menu">
+                                <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
+                                <c:if test="${sessionScope.user.isAdmin == 1}">
+                                    <a class="dropdown-item" href="admin">Admin Control</a>
+                                </c:if>
+                                <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
+                                <a class="dropdown-item" href="Logout">Logout</a>
+                            </div>
                         </div>
                     </div>
                 </div>     
             </div> 
         </div>  
+        <section class="home">
+            <div class="form_container">
+                <div class="crt_head">
+                    <h2 class="crt_notice">CREATE NOTIFICATION</h2>
+                    <i class="fa fa-times form_close"></i>
+                </div>
+                <!-- Notification From -->
+                <div class="form noti_form">
+                    <form action="MessControl" method="post">
+                        <div class="input_box">
+                            <input type="hidden" name="service" value="insertMess">
+                            <i class="uil uil-envelope-alt"></i>
+                        </div>
+                        <div class="input_box">
+                            <input type="text" name="messType" placeholder="Message Type" required="">
+                            <i class="uil uil-envelope-alt"></i>
+                        </div>
+                        <div class="input_box">
+                            <input type="text" name="messContent" placeholder="Message Content" required="">
+                            <i class="uil uil-envelope-alt"></i>
+                        </div>
+                        <div class="input_box">
+                            <input type="text" name="userName" placeholder="Reciever Name" required="">
+                            <i class="uil uil-envelope-alt"></i>
+                        </div>
 
+                        <button class="send_notice" type="submit" >Send</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+        <script src="script.js"></script>
         <div id="menu">
             <div id="menu-top" class="container">
                 <div class="row">
