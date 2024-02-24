@@ -4,6 +4,11 @@
  */
 package controller;
 
+import dao.DAODebt;
+import dao.DAOMessage;
+import dao.DaoReciever;
+import entity.Debt;
+import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -12,6 +17,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.sql.ResultSet;
+import java.util.ArrayList;
 
 /**
  *
@@ -35,12 +43,40 @@ public class HomeControl extends HttpServlet {
         try ( PrintWriter out = response.getWriter()) {
             /* TODO output your page here. You may use following sample code. */
             String service = request.getParameter("service");
+            DAODebt daoDebt = new DAODebt();
+            HttpSession session = request.getSession();
+            Users user = (Users) session.getAttribute("user");
             if (service == null) {
                 service = "homePage";
             }
             if (service.equals("homePage")) {
-                
-                RequestDispatcher dispath = request.getRequestDispatcher("/Home.jsp");
+                String indexStr = request.getParameter("index");
+                String keyword = request.getParameter("keyword");
+                ArrayList<Debt> list = (ArrayList)request.getAttribute("list");
+                int count;
+                int index;
+                if(indexStr == null){
+                    index = 1;
+                }else{
+                    index = Integer.parseInt(indexStr);
+                }
+                if (keyword == null || keyword.isEmpty()) {
+                    count = daoDebt.totalDebt(user.getUid());
+                    list = daoDebt.pagingDebt(index, user.getUid());
+                } else {
+                    count = daoDebt.totalDebtSearch(user.getUid(), keyword);
+                    list = daoDebt.search(index, user.getUid(), keyword);
+                }
+                int endPage = count / 3;
+                if (count % 3 != 0) {
+                    endPage++;
+                }
+                request.setAttribute("keyword", keyword);
+                request.setAttribute("index", index);
+                request.setAttribute("list", list);
+                request.setAttribute("endPage", endPage);
+                request.setAttribute("count", count);
+                RequestDispatcher dispath = request.getRequestDispatcher("Home.jsp");
                 dispath.forward(request, response);
             }
         }

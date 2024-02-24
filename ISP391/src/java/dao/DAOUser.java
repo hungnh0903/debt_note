@@ -112,7 +112,7 @@ public class DAOUser {
         int n = 0;
         String sql = "UPDATE Users "
                 + "   SET password = '" + newPassword + "' "
-                + "   WHERE userId = " + userId;
+                + "   WHERE id = " + userId;
         try {
             Statement state = db.getConnection().createStatement();
             n = state.executeUpdate(sql);

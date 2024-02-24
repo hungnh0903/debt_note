@@ -5,6 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 
 <html>
@@ -309,7 +310,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a href="DebtController?service=paging&index=1"><button type="button" class="btn btn-secondary">Close</button></a>
+                            <a href="HomeControl?index=1"><button type="button" class="btn btn-secondary">Close</button></a>
                         </div>
                     </div>
                 </div>

@@ -20,6 +20,7 @@
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
         <script src="./js/bootstrap.bundle.min.js"></script>
+        <script src="script.js"></script>
         <link rel="stylesheet" href="./css/styleHome.css">
         <link rel="stylesheet" href="stylemess.css">
         <meta charset="UTF-8">
@@ -49,6 +50,11 @@
                 border-radius: 3px;
             }
 
+            .page-item.active .page-link {
+                background-color: #ccc; /* Change to your desired active color */
+                border: 1px solid #ccc;
+            }
+
             .page-link:hover {
                 background-color: #ccc; /* Màu nền xám nhạt khi di chuột qua */
             }
@@ -66,16 +72,17 @@
             <div class="container">
                 <div class="row">
                     <div id="logo" class="col-lg-4 col-md-4 col-sm-12">
-                        <a href="DebtController?service=paging&index=1"><img src="./images/logo.jpg" alt="alt"/></a>
+                        <a href="HomeControl"><img src="./images/logo.jpg" alt="alt"/></a>
                         <h4>Debt Note</h4>
                     </div>
-                    
+
                     <div id="search" class="col-lg-6 col-md-6 col-sm-12">
                         <form action="search" method="get">
                             <input placeholder="Tìm kiếm" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
-                        <button type="submit" ><i class="fa fa-search"></i></button>
+                            <button type="submit" name="submit"><i class="fa fa-search"></i></button>
                         </form>
                     </div>
+
                     <div class="col-lg-2 col-md-2 col-sm-12 user_message">
                         <div id="user" >     
 
@@ -121,7 +128,7 @@
                         <div id="user" >     
                             <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
                             <div id="dropdown-setting" class="dropdown-menu">
-                                <a class="dropdown-item" href="#">User: ${sessionScope.username.fullName}</a>
+                                <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
                                 <c:if test="${sessionScope.user.isAdmin == 1}">
                                     <a class="dropdown-item" href="admin">Admin Control</a>
                                 </c:if>
@@ -162,10 +169,8 @@
                         <button class="send_notice" type="submit" >Send</button>
                     </form>
                 </div>
-
             </div>
         </section>
-        <script src="script.js"></script>
         <div id="menu">
             <div id="menu-top" class="container">
                 <div class="row">
@@ -184,7 +189,6 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>Id</th>
                                     <th>Tên</th>
                                     <th>Địa chỉ</th>
                                     <th>SĐT</th>
@@ -194,7 +198,6 @@
                                     <th>Hành động</th>
                                 </tr>
                                 <tr>
-                                    <th><input placeholder="Từ" type="text"></th>
                                     <th><input type="text"></th>
                                     <th><input type="text"></th>
                                     <th><input type="text"></th>
@@ -220,7 +223,6 @@
                             <tbody>
                                 <c:forEach items="${list}" var="o">
                                     <tr>
-                                        <td>${o.deptId}</td>
                                         <td>${o.partnerName}</td>
                                         <td>${o.partnerAddress}</td>
                                         <td>${o.partnerPhone}</td>
@@ -241,38 +243,54 @@
                         <%
                         int index = (Integer)request.getAttribute("index");
                         int preIndex, nextIndex;
+                        int endPage = (Integer)request.getAttribute("endPage");
+                        // Logic để xác định cửa sổ trang hiện tại
+                        int windowSize = 5; // Số trang hiển thị trong một cửa sổ
+                        int windowStart = Math.max(1, index - windowSize / 2);
+                        int windowEnd = Math.min(windowStart + windowSize - 1, endPage);
+
+                        if (windowEnd - windowStart < windowSize) {
+                            windowStart = Math.max(1, windowEnd - windowSize + 1);
+                        }
+                        
                         if (index == 0 || index == 1) {
                             preIndex = 1;
                         } else {
                             preIndex = index - 1;
                         }
                         
-                        int endPage = (Integer)request.getAttribute("endPage");
                         if (index == endPage) {
                             nextIndex = endPage;
                         } else {
                             nextIndex = index + 1;
                         }
                         %>
+                        
                         <div class="pagination-bottom">
                             <div class="-pagination">
                                 <ul class="pagination-list">
                                     <li class="page-item">
-                                        <a href="DebtController?index=<%=preIndex%>&service=paging&keyword=${keyword}" class="page-link">Previous</a>
+                                        <a href="HomeControl?index=1&keyword=${keyword}" class="page-link">First</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}" class="page-link">Previous</a>
                                     </li>
 
                                     <div class="-center">
                                         <ul class="pagination-list">
-                                            <c:forEach begin="1" end="${endPage}" var="i">
-                                                <li class="page-item">
-                                                    <a href="DebtController?index=${i}&service=paging&keyword=${keyword}" class="page-link">${i}</a>
-                                                </li>
-                                            </c:forEach>
+                                            <% for (int i = windowStart; i <= windowEnd; i++) { %>
+                                            <li class="page-item <%= (i == index) ? "active" : "" %>">
+                                                <a href="HomeControl?index=<%=i%>&keyword=${keyword}" class="page-link"><%=i%></a>
+                                            </li>
+                                            <% } %>
                                         </ul>
                                     </div>
 
                                     <li class="page-item">
-                                        <a href="DebtController?index=<%=nextIndex%>&service=paging&keyword=${keyword}" class="page-link">Next</a>
+                                        <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}" class="page-link">Next</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}" class="page-link">Last</a>
                                     </li>
                                 </ul>
                             </div>

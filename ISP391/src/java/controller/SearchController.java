@@ -44,24 +44,11 @@ public class SearchController extends HttpServlet {
             String keywordString = request.getParameter("keyword") == null ? "" : request.getParameter("keyword");
 
             // get total page
-            DAODebt daoDebt = new DAODebt();
-            int count = dao.totalDebtSearch(user.getUid(), keywordString);
-
-            int endPage = count / 3;
-            if (count % 3 != 0) {
-                endPage++;
-            }
-
-            session.setAttribute("user", user);
-            request.setAttribute("index", 1);
-            request.setAttribute("endPage", endPage);
-            request.setAttribute("count", count);
-
+            int count = dao.totalDebtSearch(userID, keywordString);
             ArrayList<Debt> list = dao.search(1,userID, keywordString);
             request.setAttribute("list", list);
-            request.setAttribute("keyword", keywordString);
-
-            request.getRequestDispatcher("Home.jsp").forward(request, response);
+            request.setAttribute("count", count);
+            request.getRequestDispatcher("HomeControl?index=1&keyword="+keywordString).forward(request, response);
         }
 
     }

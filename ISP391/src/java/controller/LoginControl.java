@@ -26,15 +26,6 @@ import until.HashPass;
 @WebServlet(name = "LoginControl", urlPatterns = {"/login"})
 public class LoginControl extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
@@ -51,22 +42,8 @@ public class LoginControl extends HttpServlet {
                 request.setAttribute("mess1", "Wrong username or password!!!");
                 request.getRequestDispatcher("Login.jsp").forward(request, response);
             } else {
-                // get total page
-                DAODebt daoDebt = new DAODebt();
-                int count = daoDebt.totalDebt(a.getUid());
-                int endPage = count / 3;
-                if (count % 3 != 0) {
-                    endPage++;
-                }
-                HttpSession session = request.getSession();
-                session.setAttribute("user", a);
-                ArrayList<Debt> list = daoDebt.pagingDebt(1,a.getUid());
-
-                request.setAttribute("index", 1);
-                request.setAttribute("endPage", endPage);
-                request.setAttribute("count", count);
-                request.setAttribute("list", list);
-                request.getRequestDispatcher("MessControl?service=mess").forward(request, response);
+                mySession.setAttribute("user", a);
+                request.getRequestDispatcher("HomeControl").forward(request, response);
             }
         } else {
             // Captcha is incorrect, show an error message and generate a new captcha
