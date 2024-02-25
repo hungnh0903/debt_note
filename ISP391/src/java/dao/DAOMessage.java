@@ -141,14 +141,14 @@ public class DAOMessage {
     }
 
     public ResultSet getMessages(String sql) {
+        ResultSet rs = null;
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
-            return rs;
+            rs = ps.executeQuery();
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return null;
+        return rs;
     }
     
     public static void main(String[] args) {

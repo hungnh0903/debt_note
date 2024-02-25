@@ -44,6 +44,8 @@ public class HomeControl extends HttpServlet {
             /* TODO output your page here. You may use following sample code. */
             String service = request.getParameter("service");
             DaoDebt daoDebt = new DaoDebt();
+            DAOMessage daoMess = new DAOMessage();
+            DaoReciever daoReciever = new DaoReciever();
             HttpSession session = request.getSession();
             Users user = (Users) session.getAttribute("user");
             if (service == null) {
@@ -70,6 +72,32 @@ public class HomeControl extends HttpServlet {
                 int endPage = count / 3;
                 if (count % 3 != 0) {
                     endPage++;
+                }
+                if (user != null) {
+                    ResultSet rs = daoMess.getMessages("SELECT noti.*, user2.userName, uno.isDelete, uno.id AS 'unoID',"
+                            + "  CASE \n"
+                            + "        WHEN DATE(uno.createdAt) = DATE(NOW()) THEN\n"
+                            + "            CONCAT(HOUR(TIMEDIFF(NOW(), uno.createdAt)), ' hour ', MINUTE(TIMEDIFF(NOW(), uno.createdAt)), ' minutes')\n"
+                            + "        ELSE CONCAT(timestampdiff(DAY, uno.createdAt, NOW()), ' day')\n"
+                            + "    END AS 'timeSend' "
+                            + "FROM IS1704_ISP391_G2_1.User_notifications uno inner JOIN IS1704_ISP391_G2_1.Notifications noti ON uno.messageID = noti.id\n"
+                            + " INNER JOIN IS1704_ISP391_G2_1.Users user1 ON user1.id = uno.userID INNER JOIN IS1704_ISP391_G2_1.Users user2 ON user2.id = noti.senderID \n"
+                            + " WHERE user1.id = " + user.getUid() + " AND uno.isDelete = 0  "
+                            + "order by uno.createdAt desc");
+                    request.setAttribute("rs_noti", rs);
+
+                } else {
+                    ResultSet rs = daoMess.getMessages("SELECT noti.*, user2.userName, uno.isDelete, uno.id AS 'unoID',\n"
+                            + "CASE \n"
+                            + "        WHEN DATE(uno.createdAt) = DATE(NOW()) THEN\n"
+                            + "            CONCAT(HOUR(TIMEDIFF(NOW(), uno.createdAt)), ' hour ', MINUTE(TIMEDIFF(NOW(), uno.createdAt)), ' minutes')\n"
+                            + "        ELSE CONCAT(timestampdiff(DAY, uno.createdAt, NOW()), ' day')\n"
+                            + "    END AS 'timeSend'\n"
+                            + " FROM IS1704_ISP391_G2_1.User_notifications uno inner JOIN IS1704_ISP391_G2_1.Notifications noti ON uno.messageID = noti.id\n"
+                            + " INNER JOIN IS1704_ISP391_G2_1.Users user1 ON user1.id = uno.userID INNER JOIN IS1704_ISP391_G2_1.Users user2 ON user2.id = noti.senderID \n"
+                            + " WHERE user1.id = 0 AND uno.isDelete = 0\n"
+                            + " order by uno.createdAt desc;");
+                    request.setAttribute("rs_noti", rs);
                 }
                 request.setAttribute("keyword", keyword);
                 request.setAttribute("index", index);
