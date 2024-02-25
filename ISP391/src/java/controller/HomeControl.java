@@ -4,7 +4,7 @@
  */
 package controller;
 
-import dao.DAODebt;
+import dao.DaoDebt;
 import dao.DAOMessage;
 import dao.DaoReciever;
 import entity.Debt;
@@ -43,7 +43,7 @@ public class HomeControl extends HttpServlet {
         try ( PrintWriter out = response.getWriter()) {
             /* TODO output your page here. You may use following sample code. */
             String service = request.getParameter("service");
-            DAODebt daoDebt = new DAODebt();
+            DaoDebt daoDebt = new DaoDebt();
             HttpSession session = request.getSession();
             Users user = (Users) session.getAttribute("user");
             if (service == null) {

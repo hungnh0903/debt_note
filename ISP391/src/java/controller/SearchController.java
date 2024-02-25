@@ -4,7 +4,7 @@
  */
 package controller;
 
-import dao.DAODebt;
+import dao.DaoDebt;
 import entity.Debt;
 import entity.Users;
 import java.io.IOException;
@@ -39,7 +39,7 @@ public class SearchController extends HttpServlet {
         Users user = (Users) session.getAttribute("user");
         if (user != null) {
             int userID = user.getUid();
-            DAODebt dao = new DAODebt();
+            DaoDebt dao = new DaoDebt();
 
             String keywordString = request.getParameter("keyword") == null ? "" : request.getParameter("keyword");
 

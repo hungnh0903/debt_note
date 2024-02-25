@@ -18,11 +18,11 @@ import java.util.logging.Logger;
  *
  * @author Admin
  */
-public class DAODebt {
+public class DaoDebt {
 
     private DBContext db;
 
-    public DAODebt() {
+    public DaoDebt() {
         db = DBContext.getInstance();
     }
 
@@ -153,7 +153,7 @@ public class DAODebt {
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
         } catch (SQLException ex) {
-            Logger.getLogger(DAODebt.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(DaoDebt.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
         }
@@ -162,7 +162,7 @@ public class DAODebt {
     }
 
     public static void main(String[] args) {
-        DAODebt dao = new DAODebt();
+        DaoDebt dao = new DaoDebt();
 //        ArrayList<Debt> listSearch = dao.search(2,3, "n");
 //        for (Debt debt : listSearch) {
 //            System.out.println(debt);

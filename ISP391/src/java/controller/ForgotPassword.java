@@ -4,7 +4,7 @@
  */
 package controller;
 
-import dao.DAODebt;
+import dao.DaoDebt;
 import dao.DAOUser;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;

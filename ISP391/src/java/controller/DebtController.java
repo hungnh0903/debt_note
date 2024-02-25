@@ -21,14 +21,14 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import dao.DAODebt;
+import dao.DaoDebt;
 
 @WebServlet(name = "DebtController", urlPatterns = {"/DebtController"})
 public class DebtController extends HttpServlet {
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        DAODebt daoDebt = new DAODebt();
+        DaoDebt daoDebt = new DaoDebt();
         String service = request.getParameter("service");
         HttpSession session = request.getSession();
         Users user = (Users) session.getAttribute("user");
