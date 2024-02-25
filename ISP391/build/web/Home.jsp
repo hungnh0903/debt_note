@@ -96,7 +96,7 @@
                                     <p class="p-crtnotice">Tạo thông báo</p>
                                 </div>
                                 <%
-                                ResultSet rs = (ResultSet)request.getAttribute("rs");
+                                ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
                                 if (rs != null) {
                                 while (rs.next()) {
                                 String messageType = rs.getString("messageType");

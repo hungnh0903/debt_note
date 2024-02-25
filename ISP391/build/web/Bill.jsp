@@ -270,7 +270,7 @@
 
                                                         <div class="form-group mt-1">
                                                             <label class="form-control-placeholder" for="Amount">Amount</label>
-                                                            <input placeholder="Input number" type="number" class="form-control" id="money" name="amount" min="0" step="100000" oninput="convertToWords()">
+                                                            <input placeholder="Input number" type="number" class="form-control" id="money" name="amount" min="1000" step="1" oninput="convertToWords()">
                                                             <div id="result">Chữ số sẽ xuất hiện ở đây</div>
                                                             <script>
                                                                 function convertToWords() {

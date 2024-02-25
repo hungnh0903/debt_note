@@ -150,7 +150,7 @@ public class DAOMessage {
         }
         return null;
     }
-
+    
     public static void main(String[] args) {
         int n;
         DAOMessage dao = new DAOMessage();
@@ -165,5 +165,5 @@ public class DAOMessage {
 //        Vector<Notification> list = dao.getAll("SELECT * FROM IS1704_ISP391_G2_1.Notifications");
 //        for (Notification notification : list) {
 //            System.out.println(notification);
+        }
     }
-}
