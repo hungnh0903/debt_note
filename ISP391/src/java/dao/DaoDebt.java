@@ -5,6 +5,7 @@
 package dao;
 
 import entity.Debt;
+import entity.Debt_Repayment;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -38,7 +39,7 @@ public class DaoDebt {
                 n = rs.getInt(1);
             }
         } catch (SQLException ex) {
-            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+            ex.printStackTrace();
         } finally {
             db.closeConnection();
         }
@@ -56,7 +57,7 @@ public class DaoDebt {
                 n = rs.getInt(1);
             }
         } catch (SQLException ex) {
-            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+            ex.printStackTrace();
         } finally {
             db.closeConnection();
         }
@@ -95,7 +96,7 @@ public class DaoDebt {
                         isDelete, deleteAt, deleteBy, description, dueDate));
             }
         } catch (SQLException ex) {
-            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+            ex.printStackTrace();
         } finally {
             db.closeConnection();
         }
@@ -159,6 +160,34 @@ public class DaoDebt {
         }
 
         return listDebts;
+    }
+    
+    public int addDebtRepayment(Debt_Repayment deptR){
+        int n = 0;
+        String sql = "INSERT INTO IS1704_ISP391_G2_1.Debt_repayments "
+                + "(id, debtID, amount, createdDate, createdBy, isDelete, deletedAt, deletedBy, description, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try {
+            PreparedStatement pre = db.getConnection().prepareStatement(sql);
+            pre.setInt(1, deptR.getDeptRepayId());
+            pre.setInt(2, deptR.getDeptId());
+            pre.setDouble(3, deptR.getAmount());
+            pre.setTimestamp(4, deptR.getCreatedDate());
+            pre.setString(5, deptR.getCreateBy());
+            pre.setInt(6, deptR.getIsDelete());
+            pre.setTimestamp(7, deptR.getDeleteAt());
+            pre.setString(8, deptR.getDeleteBy());
+            pre.setString(9, deptR.getDesciption());
+            pre.setInt(10, deptR.getStatus());
+            n = pre.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        finally {
+            db.closeConnection();
+        }
+        System.out.println(sql);
+        return n;
     }
 
     public static void main(String[] args) {

@@ -128,7 +128,7 @@
                         <div id="user" >     
                             <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
                             <div id="dropdown-setting" class="dropdown-menu">
-                                <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
+                                <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
                                 <c:if test="${sessionScope.user.isAdmin == 1}">
                                     <a class="dropdown-item" href="admin">Admin Control</a>
                                 </c:if>
@@ -232,7 +232,8 @@
                                         <td>
                                             <div>
                                                 <button type="button" data-toggle="tooltip" title="Chi tiết" class="btn btn-info">Info</button>
-                                                <button type="button" data-toggle="tooltip" title="Thêm phiếu nợ" class="btn btn-outline-success">Add</button>
+                                                <a href="BillController?service=createBill&deptId=${o.deptId}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
+                                                    <button type="button" data-toggle="tooltip" title="Thêm phiếu nợ" class="btn btn-outline-success">Add</button></a>
                                                 <button type="button" data-toggle="tooltip" title="Sửa" class="btn btn-warning">Edit</button>
                                             </div>
                                         </td>

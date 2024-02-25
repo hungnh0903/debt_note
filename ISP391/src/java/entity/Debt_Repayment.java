@@ -21,11 +21,12 @@ public class Debt_Repayment {
     private int isDelete;
     private String deleteBy;
     private Timestamp deleteAt;
+    private int status;
 
     public Debt_Repayment() {
     }
 
-    public Debt_Repayment(int deptRepayId, int deptId, double amount, String desciption, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt) {
+    public Debt_Repayment(int deptRepayId, int deptId, double amount, String desciption, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;
@@ -35,9 +36,8 @@ public class Debt_Repayment {
         this.isDelete = isDelete;
         this.deleteBy = deleteBy;
         this.deleteAt = deleteAt;
+        this.status = status;
     }
-
-
 
     public int getDeptRepayId() {
         return deptRepayId;
@@ -111,6 +111,14 @@ public class Debt_Repayment {
         this.deleteAt = deleteAt;
     }
 
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+    
     @Override
     public String toString() {
         return "Dept_Repayment{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", desciption=" + desciption + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + '}';

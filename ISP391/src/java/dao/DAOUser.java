@@ -146,6 +146,40 @@ public class DAOUser {
         }
     }
 
+    public int updateUser(String fullname, String address, String phone, String email, int userId) {
+        int n = 0;
+        String sql = "UPDATE Users "
+                + "   SET fullName = '" + fullname + "' "
+                + "   ,address = '" + address + "' "
+                + "   ,phone = '" + phone + "' "
+                + "   ,email = '" + email + "' "
+                + "   WHERE id = " + userId;
+        try {
+            Statement state = db.getConnection().createStatement();
+            n = state.executeUpdate(sql);
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+    
+    public int deleteUser(String userName){
+        int n =0;
+        String sql = "UPDATE Users SET isDelete = 1 WHERE userName LIKE '" + userName + "' ";
+        
+        try {
+            Statement state = db.getConnection().createStatement();
+            n = state.executeUpdate(sql);
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+    
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();
 //        Vector<Users> vector = dao.getUsers();
