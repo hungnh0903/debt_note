@@ -53,7 +53,7 @@ public class DAOUser {
         try {
 
             String sql = "select * from Users "
-                    + "where userName = ? and password = ?";
+                    + "where userName = ? and password = ? and isDelete = 0";
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
             ps.setString(1, user);
             ps.setString(2, pass);

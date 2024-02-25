@@ -33,7 +33,7 @@
             <div class="table-wrapper">
                 <div class="table-title">
                     <div class="home-button">
-                        <a href="Home.jsp" title="Home" >
+                        <a href="HomeControl" title="Home" >
                             <i class="fa fa-home"></i>
                         </a>
                         </div>

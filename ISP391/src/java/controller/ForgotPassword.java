@@ -4,6 +4,7 @@
  */
 package controller;
 
+import dao.DAODebt;
 import dao.DAOUser;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
@@ -15,6 +16,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
 import java.util.Properties;
 import java.util.Random;
 import javax.mail.Authenticator;
@@ -44,32 +46,31 @@ public class ForgotPassword extends HttpServlet {
         HttpSession mySession = request.getSession();
         if (service.equals("changePassword")) {
             String submit = request.getParameter("submit");
-            if (submit.equals("submit")) {
-                String newPassword = request.getParameter("password");
-                Users user = (Users) mySession.getAttribute("user");
-                RequestDispatcher dispatcher = null;
-                
-                if (newPassword != null) {
-                    String newHashPassword = HashPass.toSHA1(newPassword);
-                    int n = dao.resetPassword(newHashPassword, user.getUid());
-                    if (n > 0) {
-                        request.setAttribute("mess1", "Reset Success");
-                        dispatcher = request.getRequestDispatcher("Home.jsp");
-                    } else {
-                        request.setAttribute("mess1", "Reset Failed");
-                        dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
-                    }
-                    dispatcher.forward(request, response);
-                } else {
-                    request.setAttribute("mess1", "Reset failed because new password is null");
-                    dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
-                    dispatcher.forward(request, response);
-                }
-                
-            } else {
+            if (submit == null) {
                 RequestDispatcher dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
                 request.setAttribute("header", "Change Password");
                 dispatcher.forward(request, response);
+            } else {
+                String oldPassword = request.getParameter("oldPassword");
+                String newPassword = request.getParameter("newPassword");
+                Users user = (Users) mySession.getAttribute("user");
+                RequestDispatcher dispatcher;
+
+                if (HashPass.toSHA1(oldPassword).equals(user.getPassword())) {
+                    String newHashPassword = HashPass.toSHA1(newPassword);
+                    int n = dao.resetPassword(newHashPassword, user.getUid());
+                    if (n > 0) {
+                        response.sendRedirect("HomeControl?index=1");
+                    } else {
+                        request.setAttribute("mess1", "Reset Failed");
+                        dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
+                        dispatcher.forward(request, response);
+                    }
+                } else {
+                    request.setAttribute("mess1", "Reset failed because old password is wrong");
+                    dispatcher = request.getRequestDispatcher("ChangePassword.jsp");
+                    dispatcher.forward(request, response);
+                }
             }
         }
         // reset password

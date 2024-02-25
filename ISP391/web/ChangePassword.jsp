@@ -6,7 +6,7 @@
     <head>
         <meta charset='utf-8'>
         <meta name='viewport' content='width=device-width, initial-scale=1'>
-        <title>Reset Password</title>
+        <title>Change Password</title>
 
         <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.2/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://unpkg.com/bs-brain@2.0.3/components/password-resets/password-reset-10/assets/css/password-reset-10.css">
@@ -35,8 +35,9 @@
                             <div class="card-body p-3 p-md-4 p-xl-5">
                                 <form action="ForgotPassword" method="POST">
                                     <input type="hidden" name ="service" value="changePassword">
-                                    <p class="text-center mb-4">Enter new password</p>
+                                    <p class="text-center mb-4">Change password</p>
                                     <div class="row gy-3 overflow-hidden">
+
                                         <div class="col-12">
                                             <div class="mb-3 input-group">
                                                 <span class="input-group-text">
@@ -45,7 +46,19 @@
                                                     <path d="M4 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
                                                     </svg>
                                                 </span>
-                                                <input type="password" class="form-control" name="password" id="otp" placeholder="New Password" required>
+                                                <input type="password" class="form-control" name="oldPassword" id="otp" placeholder="Old Password" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <div class="mb-3 input-group">
+                                                <span class="input-group-text">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-key" viewBox="0 0 16 16">
+                                                    <path d="M0 8a4 4 0 0 1 7.465-2H14a.5.5 0 0 1 .354.146l1.5 1.5a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0L13 9.207l-.646.647a.5.5 0 0 1-.708 0L11 9.207l-.646.647a.5.5 0 0 1-.708 0L9 9.207l-.646.647A.5.5 0 0 1 8 10h-.535A4 4 0 0 1 0 8m4-3a3 3 0 1 0 2.712 4.285A.5.5 0 0 1 7.163 9h.63l.853-.854a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.793-.793-1-1h-6.63a.5.5 0 0 1-.451-.285A3 3 0 0 0 4 5"/>
+                                                    <path d="M4 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+                                                    </svg>
+                                                </span>
+                                                <input type="password" class="form-control" name="newPassword" id="otp" placeholder="New Password" required>
                                             </div>
                                         </div>
                                         <%
@@ -57,6 +70,14 @@
                                         <div class="col-12">
                                             <div class="d-grid">
                                                 <button class="btn btn-success btn-lg" type="submit" name="submit" value="submit">Reset</button>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <hr class="mt-5 mb-4 border-secondary-subtle">
+                                                <div class="d-flex gap-4 justify-content-center">
+                                                    <a href="HomeControl?index=1" class="link-secondary text-decoration-none">Back to Home</a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
