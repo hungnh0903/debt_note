@@ -15,7 +15,6 @@
     <head>
         <title>TODO supply a title</title>
         <link rel="stylesheet" href="./css/bootstrap.css" />
-
         <link rel="stylesheet" href="./font/css/all.css" />
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
@@ -78,8 +77,9 @@
 
                     <div id="search" class="col-lg-6 col-md-6 col-sm-12">
                         <form action="search" method="get">
-                            <input placeholder="Tìm kiếm" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
-                            <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+                            <input placeholder="Enter name" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
+                            <input type="hidden" name="searchType" value="name">
+                            <button type="submit" ><i class="fa fa-search"></i></button>
                         </form>
                     </div>
 
@@ -93,7 +93,7 @@
                                 <div class="dropdown-item dropdown-item1">
                                     <button class="btn-crtnotice" id="form-open"><i class="fa fa-ellipsis-h"  aria-hidden="true" ></i>   
                                     </button>
-                                    <p class="p-crtnotice">Tạo thông báo</p>
+                                    <p class="p-crtnotice">Create notification</p>
                                 </div>
                                 <%
                                 ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
@@ -128,7 +128,7 @@
                         <div id="user" >     
                             <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
                             <div id="dropdown-setting" class="dropdown-menu">
-                                <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
+                                <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
                                 <c:if test="${sessionScope.user.isAdmin == 1}">
                                     <a class="dropdown-item" href="admin">Admin Control</a>
                                 </c:if>
@@ -174,11 +174,64 @@
         <div id="menu">
             <div id="menu-top" class="container">
                 <div class="row">
-                    <div id="menu-top-left" class="col-lg-8 col-md-8 col-sm-12">
-                        <div id="el1"><H3>Danh Sách Người Dùng</H2></div>
-                        <div id="el2"><p class="small text-muted m-0">Tổng cộng: ${count} bản ghi</p></div>
+
+                    <div id="menu-top-left" class="col-lg-4 col-md-4 col-sm-12">
+                        <div id="el1"><h3>List of debtors</h3></div>
+                        <div id="el2"><p class="small text-muted m-0">Total: ${count} debtors</p></div>
+                        <div style="color: red">${mess1}</div>
                     </div>
-                    <div id="menu-top-right" class="col-lg-4 col-md-4 col-sm-12">
+
+                    <div id="menu-top-mid1" class="col-lg-3 col-md-3 col-sm-12"> 
+
+                        <form action="search" method="get" style="">
+                            <table>
+                                <tr>
+                                    <td><input type="number" id="minAmount" name="min" value="${min}" placeholder="Enter min money" required style="width: 160px;"></td>
+                                    <td><input type="number" id="maxAmount" name="max" value="${max}" placeholder="Enter max money" required style="width: 160px;"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <input type="hidden" name="searchType" value="amount">
+                                        <button type="submit" ><i class="fa fa-search"></i></button>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                        </form>
+                    </div>
+
+                    <div id="menu-top-mid2" class="col-lg-3 col-md-3 col-sm-12">
+
+                        <form action="HomeControl" method="get">
+                            <select name="sortBy" onchange="submitForm()" style="height: 36px;">
+                                <option value="" selected disabled hidden>Sort by</option>
+                                <option value="sortByPartnerNameAsc">Sort by name A-Z</option>
+                                <option value="sortByPartnerNameDesc">Sort by name Z-A</option>
+                                <option value="sortByTotalAmountDesc">Sort by amount decrease</option>
+                                <option value="sortByTotalAmountAsc" >Sort by amount increase</option>
+                            </select>
+                        </form>
+                    </div>
+                    <script>
+                        function submitForm() {
+                            document.getElementById("sortForm").submit();
+                        }
+
+                        document.addEventListener("DOMContentLoaded", function () {
+                            var selectElement = document.querySelector("select[name='sortBy']");
+                            var placeholderOption = selectElement.querySelector("option[disabled]");
+
+                            selectElement.addEventListener("change", function () {
+                                var selectedOption = this.options[this.selectedIndex];
+
+                                if (selectedOption.value !== "") {
+                                    placeholderOption.textContent = selectedOption.textContent;
+                                }
+                            });
+                        });
+
+                    </script>
+                    <div id="menu-top-left" class="col-lg-2 col-md-2 col-sm-12">
                         <a href="DebtController?service=addDebt"><button id="box2"><i class="fas fa-user-plus"></i></button></a>
                     </div>
                 </div>
@@ -189,36 +242,15 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>Tên</th>
-                                    <th>Địa chỉ</th>
-                                    <th>SĐT</th>
+                                    <th>Name</th>
+                                    <th>Address</th>
+                                    <th>Phone number</th>
                                     <th>Email</th>
-                                    <th>Tổng nợ</th>
-                                    <th>Ngày tạo</th>
-                                    <th>Hành động</th>
+                                    <th>Total amount</th>
+                                    <th>Created date</th>
+                                    <th>Action</th>
                                 </tr>
-                                <tr>
-                                    <th><input type="text"></th>
-                                    <th><input type="text"></th>
-                                    <th><input type="text"></th>
-                                    <th><input type="text"></th>
-                                    <th>
-                                        <div>
-                                            <input placeholder="Từ" type="text">
-                                            <input placeholder="Đến" type="text">
-                                        </div>
-                                    </th>
-                                    <th>
-                                        <div>
-                                            <input placeholder="Từ" type="text">
-                                            <input placeholder="Đến" type="text">
-                                        </div>
-                                    </th>
-                                    <th>
-                                        <button type="button" data-toggle="tooltip" title="Bỏ lọc">Bỏ lọc</button>
-                                        <button type="button" data-toggle="tooltip" title="Mở rộng"><<</button>
-                                    </th>
-                                </tr>
+
                             </thead>
                             <tbody>
                                 <c:forEach items="${list}" var="o">
@@ -231,11 +263,12 @@
                                         <td>${o.createdDate}</td>
                                         <td>
                                             <div>
-                                                <button type="button" data-toggle="tooltip" title="Chi tiết" class="btn btn-info">Info</button>
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
                                                 <a href="BillController?service=createBill&deptId=${o.deptId}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
-                                                    <button type="button" data-toggle="tooltip" title="Thêm phiếu nợ" class="btn btn-outline-success">Add</button></a>
-                                                <button type="button" data-toggle="tooltip" title="Sửa" class="btn btn-warning">Edit</button>
+                                                    <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
+                                                <button type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">Edit</button>
                                             </div>
+
                                         </td>
                                     </tr>
                                 </c:forEach>
@@ -266,39 +299,73 @@
                             nextIndex = index + 1;
                         }
                         %>
-                        
+                        <% String searchType = (String) request.getAttribute("searchType"); %>
+                        <% if ("name".equals(searchType) || searchType == null || searchType.isEmpty()) { %>
                         <div class="pagination-bottom">
                             <div class="-pagination">
                                 <ul class="pagination-list">
                                     <li class="page-item">
-                                        <a href="HomeControl?index=1&keyword=${keyword}" class="page-link">First</a>
+                                        <a href="HomeControl?index=1&keyword=${keyword}&searchType=${searchType}" class="page-link">First</a>
                                     </li>
                                     <li class="page-item">
-                                        <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}" class="page-link">Previous</a>
+                                        <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Previous</a>
                                     </li>
 
                                     <div class="-center">
                                         <ul class="pagination-list">
                                             <% for (int i = windowStart; i <= windowEnd; i++) { %>
                                             <li class="page-item <%= (i == index) ? "active" : "" %>">
-                                                <a href="HomeControl?index=<%=i%>&keyword=${keyword}" class="page-link"><%=i%></a>
+                                                <a href="HomeControl?index=<%=i%>&keyword=${keyword}&searchType=${searchType}" class="page-link"><%=i%></a>
                                             </li>
                                             <% } %>
                                         </ul>
                                     </div>
 
                                     <li class="page-item">
-                                        <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}" class="page-link">Next</a>
+                                        <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Next</a>
                                     </li>
                                     <li class="page-item">
-                                        <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}" class="page-link">Last</a>
+                                        <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Last</a>
                                     </li>
                                 </ul>
                             </div>
                         </div>
+                        <% } else if ("amount".equals(searchType)) { %>
+                        <div class="pagination-bottom">
+                            <div class="-pagination">
+                                <ul class="pagination-list">
+                                    <li class="page-item">
+                                        <a href="HomeControl?index=1&min=${min}&max=${max}&searchType=${searchType}" class="page-link">First</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a href="HomeControl?index=<%=preIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Previous</a>
+                                    </li>
+
+                                    <div class="-center">
+                                        <ul class="pagination-list">
+                                            <% for (int i = windowStart; i <= windowEnd; i++) { %>
+                                            <li class="page-item <%= (i == index) ? "active" : "" %>">
+                                                <a href="HomeControl?index=<%=i%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link"><%=i%></a>
+                                            </li>
+                                            <% } %>
+                                        </ul>
+                                    </div>
+
+                                    <li class="page-item">
+                                        <a href="HomeControl?index=<%=nextIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Next</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a href="HomeControl?index=<%=endPage%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Last</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <% } %>
                     </div>
                 </div>
             </div>
         </div>
     </body>
 </html>
+

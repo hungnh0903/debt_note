@@ -40,15 +40,36 @@ public class SearchController extends HttpServlet {
         if (user != null) {
             int userID = user.getUid();
             DaoDebt dao = new DaoDebt();
-
+            String message = "";
             String keywordString = request.getParameter("keyword") == null ? "" : request.getParameter("keyword");
+            String searchType = request.getParameter("searchType");
 
-            // get total page
-            int count = dao.totalDebtSearch(userID, keywordString);
-            ArrayList<Debt> list = dao.search(1,userID, keywordString);
+            ArrayList<Debt> list = new ArrayList<>();
+            int count = 0;
+
+            if ("name".equals(searchType)) {
+                count = dao.totalDebtSearchByName(userID, keywordString);
+                list = dao.searchByName(1, userID, keywordString);
+            } else if ("amount".equals(searchType)) {
+                double min = Double.parseDouble(request.getParameter("min"));
+                double max = Double.parseDouble(request.getParameter("max"));
+                if (min < 0 || max < min) {
+                    message = "Please check your input again";
+                } else {
+                    count = dao.totalDebtSearchByAmount(userID, min, max);
+                    list = dao.searchByAmount(1, userID, min, max);
+                }
+                count = dao.totalDebtSearchByAmount(userID, min, max);
+                list = dao.searchByAmount(1, userID, min, max);
+            }
             request.setAttribute("list", list);
             request.setAttribute("count", count);
-            request.getRequestDispatcher("HomeControl?index=1&keyword="+keywordString).forward(request, response);
+            request.setAttribute("searchType", searchType);
+            request.setAttribute("keyword", keywordString);
+            request.setAttribute("min", request.getParameter("min"));
+            request.setAttribute("max", request.getParameter("max"));
+            request.setAttribute("mess1", message);
+            request.getRequestDispatcher("HomeControl?index=1").forward(request, response);
         }
 
     }

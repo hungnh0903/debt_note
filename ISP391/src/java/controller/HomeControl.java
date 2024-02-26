@@ -54,23 +54,45 @@ public class HomeControl extends HttpServlet {
             if (service.equals("homePage")) {
                 String indexStr = request.getParameter("index");
                 String keyword = request.getParameter("keyword");
+                String searchType = request.getParameter("searchType");
+                String mess1 = (String) request.getAttribute("mess1");
                 ArrayList<Debt> list = (ArrayList)request.getAttribute("list");
                 int count;
                 int index;
+                Double min = null;
+                Double max = null;
                 if(indexStr == null){
                     index = 1;
                 }else{
                     index = Integer.parseInt(indexStr);
                 }
-                if (keyword == null || keyword.isEmpty()) {
+                if(mess1==null){
+                    mess1="";
+                }
+                if ("name".equals(searchType) ) { // Xử lý tìm kiếm theo tên
+                    count = daoDebt.totalDebtSearchByName(user.getUid(), keyword);
+                    list = daoDebt.searchByName(index, user.getUid(), keyword);
+                } else if ("amount".equals(searchType) && mess1.isEmpty()) { // Xử lý tìm kiếm theo số lượng nợ
+                    String minParam = request.getParameter("min");
+                    String maxParam = request.getParameter("max");
+
+                    if (minParam != null && !minParam.isEmpty()) {
+                        min = Double.parseDouble(minParam);
+                    }
+
+                    if (maxParam != null && !maxParam.isEmpty()) {
+                        max = Double.parseDouble(maxParam);
+                    }
+                    count = daoDebt.totalDebtSearchByAmount(user.getUid(), min, max);
+                    list = daoDebt.searchByAmount(index, user.getUid(), min, max);
+                } else { // Xử lý tìm kiếm thông thường
+
                     count = daoDebt.totalDebt(user.getUid());
                     list = daoDebt.pagingDebt(index, user.getUid());
-                } else {
-                    count = daoDebt.totalDebtSearch(user.getUid(), keyword);
-                    list = daoDebt.search(index, user.getUid(), keyword);
+
                 }
-                int endPage = count / 3;
-                if (count % 3 != 0) {
+                int endPage = count / 5;
+                if (count % 5 != 0) {
                     endPage++;
                 }
                 if (user != null) {
@@ -99,11 +121,15 @@ public class HomeControl extends HttpServlet {
                             + " order by uno.createdAt desc;");
                     request.setAttribute("rs_noti", rs);
                 }
+                request.setAttribute("searchType", searchType);
                 request.setAttribute("keyword", keyword);
+                request.setAttribute("min", min);
+                request.setAttribute("max", max);
                 request.setAttribute("index", index);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);
+                request.setAttribute("mess1", mess1);
                 RequestDispatcher dispath = request.getRequestDispatcher("Home.jsp");
                 dispath.forward(request, response);
             }
