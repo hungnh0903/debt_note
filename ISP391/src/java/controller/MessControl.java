@@ -50,30 +50,7 @@ public class MessControl extends HttpServlet {
             HttpSession session = request.getSession();
             DAOUser daoUser = new DAOUser();
             Users user = (Users) session.getAttribute("user");
-            ResultSet rs = daoMess.getMessages("SELECT noti.*, user2.userName, uno.isDelete, uno.id AS 'unoID',"
-                    + "  CASE "
-                    + "        WHEN DATE(uno.createdAt) = DATE(NOW()) THEN "
-                    + "            CONCAT(HOUR(TIMEDIFF(NOW(), uno.createdAt)), ' hour ', MINUTE(TIMEDIFF(NOW(), uno.createdAt)), ' minutes') "
-                    + "        ELSE CONCAT(timestampdiff(DAY, uno.createdAt, NOW()), ' day') "
-                    + "    END AS 'timeSend' "
-                    + "FROM IS1704_ISP391_G2_1.User_notifications uno inner JOIN IS1704_ISP391_G2_1.Notifications noti ON uno.messageID = noti.id "
-                    + " INNER JOIN IS1704_ISP391_G2_1.Users user1 ON user1.id = uno.userID INNER JOIN IS1704_ISP391_G2_1.Users user2 ON user2.id = noti.senderID "
-                    + " WHERE user1.id = " + user.getUid() + " AND uno.isDelete = 0  "
-                    + "order by uno.createdAt desc");
-            // hiển thị ra những thông báo chưa xóa của user
-            if (service == null) {
-                service = "mess";
-            }
-            if (service.equals("mess")) {
-                if (user != null) {
-                    request.setAttribute("rs", rs);
-
-                    RequestDispatcher dispath = request.getRequestDispatcher("/Home.jsp");
-                    dispath.forward(request, response);
-                } else {
-                    response.sendRedirect("/Login.jsp"); // hết phiên đăng nhập lại
-                }
-            }
+        
             // ẩn thông báo
             if (service.equals("deleteMess")) {
                 int messID = Integer.parseInt(request.getParameter("messID"));

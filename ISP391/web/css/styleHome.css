@@ -1,3 +1,4 @@
+
 /*
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
@@ -191,7 +192,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     background: #f5f5f5;
 }
 #menu-top{
-    height: 70px;
+    height: 100px;
     background-color: gainsboro;
 }
 
@@ -209,9 +210,53 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     line-height: 5px;
 }
 
-#menu-top-right{
-    padding-top: 5px;
+#menu-top-mid1{
+    
 }
+
+#minAmount{
+    width: 400px;
+    height: 40px;
+    color: #495057;
+    padding-left: 20px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    background: #f5f5f5;
+}
+
+#maxAmount{
+    width: 400px;
+    height: 40px;
+    color: #495057;
+    padding-left: 20px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 0 10px 10px 0;
+    background: #f5f5f5;
+}
+
+
+#menu-top-mid1 button{
+    width: 320px;
+    height: 40px;
+    font-size: 22px;
+    color: #FFF;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 9px;
+    background: green;
+    border: none;
+    border-radius: 10px 10px 10px 10px;
+    float: left;
+}
+
+#menu-top-mid2 form select{
+    margin-top: 30px;
+    border-radius: 10px 10px 10px 10px;
+    float: right;
+}
+
 
 #box2{
     width: 40px;
@@ -221,6 +266,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     transition: all 2s;
     border: 3px solid;
     background-color: #01d28e;
+    float: initial;
+    margin-top: 32px
 }
 
 #box2:hover{
@@ -232,6 +279,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 #menu-top-right{
     padding-top: 15px;
     padding-left: 370px;
+    float: left;
 }
 
 .card-body {

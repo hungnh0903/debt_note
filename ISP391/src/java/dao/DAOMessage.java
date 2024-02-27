@@ -141,16 +141,16 @@ public class DAOMessage {
     }
 
     public ResultSet getMessages(String sql) {
+        ResultSet rs = null;
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
-            return rs;
+            rs = ps.executeQuery();
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return null;
+        return rs;
     }
-
+    
     public static void main(String[] args) {
         int n;
         DAOMessage dao = new DAOMessage();
@@ -165,5 +165,5 @@ public class DAOMessage {
 //        Vector<Notification> list = dao.getAll("SELECT * FROM IS1704_ISP391_G2_1.Notifications");
 //        for (Notification notification : list) {
 //            System.out.println(notification);
+        }
     }
-}
