@@ -19,7 +19,6 @@
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
         <script src="./js/bootstrap.bundle.min.js"></script>
-        <script src="script.js"></script>
         <link rel="stylesheet" href="./css/styleHome.css">
         <link rel="stylesheet" href="stylemess.css">
         <meta charset="UTF-8">
@@ -76,6 +75,7 @@
                     </div>
 
                     <div id="search" class="col-lg-6 col-md-6 col-sm-12">
+                        <form action="action"></form>
                         <form action="search" method="get">
                             <input placeholder="Enter name" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
                             <input type="hidden" name="searchType" value="name">
@@ -128,7 +128,7 @@
                         <div id="user" >     
                             <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
                             <div id="dropdown-setting" class="dropdown-menu">
-                                <a class="dropdown-item" href="#">User: ${sessionScope.user.fullName}</a>
+                                <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
                                 <c:if test="${sessionScope.user.isAdmin == 1}">
                                     <a class="dropdown-item" href="admin">Admin Control</a>
                                 </c:if>
@@ -171,6 +171,7 @@
                 </div>
             </div>
         </section>
+        <script src="script.js"></script>
         <div id="menu">
             <div id="menu-top" class="container">
                 <div class="row">
@@ -216,20 +217,20 @@
                         function submitForm() {
                             document.getElementById("sortForm").submit();
                         }
-
+                        
                         document.addEventListener("DOMContentLoaded", function () {
                             var selectElement = document.querySelector("select[name='sortBy']");
                             var placeholderOption = selectElement.querySelector("option[disabled]");
-
+                            
                             selectElement.addEventListener("change", function () {
                                 var selectedOption = this.options[this.selectedIndex];
-
+                                
                                 if (selectedOption.value !== "") {
                                     placeholderOption.textContent = selectedOption.textContent;
                                 }
                             });
                         });
-
+                        
                     </script>
                     <div id="menu-top-left" class="col-lg-2 col-md-2 col-sm-12">
                         <a href="DebtController?service=addDebt"><button id="box2"><i class="fas fa-user-plus"></i></button></a>
