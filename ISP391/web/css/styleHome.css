@@ -211,7 +211,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 }
 
 #menu-top-mid1{
-    
+
 }
 
 #minAmount{
@@ -394,3 +394,75 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 
 }
+
+#popup {
+    display: none;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Màu đen với độ mờ 50% */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Đảm bảo modal hiển thị trên tất cả các phần khác */
+    backdrop-filter: blur(0px); /* Làm mờ nền */
+}
+
+/* CSS để hiển thị modal */
+.modal {
+    z-index: 1001;
+    background-color: ;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-body {
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+}
+
+/* Các style khác cho modal nếu cần */
+.pagination-bottom {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.page-item {
+    margin: 0 5px;
+}
+
+.page-link {
+    text-decoration: none;
+    color: black;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.page-item.active .page-link {
+    background-color: #ccc; /* Change to your desired active color */
+    border: 1px solid #ccc;
+}
+
+.page-link:hover {
+    background-color: #ccc;
+}
+
+.next-page {
+    background-color: #ccc;
+    color: black;
+}
+

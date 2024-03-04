@@ -32,22 +32,23 @@
         <div class="container">
             <div class="table-wrapper">
                 <div class="table-title">
-                    <div class="home-button">
-                        <a href="HomeControl" title="Home" >
-                            <i class="fa fa-home"></i>
-                        </a>
-                        </div>
-                    <div class="row">                        
-                        <div class="col-sm-6">
+
+                    <div class="row align-items-center">                        
+                        <div class="col-sm-5">
                             <h2>Admin <b>Control</b></h2>
                         </div>
-                        <div class="search-container">
+                        <div class="col-sm-5 search-container">
                             <form action="SearchAdmin" method="post" class="form-inline my-2 my-lg-0">
                                 <div id="search" class="col-lg-6 col-md-6 col-sm-12">
                                     <input value="${keep}" placeholder="Tìm kiếm" type="text" name="search" style="background-color: #000000"/>
                                     <button type="submit" name="submit"><i class="fa fa-search"></i></button>
                                 </div>
                             </form>
+                        </div>
+                        <div class="col-sm-1" style="font-size: 40px">
+                            <a href="HomeControl" title="Home" >
+                                <i class="fa fa-home"></i>
+                            </a>
                         </div>
                         <!--                        <div class="col-sm-6">
                                                     <a href="#addEmployeeModal"  class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Add New Product</span></a>
@@ -80,34 +81,34 @@
                     <tbody>
                         <tr>
                             <c:forEach items="${show}" var="o">
-                                <tr >
-                                    <td>${o.uid}</td>      
-                                    <td>${o.fullName}</td>  
-                                    <td>${o.userName}</td>  
-                                    <td>${o.password}</td>
-                                    <td>${o.address}</td>      
-                                    <td>${o.phone}</td>  
-                                    <td>${o.email}</td>  
-                                    <td>${o.isAdmin == 1 ? 'Yes' : 'No'}</td>
-                                    <td>${o.createdDate}</td>  
-                                    <td>${o.updateAt}</td>
-                                    <td>${o.createBy}</td>
-                                    <td>${o.isDelete == 1 ? 'Yes' : 'No'}</td>
-                                    <td>${o.deleteAt}</td>
-                                    <td>${o.deleteBy}</td>
+                            <tr >
+                                <td>${o.uid}</td>      
+                                <td>${o.fullName}</td>  
+                                <td>${o.userName}</td>  
+                                <td>${o.password}</td>
+                                <td>${o.address}</td>      
+                                <td>${o.phone}</td>  
+                                <td>${o.email}</td>  
+                                <td>${o.isAdmin == 1 ? 'Yes' : 'No'}</td>
+                                <td>${o.createdDate}</td>  
+                                <td>${o.updateAt}</td>
+                                <td>${o.createBy}</td>
+                                <td>${o.isDelete == 1 ? 'Yes' : 'No'}</td>
+                                <td>${o.deleteAt}</td>
+                                <td>${o.deleteBy}</td>
 
-                                    <td>
+                                <td>
 
-                                        <a href="#editEmployeeModal" class="edit" data-toggle="modal"
-                                           data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
-                                           data-password="${o.password}" data-address="${o.address}" data-phone="${o.phone}"
-                                           data-email="${o.email}" data-is-admin="${o.isAdmin}">
-                                            <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
-                                        </a>
-                                        <a href="delete?un=${o.userName}" class="delete" data-toggle="modal"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
-
-                                    </td>   
-                                </tr>
+                                    <a href="#editEmployeeModal" class="edit" data-toggle="modal"
+                                       data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
+                                       data-password="${o.password}" data-address="${o.address}" data-phone="${o.phone}"
+                                       data-email="${o.email}" data-is-admin="${o.isAdmin}">
+                                        <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
+                                    </a>
+                                    <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+                                    <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Revive">&#xE5D5;</i></a>
+                                </td>   
+                            </tr>
                         </c:forEach>
 
                         </tr>    
@@ -221,5 +222,68 @@
                 });
             });
         </script>
+        <div id="deleteConfirm" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="delete" method="post">
+                        <input type="hidden" name="userName" readonly>                    
+                        <div class="modal-header">						
+                            <h4 class="modal-title">Delete Confirmation</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        </div>
+                        <div class="modal-body">					
+                            <p>Are you sure you want to delete this account?</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-danger" >Delete</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            $(document).ready(function () {
+                $('.delete').on('click', function () {
+                    var username = $(this).data('username');
+                    $('input[name="userName"]').val(username);
+                    $('#DeleteConfirm').modal('show');
+                });
+            });
+        </script>
+        <div id="reviveConfirmation" class="modal fade">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form action="revive" method="post">
+                        <input type="hidden" name="userName" readonly>                    
+                        <div class="modal-header">						
+                            <h4 class="modal-title">Revive Confirmation</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        </div>
+                        <div class="modal-body">					
+                            <p>Are you sure you want to revive this account?</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-success" >Revive</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            $(document).ready(function () {
+                $('.revive').on('click', function () {
+                    var username = $(this).data('username');
+                    $('input[name="userName"]').val(username);
+                    $('#reviveConfirmation').modal('show');
+                });
+            });
+        </script>
+
     </body>
 </html>

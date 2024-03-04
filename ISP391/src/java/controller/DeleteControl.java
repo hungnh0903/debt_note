@@ -35,9 +35,12 @@ public class DeleteControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        String userName = request.getParameter("un");                
+        String userName = request.getParameter("userName");
+        HttpSession session = request.getSession(false);
+        Users userlist =(Users) session.getAttribute("user");
+        String admin = userlist.getUserName();
         DAOAdmin dao = new DAOAdmin();
-        dao.updateIsDeleteAndDeleteBy(userName);
+        dao.updateIsDeleteAndDeleteBy(admin,userName);
         response.sendRedirect("admin");
     }
 

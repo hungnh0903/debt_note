@@ -23,45 +23,14 @@
         <link rel="stylesheet" href="stylemess.css">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
         <style>
-            .pagination-bottom {
-                margin-top: 20px;
-                text-align: center;
+            .ellipsis {
+                max-width: 200px; /* Adjust the max-width as needed */
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
-
-            .pagination-list {
-                list-style: none;
-                padding: 0;
-                display: flex;
-                align-items: center;
-            }
-
-            .page-item {
-                margin: 0 5px;
-            }
-
-            .page-link {
-                text-decoration: none;
-                color: black; /* Màu chữ đen */
-                padding: 5px 10px;
-                border: 1px solid #ccc; /* Viền xám nhạt */
-                border-radius: 3px;
-            }
-
-            .page-item.active .page-link {
-                background-color: #ccc; /* Change to your desired active color */
-                border: 1px solid #ccc;
-            }
-
-            .page-link:hover {
-                background-color: #ccc; /* Màu nền xám nhạt khi di chuột qua */
-            }
-
-            .next-page {
-                background-color: #ccc; /* Màu nền xám nhạt cho nút Next */
-                color: black; /* Màu chữ đen */
-            }
-
         </style>
     </head>
     <body>
@@ -103,7 +72,6 @@
                                 %>
                                 <a class="dropdown-item" href="#">
                                     <div class="notification-list">
-
                                         <div class="notification-list_content">
                                             <div class="notification-list_img">
                                                 <img src="https://i.imgur.com/CtAQDCP.jpg">
@@ -217,23 +185,24 @@
                         function submitForm() {
                             document.getElementById("sortForm").submit();
                         }
-                        
+
                         document.addEventListener("DOMContentLoaded", function () {
                             var selectElement = document.querySelector("select[name='sortBy']");
                             var placeholderOption = selectElement.querySelector("option[disabled]");
-                            
+
                             selectElement.addEventListener("change", function () {
                                 var selectedOption = this.options[this.selectedIndex];
-                                
+
                                 if (selectedOption.value !== "") {
                                     placeholderOption.textContent = selectedOption.textContent;
                                 }
                             });
                         });
-                        
+
                     </script>
                     <div id="menu-top-left" class="col-lg-2 col-md-2 col-sm-12">
-                        <a href="DebtController?service=addDebt"><button id="box2"><i class="fas fa-user-plus"></i></button></a>
+                        <button id="box2"><i class="fas fa-user-plus"></i></button>
+                            <%@ include file="AddDebt.jsp" %>
                     </div>
                 </div>
             </div>
@@ -243,6 +212,7 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
+                                    <th>ID</th>
                                     <th>Name</th>
                                     <th>Address</th>
                                     <th>Phone number</th>
@@ -251,25 +221,29 @@
                                     <th>Created date</th>
                                     <th>Action</th>
                                 </tr>
-
                             </thead>
+
                             <tbody>
                                 <c:forEach items="${list}" var="o">
                                     <tr>
+                                        <td>${o.debtID}</td>
                                         <td>${o.partnerName}</td>
                                         <td>${o.partnerAddress}</td>
                                         <td>${o.partnerPhone}</td>
                                         <td>${o.partnerEmail}</td>
-                                        <td>${o.totalAmount} VND</td>
+                                        <td style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
                                         <td>${o.createdDate}</td>
                                         <td>
                                             <div>
                                                 <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
-                                                <a href="BillController?service=createBill&deptId=${o.deptId}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
+                                                <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                     <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
-                                                <button type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">Edit</button>
-                                            </div>
+                                                <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
+                                                    <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
+                                                        Edit
+                                                    </button></a>
 
+                                            </div>
                                         </td>
                                     </tr>
                                 </c:forEach>
@@ -367,6 +341,25 @@
                 </div>
             </div>
         </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var addButton = document.getElementById("box2");
+                var popup = document.getElementById("popup");
+                var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
+                addButton.addEventListener("click", function () {
+                    // Hiển thị pop-up
+                    popup.style.display = "flex";
+                });
+
+                if (messDebt && messDebt.trim() !== "") {
+                    // Display the popup
+                    popup.style.display = "flex";
+                }
+                ;
+
+            });
+        </script>
+
     </body>
 </html>
 

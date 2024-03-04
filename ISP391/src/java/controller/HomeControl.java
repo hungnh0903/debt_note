@@ -7,7 +7,7 @@ package controller;
 import dao.DaoDebt;
 import dao.DAOMessage;
 import dao.DaoReciever;
-import entity.Debt;
+import entity.Debtors;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -28,15 +28,6 @@ import java.util.ArrayList;
 @WebServlet(name = "HomeControl", urlPatterns = {"/HomeControl"})
 public class HomeControl extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
@@ -56,7 +47,8 @@ public class HomeControl extends HttpServlet {
                 String keyword = request.getParameter("keyword");
                 String searchType = request.getParameter("searchType");
                 String mess1 = (String) request.getAttribute("mess1");
-                ArrayList<Debt> list = (ArrayList)request.getAttribute("list");
+                String messDebt = request.getParameter("messDebt");
+                ArrayList<Debtors> list = (ArrayList)request.getAttribute("list");
                 int count;
                 int index;
                 Double min = null;
@@ -68,6 +60,9 @@ public class HomeControl extends HttpServlet {
                 }
                 if(mess1==null){
                     mess1="";
+                }
+                if(messDebt == null){
+                    messDebt = "";
                 }
                 if ("name".equals(searchType) ) { // Xử lý tìm kiếm theo tên
                     count = daoDebt.totalDebtSearchByName(user.getUid(), keyword);
@@ -130,6 +125,7 @@ public class HomeControl extends HttpServlet {
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);
                 request.setAttribute("mess1", mess1);
+                request.setAttribute("messDebt", messDebt);
                 RequestDispatcher dispath = request.getRequestDispatcher("Home.jsp");
                 dispath.forward(request, response);
             }

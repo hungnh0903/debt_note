@@ -69,8 +69,24 @@ public class DAOAdmin {
         return n;
     }
 
-    public void updateIsDeleteAndDeleteBy(String userName) {
-        String sql = "UPDATE Users SET isDelete = 1, deletedBy = 'Admin' WHERE userName = ?";
+    public void updateIsDeleteAndDeleteBy(String admin, String userName) {
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        String sql = "UPDATE Users SET isDelete = 1, deletedBy = ?, deletedAt = ? WHERE userName = ?";
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, admin);
+            ps.setTimestamp(2, timestamp);
+            ps.setString(3, userName);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+    }
+
+    public void reviveAccount(String userName) {
+        String sql = "UPDATE Users SET isDelete = 0, deletedBy = null, deletedAt = null WHERE userName = ?";
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
             ps.setString(1, userName);
@@ -103,10 +119,5 @@ public class DAOAdmin {
             db.closeConnection();
         }
         return vector;
-    }
-
-    public static void main(String[] args) {
-        DAOAdmin dao = new DAOAdmin();
-        dao.updateIsDeleteAndDeleteBy("");
     }
 }

@@ -6,7 +6,7 @@ package controller;
 
 import dao.DaoDebt;
 import dao.DAOUser;
-import entity.Debt;
+import entity.Debtors;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;

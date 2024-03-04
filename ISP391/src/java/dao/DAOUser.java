@@ -71,7 +71,7 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }       
+        }
         return null;
     }
 
@@ -123,8 +123,8 @@ public class DAOUser {
         }
         return n;
     }
-    
-    public Users selectUserByUserId (int id) {
+
+    public Users selectUserByUserId(int id) {
         String sql = "SELECT * FROM IS1704_ISP391_G2_1.Users WHERE id = " + id;
         DaoSignUp daoSignUp = new DaoSignUp();
         Vector<Users> user = daoSignUp.getUsersInfo(sql);
@@ -134,8 +134,8 @@ public class DAOUser {
             return user.get(0);
         }
     }
-    
-    public Users selectUserByUserName (String userName) {
+
+    public Users selectUserByUserName(String userName) {
         String sql = "SELECT * FROM IS1704_ISP391_G2_1.Users WHERE userName = '" + userName + "'";
         DaoSignUp daoSignUp = new DaoSignUp();
         Vector<Users> user = daoSignUp.getUsersInfo(sql);
@@ -164,11 +164,11 @@ public class DAOUser {
         }
         return n;
     }
-    
-    public int deleteUser(String userName){
-        int n =0;
+
+    public int deleteUser(String userName) {
+        int n = 0;
         String sql = "UPDATE Users SET isDelete = 1 WHERE userName LIKE '" + userName + "' ";
-        
+
         try {
             Statement state = db.getConnection().createStatement();
             n = state.executeUpdate(sql);
@@ -179,18 +179,20 @@ public class DAOUser {
         }
         return n;
     }
-    
+
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();
 //        Vector<Users> vector = dao.getUsers();
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
-    if (a == null){
+        Users a = dao.login("jane.smith", HashPass.toSHA1("1234"));
+        if (a == null) {
             System.out.println("nooo");
         } else {
             System.out.println("yesss");
         }
+        
+        //int n = dao.resetPassword(HashPass.toSHA1("1234"), 2);
     }
 }
