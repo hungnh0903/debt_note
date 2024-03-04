@@ -36,9 +36,10 @@ public class LoginControl extends HttpServlet {
         String actualCaptcha = (String) mySession.getAttribute("captcha");
         DAOUser dao = new DAOUser();
         Users a = dao.login(username, HashPass.toSHA1(password));
+        Users b = dao.checkUser(username);
 
         if (userEnteredCaptcha.equals(actualCaptcha)) {
-            if (a == null) {
+            if (a == null || b != null) {
                 request.setAttribute("mess1", "Wrong username or password!!!");
                 request.getRequestDispatcher("Login.jsp").forward(request, response);
             } else {

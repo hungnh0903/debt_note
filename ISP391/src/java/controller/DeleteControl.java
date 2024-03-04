@@ -6,6 +6,7 @@ package controller;
 
 
 import dao.DAOAdmin;
+import dao.DAOUser;
 import entity.Users;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -15,6 +16,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.List;
 
 /**
  *
@@ -35,10 +37,22 @@ public class DeleteControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        String userName = request.getParameter("un");                
+        String userName = request.getParameter("userName");   
+        HttpSession session = request.getSession(false);
+        Users userList = (Users) session.getAttribute("user");        
+        String name = userList.getUserName();
         DAOAdmin dao = new DAOAdmin();
-        dao.updateIsDeleteAndDeleteBy(userName);
+        dao.updateIsDeleteAndDeleteBy(name,userName);        
+        Users b = dao.checkAdmin(name);
+//        DAOUser daoU = new DAOUser();
+//        Users c = daoU.checkUser(userName);
+        if (b != null){
         response.sendRedirect("admin");
+        } else {
+            session.setAttribute("user", userList);
+            request.getRequestDispatcher("Login.jsp").forward(request, response);
+        }
+        
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

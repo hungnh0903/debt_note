@@ -18,7 +18,6 @@ import java.sql.Timestamp;
 import java.util.Vector;
 import until.HashPass;
 
-
 /**
  *
  * @author PC
@@ -39,20 +38,23 @@ public class EditAdmin extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         DAOAdmin dao = new DAOAdmin();
-      Vector<Users> str = dao.viewUsers();
-      HttpSession session = request.getSession();
-      session.getAttribute("info");
-      String fullName = request.getParameter("fullname");
-      String userName = request.getParameter("userName");
-      String password = request.getParameter("password");
-      String address = request.getParameter("address");
-      String phone = request.getParameter("phone");
-      String email = request.getParameter("email");
-      int isAdmin = Integer.parseInt(request.getParameter("isAdmin")) ;
-      String hashedPassword = HashPass.toSHA1(password);
-      dao.updateAdmin(fullName, userName, hashedPassword, address, phone, email, isAdmin);
-      response.sendRedirect("admin");
-      
+        Vector<Users> str = dao.viewUsers();
+        HttpSession session = request.getSession();
+        session.getAttribute("info");
+        String fullName = request.getParameter("fullname");
+        String userName = request.getParameter("userName");
+        String address = request.getParameter("address");
+        String phone = request.getParameter("phone");
+        String email = request.getParameter("email");
+        int isAdmin = 0;
+        String isAdminParameter = request.getParameter("isAdmin");
+        if (isAdminParameter != null && !isAdminParameter.isEmpty()) {
+            isAdmin = Integer.parseInt(isAdminParameter);
+        }
+        dao.updateAdmin(fullName, userName, address, phone, email, isAdmin);
+
+        response.sendRedirect("admin");
+
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

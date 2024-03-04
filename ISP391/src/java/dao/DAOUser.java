@@ -74,6 +74,29 @@ public class DAOUser {
         }       
         return null;
     }
+    
+        public Users checkUser(String user) {
+        try {
+            String sql = "select * from Users "
+                    + "where isDelete = 1 and userName =?";
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, user);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                return new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14));
+            }
+
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }       
+        return null;
+    }
 
     public Users getUser(String sql) {
         Users user = null;
@@ -186,11 +209,12 @@ public class DAOUser {
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
-    if (a == null){
-            System.out.println("nooo");
-        } else {
-            System.out.println("yesss");
-        }
+//    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
+//    if (a == null){
+//            System.out.println("nooo");
+//        } else {
+//            System.out.println("yesss");
+//        }
+    dao.checkUser("nam");
     }
 }

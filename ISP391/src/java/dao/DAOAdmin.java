@@ -10,6 +10,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -48,11 +50,10 @@ public class DAOAdmin {
         return vector;
     }
 
-    public int updateAdmin(String fullname, String userName, String pass, String address, String phone, String email, int isAdmin) {
+    public int updateAdmin(String fullname, String userName, String address, String phone, String email, int isAdmin) {
         int n = 0;
         String sql = "UPDATE Users "
-                + "SET fullName = '" + fullname + "', "
-                + "password = '" + pass + "', "
+                + "SET fullName = '" + fullname + "', "                
                 + "address = '" + address + "', "
                 + "phone = '" + phone + "', "
                 + "email = '" + email + "', "
@@ -69,17 +70,43 @@ public class DAOAdmin {
         return n;
     }
 
-    public void updateIsDeleteAndDeleteBy(String userName) {
-        String sql = "UPDATE Users SET isDelete = 1, deletedBy = 'Admin' WHERE userName = ?";
+    public void updateIsDeleteAndDeleteBy(String admin,String userName) {
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        String sql = "UPDATE Users SET isAdmin = 0, isDelete = 1, deletedBy = ? , deletedAt = ? WHERE userName = ?";
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
-            ps.setString(1, userName);
+            ps.setString(1, admin);
+            ps.setTimestamp(2, timestamp);
+            ps.setString(3, userName);
             ps.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
             db.closeConnection();
         }
+    }
+    
+            public Users checkAdmin(String user) {
+        try {
+            String sql = "select * from Users "
+                    + "where isAdmin = 1 and userName =?";
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, user);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                return new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14));
+            }
+
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }       
+        return null;
     }
 
     public Vector<Users> searchUser(String user) {
@@ -104,9 +131,20 @@ public class DAOAdmin {
         }
         return vector;
     }
+        public void reviveAccount(String userName) {
+        String sql = "UPDATE Users SET isDelete = 0, deletedBy = null , deletedAt = null WHERE userName = ?";
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, userName);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+    }
 
     public static void main(String[] args) {
-        DAOAdmin dao = new DAOAdmin();
-        dao.updateIsDeleteAndDeleteBy("");
+        DAOAdmin dao = new DAOAdmin();        
     }
 }
