@@ -39,10 +39,20 @@ public class AdminControl extends HttpServlet {
         Vector<Users> str = dao.viewUsers();
         HttpSession session = request.getSession();
         session.setAttribute("info", str);
-        request.setAttribute("show", str);        
+        request.setAttribute("show", str);
+        Users userList = (Users) session.getAttribute("user");
+        int isAdmin = userList.getIsAdmin();
+        int isDelete = userList.getIsDelete();
+        if(isAdmin == 1 && isDelete == 0){
         request.getRequestDispatcher("AdminControl.jsp").forward(request, response);
-
+        }else if ( isDelete == 1){
+        request.getRequestDispatcher("Login.jsp").forward(request, response);
+        } else {
+            request.getRequestDispatcher("Home.jsp").forward(request, response);
+        }         
     }
+            
+    
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**

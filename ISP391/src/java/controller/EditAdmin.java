@@ -43,7 +43,6 @@ public class EditAdmin extends HttpServlet {
         session.getAttribute("info");
         String fullName = request.getParameter("fullname");
         String userName = request.getParameter("userName");
-        String password = request.getParameter("password");
         String address = request.getParameter("address");
         String phone = request.getParameter("phone");
         String email = request.getParameter("email");
@@ -52,12 +51,8 @@ public class EditAdmin extends HttpServlet {
         if (isAdminParameter != null && !isAdminParameter.isEmpty()) {
             isAdmin = Integer.parseInt(isAdminParameter);
         }
-        if (password.length() < 20) {
-            String hashedPassword = HashPass.toSHA1(password);
-            dao.updateAdmin(fullName, userName, hashedPassword, address, phone, email, isAdmin);
-        } else if (password.length() > 20) {
-            dao.updateAdmin(fullName, userName, password, address, phone, email, isAdmin);
-        }
+        dao.updateAdmin(fullName, userName, address, phone, email, isAdmin);
+
         response.sendRedirect("admin");
 
     }

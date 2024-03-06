@@ -32,9 +32,10 @@
         <div class="container">
             <div class="table-wrapper">
                 <div class="table-title">
-
-                    <div class="row align-items-center">                        
-                        <div class="col-sm-5">
+                    <div class="home-button">                        
+                        </div>
+                    <div class="row">                        
+                        <div class="col-sm-6">
                             <h2>Admin <b>Control</b></h2>
                         </div>
                         <div class="col-sm-5 search-container">
@@ -63,7 +64,6 @@
                             <th>ID</th>
                             <th>Full Name</th>
                             <th>User Name</th>
-                            <th>Password</th>
                             <th>Address</th>
                             <th>Phone</th>
                             <th>Email</th>
@@ -71,9 +71,9 @@
                             <th>createdDate</th>
                             <th>updateAt</th>
                             <th>createBy</th>
-                            <th>isDelete</th>
-                            <th>deleteAt</th>
-                            <th>deleteBy</th>
+                            <th>isBanned</th>
+                            <th>Banned At</th>
+                            <th>Banned By</th>
                             <th>Action</th>
 
                     </thead>
@@ -81,11 +81,11 @@
                     <tbody>
                         <tr>
                             <c:forEach items="${show}" var="o">
+                                <c:if test="${o.userName != sessionScope.user.userName}">
                             <tr >
                                 <td>${o.uid}</td>      
                                 <td>${o.fullName}</td>  
                                 <td>${o.userName}</td>  
-                                <td>${o.password}</td>
                                 <td>${o.address}</td>      
                                 <td>${o.phone}</td>  
                                 <td>${o.email}</td>  
@@ -98,17 +98,24 @@
                                 <td>${o.deleteBy}</td>
 
                                 <td>
-
+                                    <c:if test="${o.isDelete == 0}">
                                     <a href="#editEmployeeModal" class="edit" data-toggle="modal"
                                        data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
-                                       data-password="${o.password}" data-address="${o.address}" data-phone="${o.phone}"
+                                        data-address="${o.address}" data-phone="${o.phone}"
                                        data-email="${o.email}" data-is-admin="${o.isAdmin}">
                                         <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
                                     </a>
-                                    <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
-                                    <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Revive">&#xE5D5;</i></a>
+                                    </c:if>
+                                    <c:if test="${o.isDelete == 0}">
+                                        <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+                                    </c:if>                     
+      
+                                    <c:if test="${o.isDelete == 1}">
+                                        <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Refresh">&#xE5D5;</i></a>
+                                    </c:if>
                                 </td>   
                             </tr>
+                            </c:if>
                         </c:forEach>
 
                         </tr>    
@@ -135,7 +142,7 @@
 
                             <div class="form-group">
                                 <label>User id</label>
-                                <input type="text" name="user_id" id="user_id" value ="user_id" readonly required>
+                                <input type="text" name="user_id" id="user_id" value ="user_id" disabled required>
                             </div>
                             <div class="form-group">
                                 <label>Full Name</label>
@@ -143,11 +150,7 @@
                             </div>
                             <div class="form-group">
                                 <label>User Name</label>
-                                <input type="text" name="userName" id="userName" value ="userName"  readonly required>
-                            </div>
-                            <div class="form-group">
-                                <label>Password</label>
-                                <input name="password" type="text" class="form-control" required>
+                                <input type="text" name="userName" id="userName" value ="userName"  disabled required>
                             </div>
                             <div class="form-group">
                                 <label>Address</label>
@@ -159,7 +162,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Email</label>
-                                <input name="email" type="text" class="form-control"  required>
+                                <input name="email" type="text" class="form-control" disabled required>
                             </div>
                             <div class="form-group">
                                 <label>isAdmin</label>
@@ -189,7 +192,6 @@
                     var userId = $(this).data('user-id');
                     var fullname = $(this).data('fullname');
                     var username = $(this).data('username');
-                    var password = $(this).data('password');
                     var address = $(this).data('address');
                     var phone = $(this).data('phone');
                     var email = $(this).data('email');
@@ -199,7 +201,6 @@
                     $('#user_id').val(userId);
                     $('input[name="fullname"]').val(fullname);
                     $('#userName').val(username);
-                    $('input[name="password"]').val(password);
                     $('input[name="address"]').val(address);
                     $('input[name="phone"]').val(phone);
                     $('input[name="email"]').val(email);
@@ -222,21 +223,22 @@
                 });
             });
         </script>
+
         <div id="deleteConfirm" class="modal fade">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <form action="delete" method="post">
                         <input type="hidden" name="userName" readonly>                    
                         <div class="modal-header">						
-                            <h4 class="modal-title">Delete Confirmation</h4>
+                            <h4 class="modal-title">Ban Confirmation</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
                         <div class="modal-body">					
-                            <p>Are you sure you want to delete this account?</p>
+                            <p>Are you sure you want to ban this account?</p>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-danger" >Delete</button>
+                            <button type="submit" class="btn btn-danger" >Ban</button>
                         </div>
                     </form>
                 </div>
@@ -253,6 +255,7 @@
                 });
             });
         </script>
+
         <div id="reviveConfirmation" class="modal fade">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -284,6 +287,10 @@
                 });
             });
         </script>
+
+
+
+
 
     </body>
 </html>

@@ -71,7 +71,30 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }
+        }       
+        return null;
+    }
+    
+        public Users checkUser(String user) {
+        try {
+            String sql = "select * from Users "
+                    + "where isDelete = 1 and userName =?";
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ps.setString(1, user);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                return new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14));
+            }
+
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }       
         return null;
     }
 
@@ -123,8 +146,8 @@ public class DAOUser {
         }
         return n;
     }
-
-    public Users selectUserByUserId(int id) {
+    
+    public Users selectUserByUserId (int id) {
         String sql = "SELECT * FROM IS1704_ISP391_G2_1.Users WHERE id = " + id;
         DaoSignUp daoSignUp = new DaoSignUp();
         Vector<Users> user = daoSignUp.getUsersInfo(sql);
@@ -164,11 +187,11 @@ public class DAOUser {
         }
         return n;
     }
-
-    public int deleteUser(String userName) {
-        int n = 0;
+    
+    public int deleteUser(String userName){
+        int n =0;
         String sql = "UPDATE Users SET isDelete = 1 WHERE userName LIKE '" + userName + "' ";
-
+        
         try {
             Statement state = db.getConnection().createStatement();
             n = state.executeUpdate(sql);
@@ -179,20 +202,19 @@ public class DAOUser {
         }
         return n;
     }
-
+    
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();
 //        Vector<Users> vector = dao.getUsers();
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-        Users a = dao.login("jane.smith", HashPass.toSHA1("1234"));
-        if (a == null) {
-            System.out.println("nooo");
-        } else {
-            System.out.println("yesss");
-        }
-        
-        //int n = dao.resetPassword(HashPass.toSHA1("1234"), 2);
+//    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
+//    if (a == null){
+//            System.out.println("nooo");
+//        } else {
+//            System.out.println("yesss");
+//        }
+    dao.checkUser("nam");
     }
 }
