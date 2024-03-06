@@ -5,8 +5,8 @@
 package controller;
 
 import dao.DaoDebt;
-import entity.Debt;
-import entity.Debt_Repayment;
+import entity.Debtors;
+import entity.Debt_Details;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -42,7 +42,7 @@ public class BillController extends HttpServlet {
                 }
                 String partnerName = request.getParameter("partnerName");
                 int deptId = Integer.parseInt(request.getParameter("deptId"));
-                ArrayList<Debt> list = daoDebt.pagingDebt(1, user.getUid());
+                ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
                 request.setAttribute("index", 1);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
@@ -70,7 +70,7 @@ public class BillController extends HttpServlet {
                     Timestamp createdDate = new Timestamp(System.currentTimeMillis());
                     int deptId = Integer.parseInt(request.getParameter("deptId"));
 
-                    Debt_Repayment debtR = new Debt_Repayment(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status);
+                    Debt_Details debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status);
                     int n = daoDebt.addDebtRepayment(debtR);
 
                     if (n == 0) {

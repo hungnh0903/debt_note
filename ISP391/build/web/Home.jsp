@@ -133,6 +133,7 @@
                                     <a class="dropdown-item" href="admin">Admin Control</a>
                                 </c:if>
                                 <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
+                                <a class="dropdown-item" href="Feedback.jsp">Send feedback</a>
                                 <a class="dropdown-item" href="Logout">Logout</a>
                             </div>
                         </div>

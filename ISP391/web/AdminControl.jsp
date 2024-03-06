@@ -32,10 +32,7 @@
         <div class="container">
             <div class="table-wrapper">
                 <div class="table-title">
-                    <div class="home-button">
-                        <a href="HomeControl" title="Home" >
-                            <i class="fa fa-home"></i>
-                        </a>
+                    <div class="home-button">                        
                         </div>
                     <div class="row">                        
                         <div class="col-sm-6">
@@ -50,7 +47,7 @@
                             </form>
                         </div>
                         <div class="col-sm-1" style="font-size: 40px">
-                            <a href="DebtController?index=1&service=paging" title="Home" >
+                            <a href="HomeControl" title="Home" >
                                 <i class="fa fa-home"></i>
                             </a>
                         </div>

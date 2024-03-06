@@ -4,6 +4,7 @@
  */
 package dao;
 
+import entity.Debtors;
 import entity.Users;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -53,7 +54,7 @@ public class DAOAdmin {
     public int updateAdmin(String fullname, String userName, String address, String phone, String email, int isAdmin) {
         int n = 0;
         String sql = "UPDATE Users "
-                + "SET fullName = '" + fullname + "', "                
+                + "SET fullName = '" + fullname + "', "
                 + "address = '" + address + "', "
                 + "phone = '" + phone + "', "
                 + "email = '" + email + "', "
@@ -70,7 +71,7 @@ public class DAOAdmin {
         return n;
     }
 
-    public void updateIsDeleteAndDeleteBy(String admin,String userName) {
+    public void updateIsDeleteAndDeleteBy(String admin, String userName) {
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
         String sql = "UPDATE Users SET isAdmin = 0, isDelete = 1, deletedBy = ? , deletedAt = ? WHERE userName = ?";
         try {
@@ -85,8 +86,8 @@ public class DAOAdmin {
             db.closeConnection();
         }
     }
-    
-            public Users checkAdmin(String user) {
+
+    public Users checkAdmin(String user) {
         try {
             String sql = "select * from Users "
                     + "where isAdmin = 1 and userName =?";
@@ -105,7 +106,7 @@ public class DAOAdmin {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }       
+        }
         return null;
     }
 
@@ -131,7 +132,8 @@ public class DAOAdmin {
         }
         return vector;
     }
-        public void reviveAccount(String userName) {
+
+    public void reviveAccount(String userName) {
         String sql = "UPDATE Users SET isDelete = 0, deletedBy = null , deletedAt = null WHERE userName = ?";
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
@@ -144,7 +146,24 @@ public class DAOAdmin {
         }
     }
 
+    public int sendFeedback(String text, int uid) {
+        int n = 0;
+        String sql = "insert into feedback ( description, isDelete, userID) values (?,0,?);";
+        try {
+            PreparedStatement pre = db.getConnection().prepareStatement(sql);
+            pre.setString(1, text);
+            pre.setInt(2, uid);
+            n = pre.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+        System.out.println(sql);
+        return n;
+    }
+
     public static void main(String[] args) {
-        DAOAdmin dao = new DAOAdmin();        
+        DAOAdmin dao = new DAOAdmin();
     }
 }

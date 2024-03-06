@@ -5,7 +5,7 @@
 package controller;
 
 import dao.DaoDebt;
-import entity.Debt;
+import entity.Debtors;
 import entity.Users;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -44,7 +44,7 @@ public class SearchController extends HttpServlet {
             String keywordString = request.getParameter("keyword") == null ? "" : request.getParameter("keyword");
             String searchType = request.getParameter("searchType");
 
-            ArrayList<Debt> list = new ArrayList<>();
+            ArrayList<Debtors> list = new ArrayList<>();
             int count = 0;
 
             if ("name".equals(searchType)) {

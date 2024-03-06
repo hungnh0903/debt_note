@@ -4,7 +4,7 @@
  */
 package controller;
 
-import entity.Debt;
+import entity.Debtors;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -40,7 +40,7 @@ public class DebtController extends HttpServlet {
         if (service.equals("addDebt")) {
             String submit = request.getParameter("submit");
             if (submit == null) {
-                ArrayList<Debt> list = daoDebt.pagingDebt(1, user.getUid());
+                ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
                 request.setAttribute("index", 1);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
@@ -74,13 +74,13 @@ public class DebtController extends HttpServlet {
                 boolean isEmailValid = email == null || email.isEmpty() || email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$");
 
                 if (isPhoneValid && isEmailValid && amount >= 1000) {
-                    Debt debt = new Debt(0, user.getUid(), partName, partnerType, address, phone, email,
+                    Debtors debt = new Debtors(0, user.getUid(), partName, partnerType, address, phone, email,
                             amount, createdDate, user.getUserName(), 0, null, null, description, timestampDueDate);
                     int n = daoDebt.addDebt(debt);
 
                     response.sendRedirect("HomeControl?index=1");
                 } else {
-                    ArrayList<Debt> list = daoDebt.pagingDebt(1, user.getUid());
+                    ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
                     request.setAttribute("index", 1);
                     request.setAttribute("endPage", endPage);
                     request.setAttribute("list", list);

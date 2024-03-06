@@ -4,8 +4,8 @@
  */
 package dao;
 
-import entity.Debt;
-import entity.Debt_Repayment;
+import entity.Debtors;
+import entity.Debt_Details;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -29,7 +29,7 @@ public class DaoDebt {
 
     public int totalDebt(int userID) {
         int n = 0;
-        String query = "SELECT COUNT(*) FROM Debts WHERE userID = " + userID;
+        String query = "SELECT COUNT(*) FROM Debtors WHERE userID = " + userID;
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);
@@ -47,7 +47,7 @@ public class DaoDebt {
 
     public int totalDebtSearchByName(int userID, String keyword) {
         int n = 0;
-        String query = "SELECT COUNT(*) FROM Debts WHERE userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
+        String query = "SELECT COUNT(*) FROM Debtors WHERE userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);
@@ -62,12 +62,12 @@ public class DaoDebt {
         }
         return n;
     }
-    
-    public int totalDebtSearchByAmount(int userID, double min, double max ) {
+
+    public int totalDebtSearchByAmount(int userID, double min, double max) {
         int n = 0;
         String query = "select count(*)"
-                    + "from Debts\n"
-                    + "where userID = " + userID + " and totalAmount >= "+ min +" and totalAmount <= "+max;
+                + "from Debtors\n"
+                + "where userID = " + userID + " and totalAmount >= " + min + " and totalAmount <= " + max;
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);
@@ -83,35 +83,36 @@ public class DaoDebt {
         return n;
     }
 
-    public ArrayList pagingDebt(int index, int userID) {
-        ArrayList<Debt> list = new ArrayList();
-        String query = "SELECT * FROM Debts "
-                + " WHERE userID = " + userID
-                + " ORDER BY createdDate DESC"
-                + " LIMIT ?, 5;";
+    public ArrayList<Debtors> pagingDebt(int index, int userID) {
+        ArrayList<Debtors> list = new ArrayList();
+        String query = "SELECT * "
+                + " FROM Debtors"
+                + " WHERE userID = ? "
+                + " ORDER BY createdDate DESC "
+                + " LIMIT ?, 5";
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(query);
-            ps.setInt(1, (index - 1) * 5);
+            ps.setInt(1, userID);
+            ps.setInt(2, (index - 1) * 5);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 int id = rs.getInt("id");
                 int uid = rs.getInt("userID");
                 String partnerName = rs.getString("partnerName");
-                int partnerType = rs.getInt("partnerType");
                 String partnerAddress = rs.getString("partnerAddress");
                 String partnerPhone = rs.getString("partnerPhone");
                 String partnerEmail = rs.getString("partnerEmail");
-                double totalAmount = rs.getDouble("totalAmount");
                 Timestamp createdDate = rs.getTimestamp("createdDate");
                 String createBy = rs.getString("createdBy");
                 int isDelete = rs.getInt("isDelete");
                 Timestamp deleteAt = rs.getTimestamp("deletedAt");
                 String deleteBy = rs.getString("deletedBy");
                 String description = rs.getString("description");
-                Timestamp dueDate = rs.getTimestamp("dueDate");
-                list.add(new Debt(id, uid, partnerName, partnerType, partnerAddress,
+                int debtorID = rs.getInt("debtorID");
+                Double totalAmount = rs.getDouble("totalAmount");
+                list.add(new Debtors(id, uid, partnerName, partnerAddress,
                         partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
-                        isDelete, deleteAt, deleteBy, description, dueDate));
+                        isDelete, deleteAt, deleteBy, description, debtorID));
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
@@ -121,30 +122,28 @@ public class DaoDebt {
 
         return list;
     }
-    
-    public int addDebt(Debt debt) {
+
+    public int addDebt(Debtors debt) {
         int n = 0;
-        String sql = "INSERT INTO IS1704_ISP391_G2_1.Debts "
-                + "(id, userID, partnerName, partnerType, partnerAddress, partnerPhone, partnerEmail, totalAmount, "
-                + " createdDate, createdBy, isDelete, deletedAt, deletedBy, description, dueDate) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO IS1704_ISP391_G2_1.Debtors "
+                + "(id, userID, partnerName, partnerAddress, partnerPhone, partnerEmail, "
+                + " createdDate, createdBy, isDelete, deletedAt, deletedBy, description, totalAmount) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
-            pre.setInt(1, debt.getDeptId());
+            pre.setInt(1, debt.getDebtID());
             pre.setInt(2, debt.getUid());
             pre.setString(3, debt.getPartnerName());
-            pre.setInt(4, debt.getPartnerType());
-            pre.setString(5, debt.getPartnerAddress());
-            pre.setString(6, debt.getPartnerPhone());
-            pre.setString(7, debt.getPartnerEmail());
-            pre.setDouble(8, debt.getTotalAmount());
-            pre.setTimestamp(9, debt.getCreatedDate());
-            pre.setString(10, debt.getCreateBy());
-            pre.setInt(11, debt.getIsDelete());
-            pre.setTimestamp(12, debt.getDeleteAt());
-            pre.setString(13, debt.getDeleteBy());
-            pre.setString(14, debt.getDescription());
-            pre.setTimestamp(15, debt.getDueDate());
+            pre.setString(4, debt.getPartnerAddress());
+            pre.setString(5, debt.getPartnerPhone());
+            pre.setString(6, debt.getPartnerEmail());
+            pre.setTimestamp(7, debt.getCreatedDate());
+            pre.setString(8, debt.getCreateBy());
+            pre.setInt(9, debt.getIsDelete());
+            pre.setTimestamp(10, debt.getDeleteAt());
+            pre.setString(11, debt.getDeleteBy());
+            pre.setString(12, debt.getDescription());
+            pre.setDouble(13, debt.getTotalAmount());
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -154,8 +153,8 @@ public class DaoDebt {
         System.out.println(sql);
         return n;
     }
-    
-    public int addDebtRepayment(Debt_Repayment deptR){
+
+    public int addDebtRepayment(Debt_Details deptR) {
         int n = 0;
         String sql = "INSERT INTO IS1704_ISP391_G2_1.Debt_repayments "
                 + "(id, debtID, amount, createdDate, createdBy, isDelete, deletedAt, deletedBy, description, status) "
@@ -175,19 +174,18 @@ public class DaoDebt {
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
-        }
-        finally {
+        } finally {
             db.closeConnection();
         }
         System.out.println(sql);
         return n;
     }
 
-    public ArrayList<Debt> searchByName(int index, int userID, String keyword) {
-        ArrayList<Debt> listDebts = new ArrayList<>();
+    public ArrayList<Debtors> searchByName(int index, int userID, String keyword) {
+        ArrayList<Debtors> listDebts = new ArrayList<>();
         try {
             String sql = "select id, partnerName, partnerAddress, partnerPhone, partnerEmail, totalAmount, createdDate\n"
-                    + "from Debts\n"
+                    + "from Debtors\n"
                     + "where userID = " + userID + " and ( partnerName like '%" + keyword + "%' )"
                     + " ORDER BY createdDate DESC"
                     + " LIMIT " + (index - 1) * 5 + ", 5;";
@@ -195,7 +193,7 @@ public class DaoDebt {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                listDebts.add(new Debt(rs.getInt(1),
+                listDebts.add(new Debtors(rs.getInt(1),
                         rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
@@ -207,21 +205,20 @@ public class DaoDebt {
 
         return listDebts;
     }
-    
-    
-    public ArrayList<Debt> searchByAmount(int index, int userID, double min, double max ) {
-        ArrayList<Debt> listDebts = new ArrayList<>();
+
+    public ArrayList<Debtors> searchByAmount(int index, int userID, double min, double max) {
+        ArrayList<Debtors> listDebts = new ArrayList<>();
         try {
             String sql = "select id, partnerName, partnerAddress, partnerPhone, partnerEmail, totalAmount, createdDate\n"
-                    + "from Debts\n"
-                    + "where userID = " + userID + " and totalAmount >= "+ min +" and totalAmount <= "+max
+                    + "from Debtors\n"
+                    + "where userID = " + userID + " and totalAmount >= " + min + " and totalAmount <= " + max
                     + " ORDER BY createdDate DESC"
                     + " LIMIT " + (index - 1) * 5 + ", 5;";
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                listDebts.add(new Debt(rs.getInt(1),
+                listDebts.add(new Debtors(rs.getInt(1),
                         rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
@@ -233,11 +230,9 @@ public class DaoDebt {
 
         return listDebts;
     }
-    
-    
 
-    public ArrayList<Debt> sortByPartnerNameAsc(int index, int userID) {
-        ArrayList<Debt> listDebts = new ArrayList<>();
+    public ArrayList<Debtors> sortByPartnerNameAsc(int index, int userID) {
+        ArrayList<Debtors> listDebts = new ArrayList<>();
         try {
             String sql = "select id, partnerName, partnerAddress, partnerPhone, partnerEmail, totalAmount, createdDate\n"
                     + "from Debts\n"
@@ -248,7 +243,7 @@ public class DaoDebt {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                listDebts.add(new Debt(rs.getInt(1),
+                listDebts.add(new Debtors(rs.getInt(1),
                         rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
@@ -261,11 +256,11 @@ public class DaoDebt {
         return listDebts;
     }
 
-    public ArrayList<Debt> sortByPartnerNameDesc(int index, int userID) {
-        ArrayList<Debt> listDebts = new ArrayList<>();
+    public ArrayList<Debtors> sortByPartnerNameDesc(int index, int userID) {
+        ArrayList<Debtors> listDebts = new ArrayList<>();
         try {
             String sql = "select id, partnerName, partnerAddress, partnerPhone, partnerEmail, totalAmount, createdDate\n"
-                    + "from Debts\n"
+                    + "from Debts"
                     + "where userID = " + userID
                     + " ORDER BY partnerName DESC"
                     + " LIMIT " + (index - 1) * 5 + ", 5;";
@@ -273,7 +268,7 @@ public class DaoDebt {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                listDebts.add(new Debt(rs.getInt(1),
+                listDebts.add(new Debtors(rs.getInt(1),
                         rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
@@ -286,9 +281,8 @@ public class DaoDebt {
         return listDebts;
     }
 
-
-    public ArrayList<Debt> sortByTotalAmountDesc(int index, int userID) {
-        ArrayList<Debt> listDebts = new ArrayList<>();
+    public ArrayList<Debtors> sortByTotalAmountDesc(int index, int userID) {
+        ArrayList<Debtors> listDebts = new ArrayList<>();
         try {
             String sql = "select id, partnerName, partnerAddress, partnerPhone, partnerEmail, totalAmount, createdDate\n"
                     + "from Debts\n"
@@ -299,7 +293,7 @@ public class DaoDebt {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                listDebts.add(new Debt(rs.getInt(1),
+                listDebts.add(new Debtors(rs.getInt(1),
                         rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
@@ -312,8 +306,8 @@ public class DaoDebt {
         return listDebts;
     }
 
-    public ArrayList<Debt> sortByTotalAmountAsc(int index, int userID) {
-        ArrayList<Debt> listDebts = new ArrayList<>();
+    public ArrayList<Debtors> sortByTotalAmountAsc(int index, int userID) {
+        ArrayList<Debtors> listDebts = new ArrayList<>();
         try {
             String sql = "select id, partnerName, partnerAddress, partnerPhone, partnerEmail, totalAmount, createdDate\n"
                     + "from Debts\n"
@@ -324,7 +318,7 @@ public class DaoDebt {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                listDebts.add(new Debt(rs.getInt(1),
+                listDebts.add(new Debtors(rs.getInt(1),
                         rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         rs.getDouble(6), rs.getTimestamp(7)));
             }
@@ -336,17 +330,85 @@ public class DaoDebt {
 
         return listDebts;
     }
+    
+    public int updateDebt(Debtors debt){
+        int n = 0;
+        String sql = "UPDATE Debtors "
+                + "SET partnerName = ? "
+                + ", partnerAddress = ? "
+                + ", partnerPhone = ?"
+                + ", partnerEmail = ?"
+                + ", description = ? "
+                + "  WHERE id = ?";
+        
+        try {
+            PreparedStatement pre = db.getConnection().prepareStatement(sql);
+            pre.setString(1, debt.getPartnerName());
+            pre.setString(2, debt.getPartnerAddress());
+            pre.setString(3, debt.getPartnerPhone());
+            pre.setString(4, debt.getPartnerEmail());
+            pre.setString(5, debt.getDescription());
+            pre.setInt(6, debt.getDebtID());
+            n = pre.executeUpdate();
+        } catch (SQLException ex) {
+            Logger.getLogger(DaoDebt.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+    
+    public Debtors getDebtor(int debtID) {
+        Debtors debt = new Debtors();
+        String query = "SELECT * "
+                + " FROM Debtors"
+                + " WHERE id = ? ";
+
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(query);
+            ps.setInt(1, debtID);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int uid = rs.getInt("userID");
+                String partnerName = rs.getString("partnerName");
+                String partnerAddress = rs.getString("partnerAddress");
+                String partnerPhone = rs.getString("partnerPhone");
+                String partnerEmail = rs.getString("partnerEmail");
+                Timestamp createdDate = rs.getTimestamp("createdDate");
+                String createBy = rs.getString("createdBy");
+                int isDelete = rs.getInt("isDelete");
+                Timestamp deleteAt = rs.getTimestamp("deletedAt");
+                String deleteBy = rs.getString("deletedBy");
+                String description = rs.getString("description");
+                int debtorID = rs.getInt("debtorID");
+                Double totalAmount = rs.getDouble("totalAmount");
+                debt = new Debtors(id, uid, partnerName, partnerAddress,
+                        partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
+                        isDelete, deleteAt, deleteBy, description, debtorID);
+                
+                
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return debt;
+    }
 
     public static void main(String[] args) {
         DaoDebt dao = new DaoDebt();
-        ArrayList<Debt> listSearch = dao.searchByAmount(1, 3, 10000, 20000);
-        for (Debt debt : listSearch) {
+        ArrayList<Debtors> listSearch = dao.pagingDebt(1, 3);
+        for (Debtors debt : listSearch) {
             System.out.println(debt);
         }
-
-        int n = dao.totalDebtSearchByAmount(3,10000,20000);
-        System.out.println("total debt found:"+ n);
-        
+//        Debtors debt = new Debtors(28, "Huy Mat Ho", "Ha Noi", null, null, 0, null);
+//        int n = dao.updateDebt(debt);
+//        System.out.println(n);
+//        int n = dao.totalDebtSearchByAmount(3, 10000, 20000);
+//        System.out.println("total debt found:" + n);
     }
 
 }

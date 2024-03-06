@@ -10,12 +10,11 @@ import java.sql.Timestamp;
  *
  * @author PC
  */
-public class Debt {
+public class Debtors {
     
-    private int deptId;
+    private int debtID;
     private int uid;
     private String partnerName;
-    private int partnerType;
     private String partnerAddress;
     private String partnerPhone;
     private String partnerEmail;
@@ -26,17 +25,16 @@ public class Debt {
     private Timestamp deleteAt;
     private String deleteBy;
     private String description;
-    private Timestamp dueDate;
+    private int debtorID;
     
-    public Debt() {
+    public Debtors() {
         
     }
 
-    public Debt(int deptId, int uid, String partnerName, int partnerType, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description, Timestamp dueDate) {
-        this.deptId = deptId;
+    public Debtors(int debtID, int uid, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description, int debtorID) {
+        this.debtID = debtID;
         this.uid = uid;
         this.partnerName = partnerName;
-        this.partnerType = partnerType;
         this.partnerAddress = partnerAddress;
         this.partnerPhone = partnerPhone;
         this.partnerEmail = partnerEmail;
@@ -47,11 +45,11 @@ public class Debt {
         this.deleteAt = deleteAt;
         this.deleteBy = deleteBy;
         this.description = description;
-        this.dueDate = dueDate;
+        this.debtorID = debtorID;
     }
-    
-    public Debt(int deptId, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
-        this.deptId = deptId;
+
+    public Debtors(int debtID, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
+        this.debtID = debtID;
         this.partnerName = partnerName;
         this.partnerAddress = partnerAddress;
         this.partnerPhone = partnerPhone;
@@ -61,14 +59,14 @@ public class Debt {
         
     }
 
-    public int getDeptId() {
-        return deptId;
+    public int getDebtID() {
+        return debtID;
     }
 
-    public void setDeptId(int deptId) {
-        this.deptId = deptId;
+    public void setDebtID(int debtID) {
+        this.debtID = debtID;
     }
-
+    
     public int getUid() {
         return uid;
     }
@@ -83,14 +81,6 @@ public class Debt {
 
     public void setPartnerName(String partnerName) {
         this.partnerName = partnerName;
-    }
-
-    public int getPartnerType() {
-        return partnerType;
-    }
-
-    public void setPartnerType(int partnerType) {
-        this.partnerType = partnerType;
     }
 
     public String getPartnerAddress() {
@@ -173,17 +163,17 @@ public class Debt {
         this.description = description;
     }
 
-    public Timestamp getDueDate() {
-        return dueDate;
+    public int getDebtorID() {
+        return debtorID;
     }
 
-    public void setDueDate(Timestamp dueDate) {
-        this.dueDate = dueDate;
+    public void setDebtorID(int debtorID) {
+        this.debtorID = debtorID;
     }
 
     @Override
     public String toString() {
-        return "Dept{" + "deptId=" + deptId + ", uid=" + uid + ", partnerName=" + partnerName + ", partnerType=" + partnerType + ", partnerAddress=" + partnerAddress + ", partnerPhone=" + partnerPhone + ", partnerEmail=" + partnerEmail + ", totalAmount=" + totalAmount + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteAt=" + deleteAt + ", deleteBy=" + deleteBy + ", description=" + description + ", dueDate=" + dueDate + '}';
+        return "Debtors{" + "debtID=" + debtID + ", uid=" + uid + ", partnerName=" + partnerName + ", partnerAddress=" + partnerAddress + ", partnerPhone=" + partnerPhone + ", partnerEmail=" + partnerEmail + ", totalAmount=" + totalAmount + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteAt=" + deleteAt + ", deleteBy=" + deleteBy + ", description=" + description + ", debtorID=" + debtorID + '}';
     }
 
 }

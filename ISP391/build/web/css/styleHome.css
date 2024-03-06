@@ -87,7 +87,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     height: 45px;
     line-height: 45px;
     border-radius: 100%;
-    transition: all 2s;
+    transition: all 0.2s;
     border: 3px solid grey;
 }
 #bell:hover {
@@ -100,7 +100,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     height: 45px;
     line-height: 45px;
     border-radius: 100%;
-    transition: all 2s;
+    transition: all 0.2s;
     border: 3px solid grey;
 }
 

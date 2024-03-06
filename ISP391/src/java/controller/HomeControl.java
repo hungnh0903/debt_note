@@ -7,7 +7,7 @@ package controller;
 import dao.DaoDebt;
 import dao.DAOMessage;
 import dao.DaoReciever;
-import entity.Debt;
+import entity.Debtors;
 import entity.Users;
 import jakarta.servlet.RequestDispatcher;
 import java.io.IOException;
@@ -56,7 +56,7 @@ public class HomeControl extends HttpServlet {
                 String keyword = request.getParameter("keyword");
                 String searchType = request.getParameter("searchType");
                 String mess1 = (String) request.getAttribute("mess1");
-                ArrayList<Debt> list = (ArrayList)request.getAttribute("list");
+                ArrayList<Debtors> list = (ArrayList)request.getAttribute("list");
                 int count;
                 int index;
                 Double min = null;
