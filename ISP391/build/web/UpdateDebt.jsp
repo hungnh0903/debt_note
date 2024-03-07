@@ -336,10 +336,7 @@
                                                 <!--<input type="hidden" name="debtID" value="${debtID}">-->
                                                 <div class="card-body">
                                                     <div autocomplete="off">
-                                                        <div class="form-group mt-1">
-                                                            <label class="form-control-placeholder" for="fullName">Debtor Name</label>
-                                                            <input name="debtID" type="text" class="form-control" value="${debtID}">
-                                                        </div>
+                                                        
                                                         <div class="form-group mt-1">
                                                             <label class="form-control-placeholder" for="fullName">Debtor Name</label>
                                                             <input name="partName" type="text" class="form-control" value="${partName}">
