@@ -93,7 +93,6 @@ public class HomeControl extends HttpServlet {
                     count = daoDebt.totalDebtSearchByAmount(user.getUid(), min, max);
                     list = daoDebt.searchByAmount(index, user.getUid(), min, max);
                 } else { // Xử lý tìm kiếm thông thường
-
                     count = daoDebt.totalDebt(user.getUid());
                     list = daoDebt.pagingDebt(index, user.getUid());
 

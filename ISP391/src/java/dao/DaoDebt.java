@@ -128,7 +128,7 @@ public class DaoDebt {
         String sql = "INSERT INTO IS1704_ISP391_G2_1.Debtors "
                 + "(id, userID, partnerName, partnerAddress, partnerPhone, partnerEmail, "
                 + " createdDate, createdBy, isDelete, deletedAt, deletedBy, description, totalAmount, debtorID) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
             pre.setInt(1, debt.getDebtID());
@@ -144,7 +144,7 @@ public class DaoDebt {
             pre.setString(11, debt.getDeleteBy());
             pre.setString(12, debt.getDescription());
             pre.setDouble(13, debt.getTotalAmount());
-            pre.setInt(14, debt.getDebtID());
+            pre.setInt(14, debt.getDebtorID());
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -444,12 +444,10 @@ public class DaoDebt {
 //        for (Debtors debt : listSearch) {
 //            System.out.println(debt);
 //        }
-        Debtors debt = dao.getDebtorByUserName(12,2);
-        System.out.println(debt);
+//        Debtors debt = dao.getDebtorByUserName(12,2);
+//        System.out.println(debt);
 //        int n = dao.updateDebt(debt);
 //        System.out.println(n);
-//        int n = dao.totalDebtSearchByAmount(3, 10000, 20000);
-//        System.out.println("total debt found:" + n);
     }
 
 }

@@ -15,7 +15,19 @@
         </style>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .search-form {
+                display: flex; 
+                justify-content: center; 
+                align-items: center;
+                margin: 0 auto;
+                border: #000;
+            }
+
+        </style>
+
     </head>
+
     <body>
 
         <div id="popup" class="overlay">                    
@@ -35,9 +47,9 @@
                                                 <div class="pull-right"></div>
                                             </div>
 
-                                            <div id="search">
+                                            <div id="search" class="search-form">
                                                 <form action="DebtController" method="get">
-                                                    <input placeholder="Enter username" type="text" name="name" value="${name}" style="background-color: #ffffff"/>
+                                                    <input placeholder="Enter username" type="text" name="name" value="${name}" style="background-color: #ffffff">
                                                     <input type="hidden" name="service" value="searchDebtor">
                                                     <button type="submit" ><i class="fa fa-search"></i></button>
                                                 </form>
@@ -65,7 +77,7 @@
                                                             <td>${o.email}</td>
                                                             <td>
                                                                 <div>
-                                                                    <a href="DebtController?service=addDebt&debtorUserName=${o.userName}">
+                                                                    <a href="DebtController?service=addDebt&debtorUserID=${o.uid}">
                                                                         <button type="button" data-toggle="tooltip" title="Choose" class="btn btn-outline-success">Add</button></a>
                                                                 </div>
                                                             </td>

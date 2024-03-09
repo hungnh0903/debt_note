@@ -72,11 +72,11 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }       
+        }
         return null;
     }
-    
-        public Users checkUser(String user) {
+
+    public Users checkUser(String user) {
         try {
             String sql = "select * from Users "
                     + "where isDelete = 1 and userName =?";
@@ -95,7 +95,7 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }       
+        }
         return null;
     }
 
@@ -147,8 +147,8 @@ public class DAOUser {
         }
         return n;
     }
-    
-    public Users selectUserByUserId (int id) {
+
+    public Users selectUserByUserId(int id) {
         String sql = "SELECT * FROM IS1704_ISP391_G2_1.Users WHERE id = " + id;
         DaoSignUp daoSignUp = new DaoSignUp();
         Vector<Users> user = daoSignUp.getUsersInfo(sql);
@@ -188,11 +188,11 @@ public class DAOUser {
         }
         return n;
     }
-    
-    public int deleteUser(String userName){
-        int n =0;
+
+    public int deleteUser(String userName) {
+        int n = 0;
         String sql = "UPDATE Users SET isDelete = 1 WHERE userName LIKE '" + userName + "' ";
-        
+
         try {
             Statement state = db.getConnection().createStatement();
             n = state.executeUpdate(sql);
@@ -203,10 +203,10 @@ public class DAOUser {
         }
         return n;
     }
-    
-    public ArrayList<Users> searchUser(String name, String userName){
+
+    public ArrayList<Users> searchUser(String name, String userName) {
         ArrayList<Users> list = new ArrayList<>();
-        String sql = "select * from Users WHERE userName LIKE '%"+name+"%' AND userName != '"+userName+"'";
+        String sql = "select * from Users WHERE userName LIKE '%" + name + "%' AND userName != '" + userName + "'";
         try {
 
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
@@ -223,17 +223,19 @@ public class DAOUser {
         } finally {
             db.closeConnection();
         }
-        
+
         return list;
     }
-    
+
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();
 //        ArrayList<Users> vector = dao.searchUser("ung","hungnh");
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-        int n = dao.resetPassword(HashPass.toSHA1("1234"), 12);
-        System.out.println(n);
+//        int n = dao.resetPassword(HashPass.toSHA1("1234"), 12);
+//        System.out.println(n);
+        Users userDebtor = dao.getUser("SELECT * FROM Users WHERE id = 12");
+        System.out.println(userDebtor);
     }
 }

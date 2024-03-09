@@ -12,7 +12,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>JSP Page</title>
-        
+
         <title>TODO supply a title</title>
         <link rel="stylesheet" href="./css/bootstrap.css" />
         <link rel="stylesheet" href="./font/css/all.css" />
@@ -211,9 +211,9 @@
                                                     <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                                 <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
                                                     <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
-                                                    Edit
+                                                        Edit
                                                     </button></a>
-                                                    
+
                                             </div>
                                         </td>
                                     </tr>
@@ -312,7 +312,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!--popup-->
         <div id="editPopup" class="overlay">                    
             <div class="modal show" role="dialog" tabindex="-1" style="display: block;">
@@ -333,10 +333,11 @@
 
                                             <form action="DebtController" method="post">
                                                 <input type="hidden" name="service" value="updateDebt">
-                                                <!--<input type="hidden" name="debtID" value="${debtID}">-->
+                                                <input type="hidden" name="debtID" value="${debtID}">
+                                                <input type="hidden" name="index" value="${index}">
                                                 <div class="card-body">
                                                     <div autocomplete="off">
-                                                        
+
                                                         <div class="form-group mt-1">
                                                             <label class="form-control-placeholder" for="fullName">Debtor Name</label>
                                                             <input name="partName" type="text" class="form-control" value="${partName}">
@@ -381,20 +382,12 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a href="HomeControl"><button type="button" class="btn btn-secondary" onclick="closePopup()">Close</button></a>
+                            <a href="HomeControl?index=${index}"><button type="button" class="btn btn-secondary">Close</button></a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <script>
-            function closePopup() {
-                // Find the popup element and hide it
-                var popup = document.getElementById("editPopup");
-                if (popup) {
-                    popup.style.display = "none";
-                }
-            }
-        </script>
+        
     </body>
 </html>
