@@ -347,12 +347,13 @@
                 var addButton = document.getElementById("box2");
                 var popup = document.getElementById("popup");
                 var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
+                var name = "<%=(String) request.getAttribute("name")%>";
                 addButton.addEventListener("click", function () {
                     // Hiển thị pop-up
                     popup.style.display = "flex";
                 });
 
-                if (messDebt && messDebt.trim() !== "") {
+                if (messDebt !== "" || name !== "") {
                     // Display the popup
                     popup.style.display = "flex";
                 }

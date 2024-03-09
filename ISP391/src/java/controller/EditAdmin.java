@@ -45,13 +45,12 @@ public class EditAdmin extends HttpServlet {
         String userName = request.getParameter("userName");
         String address = request.getParameter("address");
         String phone = request.getParameter("phone");
-        String email = request.getParameter("email");
         int isAdmin = 0;
         String isAdminParameter = request.getParameter("isAdmin");
-        if (isAdminParameter != null && !isAdminParameter.isEmpty()) {
+        if (isAdminParameter != null || !isAdminParameter.isEmpty()) {
             isAdmin = Integer.parseInt(isAdminParameter);
         }
-        dao.updateAdmin(fullName, userName, address, phone, email, isAdmin);
+        dao.updateAdmin(fullName, userName, address, phone, isAdmin);
 
         response.sendRedirect("admin");
 

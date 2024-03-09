@@ -6,6 +6,7 @@ package controller;
 
 import dao.DaoDebt;
 import dao.DAOMessage;
+import dao.DAOUser;
 import dao.DaoReciever;
 import entity.Debtors;
 import entity.Users;
@@ -37,6 +38,7 @@ public class HomeControl extends HttpServlet {
             DaoDebt daoDebt = new DaoDebt();
             DAOMessage daoMess = new DAOMessage();
             DaoReciever daoReciever = new DaoReciever();
+            DAOUser daoUser = new DAOUser();
             HttpSession session = request.getSession();
             Users user = (Users) session.getAttribute("user");
             if (service == null) {
@@ -48,23 +50,33 @@ public class HomeControl extends HttpServlet {
                 String searchType = request.getParameter("searchType");
                 String mess1 = (String) request.getAttribute("mess1");
                 String messDebt = request.getParameter("messDebt");
-                ArrayList<Debtors> list = (ArrayList)request.getAttribute("list");
+                String name = request.getParameter("name");
+                ArrayList<Debtors> list = (ArrayList) request.getAttribute("list");
+
                 int count;
                 int index;
                 Double min = null;
                 Double max = null;
-                if(indexStr == null){
+                ArrayList<Users> listDebtor = null;
+                
+                if (indexStr == null) {
                     index = 1;
-                }else{
+                } else {
                     index = Integer.parseInt(indexStr);
                 }
-                if(mess1==null){
-                    mess1="";
+                if (mess1 == null) {
+                    mess1 = "";
                 }
-                if(messDebt == null){
+                if (messDebt == null) {
                     messDebt = "";
                 }
-                if ("name".equals(searchType) ) { // Xử lý tìm kiếm theo tên
+                if (name != null) {
+                    listDebtor = daoUser.searchUser(name,user.getUserName());
+                } else {
+                    name = "";
+                }
+
+                if ("name".equals(searchType)) { // Xử lý tìm kiếm theo tên
                     count = daoDebt.totalDebtSearchByName(user.getUid(), keyword);
                     list = daoDebt.searchByName(index, user.getUid(), keyword);
                 } else if ("amount".equals(searchType) && mess1.isEmpty()) { // Xử lý tìm kiếm theo số lượng nợ
@@ -126,6 +138,8 @@ public class HomeControl extends HttpServlet {
                 request.setAttribute("count", count);
                 request.setAttribute("mess1", mess1);
                 request.setAttribute("messDebt", messDebt);
+                request.setAttribute("name", name);
+                request.setAttribute("listDebtor", listDebtor);
                 RequestDispatcher dispath = request.getRequestDispatcher("Home.jsp");
                 dispath.forward(request, response);
             }
