@@ -51,13 +51,12 @@ public class DAOAdmin {
         return vector;
     }
 
-    public int updateAdmin(String fullname, String userName, String address, String phone, String email, int isAdmin) {
+    public int updateAdmin(String fullname, String userName, String address, String phone, int isAdmin) {
         int n = 0;
         String sql = "UPDATE Users "
                 + "SET fullName = '" + fullname + "', "
                 + "address = '" + address + "', "
                 + "phone = '" + phone + "', "
-                + "email = '" + email + "', "
                 + "isAdmin = '" + isAdmin + "' "
                 + "WHERE userName = '" + userName + "'";
         try {
