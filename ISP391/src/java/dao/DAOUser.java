@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -130,6 +131,31 @@ public class DAOUser {
         }
         return user;
     }
+    
+        public Users getInfoUser(String username) {
+        Users userinfo = new Users();
+        String query = "SELECT fullName, userName, address, phone, email "
+                + " FROM users"
+                + " WHERE `userName` = '" + username + "'";
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                String fullName = rs.getString("fullName");
+                String userName = rs.getString("userName");
+                String address = rs.getString("address");
+                String phone = rs.getString("phone");
+                String email = rs.getString("email");
+                userinfo = new Users(fullName, userName, address, phone, email);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return userinfo;
+    }
 
     public int resetPassword(String newPassword, int userId) {
         int n = 0;
@@ -169,13 +195,12 @@ public class DAOUser {
         }
     }
 
-    public int updateUser(String fullname, String address, String phone, String email, int userId) {
+    public int updateUser(String fullname, String address, String phone, int userId) {
         int n = 0;
         String sql = "UPDATE Users "
                 + "   SET fullName = '" + fullname + "' "
                 + "   ,address = '" + address + "' "
                 + "   ,phone = '" + phone + "' "
-                + "   ,email = '" + email + "' "
                 + "   WHERE id = " + userId;
         try {
             Statement state = db.getConnection().createStatement();
@@ -215,6 +240,12 @@ public class DAOUser {
 //        } else {
 //            System.out.println("yesss");
 //        }
-    dao.checkUser("nam");
+//        int listSearch = dao.totalDebtDetail(13);
+//        System.out.println(listSearch);
+
+        Users list = dao.getInfoUser("tungpham");
+
+            System.out.println(list);
+
     }
 }

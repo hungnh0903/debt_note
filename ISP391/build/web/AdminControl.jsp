@@ -142,7 +142,7 @@
 
                             <div class="form-group">
                                 <label>User id</label>
-                                <input type="text" name="user_id" id="user_id" value ="user_id" disabled required>
+                                <input type="text" name="user_id" id="user_id" value ="user_id" readonly required>
                             </div>
                             <div class="form-group">
                                 <label>Full Name</label>
@@ -150,7 +150,7 @@
                             </div>
                             <div class="form-group">
                                 <label>User Name</label>
-                                <input type="text" name="userName" id="userName" value ="userName"  disabled required>
+                                <input type="text" name="userName" id="userName" value ="userName"  readonly required>
                             </div>
                             <div class="form-group">
                                 <label>Address</label>
@@ -162,7 +162,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Email</label>
-                                <input name="email" type="text" class="form-control" disabled required>
+                                <input name="email" type="text" class="form-control" readonly required>
                             </div>
                             <div class="form-group">
                                 <label>isAdmin</label>

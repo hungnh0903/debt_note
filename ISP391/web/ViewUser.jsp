@@ -45,24 +45,24 @@
                                 <form action="userControlURL" method="post">
                                     <input type="hidden" name="service" value="updateUser">
                                     <div class="form-group mt-3">
-                                        <input name="fullName" type="text" class="form-control" value="${sessionScope.user.fullName}">
                                         <label for="fullName">Full Name</label>
+                                        <input name="fullName" type="text" class="form-control" value="${fullName}">
                                     </div>
                                     <div class="form-group mt-3">
-                                        <input name="userName" type="text" class="form-control" value="${sessionScope.user.userName}" readonly>
                                         <label for="userName">Username</label>
+                                        <input name="userName" type="text" class="form-control" value="${userName}" readonly>
                                     </div>
                                     <div class="form-group mt-3">
-                                        <input name="email" type="text" class="form-control" value="${sessionScope.user.email}" readonly>
                                         <label for="email">Email</label>
+                                        <input name="email" type="text" class="form-control" value="${email}" readonly>
                                     </div>
                                     <div class="form-group mt-3">
-                                        <input name="phone" type="text" class="form-control" value="${sessionScope.user.phone}">
                                         <label for="address">Phone</label>
+                                        <input name="phone" type="text" class="form-control" value=${phone}>
                                     </div>
                                     <div class="form-group mt-3">
-                                        <input name="address" type="text" class="form-control" value="${sessionScope.user.address}">
                                         <label for="address">Address</label>
+                                        <input name="address" type="text" class="form-control" value="${address}">
                                     </div>
 
                                     <div>

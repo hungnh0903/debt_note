@@ -5,6 +5,7 @@
 package controller;
 
 import dao.DaoDebt;
+import dao.DaoDebt_Details;
 import entity.Debtors;
 import entity.Debt_Details;
 import entity.Users;
@@ -28,9 +29,36 @@ public class BillController extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         DaoDebt daoDebt = new DaoDebt();
+        DaoDebt_Details daoDebtD = new DaoDebt_Details();
         String service = request.getParameter("service");
         HttpSession session = request.getSession();
         Users user = (Users) session.getAttribute("user");
+
+        if (service.equals("infoBill")) {
+                // get total page
+                int count =daoDebtD.totalDebtDetail(user.getUid());
+                int endPage = count / 3;
+                if (count % 3 != 0) {
+                    endPage++;
+                }
+                ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
+                
+                String partnerName = request.getParameter("partnerName");
+                int deptId = Integer.parseInt(request.getParameter("deptId"));
+                ArrayList<Debt_Details> listt = daoDebtD.selectDebt(deptId);
+                // get total debt_detail
+                int countt = daoDebtD.totalDebtDetail(deptId);
+                request.setAttribute("index", 1);
+                request.setAttribute("list", list);
+                request.setAttribute("listt", listt);
+                request.setAttribute("endPage", endPage);
+                request.setAttribute("count", count);
+                request.setAttribute("countt", countt);
+                request.setAttribute("partnerName", partnerName);
+                request.setAttribute("deptId", deptId);
+                RequestDispatcher dispath = request.getRequestDispatcher("InfoBill.jsp");
+                dispath.forward(request, response);
+        }
         if (service.equals("createBill")) {
             String submit = request.getParameter("submit");
             if (submit == null) {
@@ -53,33 +81,37 @@ public class BillController extends HttpServlet {
                 dispath.forward(request, response);
 
             } else {
-                    int count = daoDebt.totalDebt(user.getUid());
-                    int endPage = (count / 3) + ((count % 3 != 0) ? 1 : 0);
+                int count = daoDebt.totalDebt(user.getUid());
+                int endPage = (count / 3) + ((count % 3 != 0) ? 1 : 0);
 
-                    String description = request.getParameter("description");
-                    String amountStr = request.getParameter("amount");
-                    
-                    if (description == null || amountStr == null) {
-                        request.setAttribute("mess2", "Invalid input. Please fill in all required fields.");
-                        request.getRequestDispatcher("Bill.jsp").forward(request, response);
-                        return;
-                    }
+                String description = request.getParameter("description");
+                String amountStr = request.getParameter("amount");
 
-                    Double amount = Double.parseDouble(amountStr);
-                    int status = Integer.parseInt(request.getParameter("Status"));
-                    Timestamp createdDate = new Timestamp(System.currentTimeMillis());
-                    int deptId = Integer.parseInt(request.getParameter("deptId"));
+                if (amountStr == null) {
+                    request.setAttribute("mess2", "Invalid input. Please fill in all required fields.");
+                    request.getRequestDispatcher("Bill.jsp").forward(request, response);
+                    return;
+                }
 
-                    Debt_Details debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status);
-                    int n = daoDebt.addDebtRepayment(debtR);
-
-                    if (n == 0) {
-                        request.setAttribute("mess2", "Failed to create a new bill. Please try again.");
-                        request.getRequestDispatcher("Bill.jsp").forward(request, response);
-                        return;
-                    }
-
-                    response.sendRedirect("HomeControl");
+                Double amount = Double.parseDouble(amountStr);
+                int status = Integer.parseInt(request.getParameter("status"));
+                
+                Timestamp createdDate = new Timestamp(System.currentTimeMillis());
+                int deptId = Integer.parseInt(request.getParameter("deptId"));
+                
+                // add debt note in debt_detail
+                Debt_Details debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status);
+                int n = daoDebtD.addDebtRepayment(debtR);
+                
+                // calculate total amount in Debtor
+                if(status == 0){
+                    amount = amount * -1 ;
+                }
+                Debtors debtor = daoDebt.getDebtor(deptId);
+                Double newTotalAmount = debtor.getTotalAmount() + amount;
+                int m = daoDebtD.calTotalAmount(deptId, newTotalAmount);
+                
+                response.sendRedirect("HomeControl");
             }
         }
     }

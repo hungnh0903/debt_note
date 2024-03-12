@@ -154,33 +154,6 @@ public class DaoDebt {
         return n;
     }
 
-    public int addDebtRepayment(Debt_Details deptR) {
-        int n = 0;
-        String sql = "INSERT INTO IS1704_ISP391_G2_1.Debt_repayments "
-                + "(id, debtID, amount, createdDate, createdBy, isDelete, deletedAt, deletedBy, description, status) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try {
-            PreparedStatement pre = db.getConnection().prepareStatement(sql);
-            pre.setInt(1, deptR.getDeptRepayId());
-            pre.setInt(2, deptR.getDeptId());
-            pre.setDouble(3, deptR.getAmount());
-            pre.setTimestamp(4, deptR.getCreatedDate());
-            pre.setString(5, deptR.getCreateBy());
-            pre.setInt(6, deptR.getIsDelete());
-            pre.setTimestamp(7, deptR.getDeleteAt());
-            pre.setString(8, deptR.getDeleteBy());
-            pre.setString(9, deptR.getDesciption());
-            pre.setInt(10, deptR.getStatus());
-            n = pre.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            db.closeConnection();
-        }
-        System.out.println(sql);
-        return n;
-    }
-
     public ArrayList<Debtors> searchByName(int index, int userID, String keyword) {
         ArrayList<Debtors> listDebts = new ArrayList<>();
         try {

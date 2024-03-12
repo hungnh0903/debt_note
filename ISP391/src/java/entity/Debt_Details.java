@@ -15,7 +15,7 @@ public class Debt_Details {
     private int deptRepayId;
     private int deptId;
     private double amount;
-    private String desciption;
+    private String description;
     private Timestamp createdDate;
     private String createBy;
     private int isDelete;
@@ -26,11 +26,19 @@ public class Debt_Details {
     public Debt_Details() {
     }
 
-    public Debt_Details(int deptRepayId, int deptId, double amount, String desciption, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status) {
+    public Debt_Details(int deptRepayId, double amount, String description, Timestamp createdDate, int status) {
+        this.deptRepayId = deptRepayId;
+        this.amount = amount;
+        this.description = description;
+        this.createdDate = createdDate;
+        this.status = status;
+    }
+
+    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;
-        this.desciption = desciption;
+        this.description = description;
         this.createdDate = createdDate;
         this.createBy = createBy;
         this.isDelete = isDelete;
@@ -63,12 +71,12 @@ public class Debt_Details {
         this.amount = amount;
     }
 
-    public String getDesciption() {
-        return desciption;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDesciption(String desciption) {
-        this.desciption = desciption;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Timestamp getCreatedDate() {
@@ -118,12 +126,11 @@ public class Debt_Details {
     public void setStatus(int status) {
         this.status = status;
     }
-    
+
     @Override
     public String toString() {
-        return "Dept_Repayment{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", desciption=" + desciption + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + '}';
+        return "Debt_Details{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", description=" + description + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + ", status=" + status + '}';
     }
-
 
     
 }

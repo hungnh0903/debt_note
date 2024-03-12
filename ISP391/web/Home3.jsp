@@ -59,11 +59,6 @@
 
 
                             <div id="dropdown-setting" class="dropdown-menu">
-                                <div class="dropdown-item dropdown-item1">
-                                    <button class="btn-crtnotice" id="form-open"><i class="fa fa-ellipsis-h"  aria-hidden="true" ></i>   
-                                    </button>
-                                    <p class="p-crtnotice">Create notification</p>
-                                </div>
                                 <%
                                 ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
                                 if (rs != null) {
@@ -109,37 +104,6 @@
                 </div>     
             </div> 
         </div>  
-        <section class="home">
-            <div class="form_container">
-                <div class="crt_head">
-                    <h2 class="crt_notice">CREATE NOTIFICATION</h2>
-                    <i class="fa fa-times form_close"></i>
-                </div>
-                <!-- Notification From -->
-                <div class="form noti_form">
-                    <form action="MessControl" method="post">
-                        <div class="input_box">
-                            <input type="hidden" name="service" value="insertMess">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-                        <div class="input_box">
-                            <input type="text" name="messType" placeholder="Message Type" required="">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-                        <div class="input_box">
-                            <input type="text" name="messContent" placeholder="Message Content" required="">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-                        <div class="input_box">
-                            <input type="text" name="userName" placeholder="Reciever Name" required="">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-
-                        <button class="send_notice" type="submit" >Send</button>
-                    </form>
-                </div>
-            </div>
-        </section>
         <script src="script.js"></script>
         <div id="menu">
             <div id="menu-top" class="container">
@@ -236,7 +200,8 @@
                                         <td>${o.createdDate}</td>
                                         <td>
                                             <div>
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
+                                                <a href="BillController?service=infoBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
+                                                    <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button></a>
                                                 <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                     <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                                 <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
