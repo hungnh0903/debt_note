@@ -228,18 +228,18 @@
                                 <c:forEach items="${list}" var="o">
                                     <tr>
                                         <td>${o.debtID}</td>
-                                        <td>${o.partnerName}</td>
-                                        <td>${o.partnerAddress}</td>
-                                        <td>${o.partnerPhone}</td>
-                                        <td>${o.partnerEmail}</td>
-                                        <td style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
+                                        <td class="ellipsis">${o.partnerName}</td>
+                                        <td class="ellipsis">${o.partnerAddress}</td>
+                                        <td class="ellipsis">${o.partnerPhone}</td>
+                                        <td class="ellipsis">${o.partnerEmail}</td>
+                                        <td class="ellipsis" style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
                                         <td>${o.createdDate}</td>
                                         <td>
                                             <div>
                                                 <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
                                                 <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                     <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
-                                                <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
+                                                <a href="DebtController?service=updateDebt&debtID=${o.debtID}&index=${index}">
                                                     <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
                                                         Edit
                                                     </button></a>
@@ -347,12 +347,13 @@
                 var addButton = document.getElementById("box2");
                 var popup = document.getElementById("popup");
                 var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
+                var name = "<%=(String) request.getAttribute("name")%>";
                 addButton.addEventListener("click", function () {
                     // Hiển thị pop-up
                     popup.style.display = "flex";
                 });
 
-                if (messDebt && messDebt.trim() !== "") {
+                if (messDebt !== "" || name !== "") {
                     // Display the popup
                     popup.style.display = "flex";
                 }

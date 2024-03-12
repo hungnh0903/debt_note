@@ -3,19 +3,31 @@
     Created on : Feb 17, 2024, 10:05:25 PM
     Author     : User
 --%>
-<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
+<%@page import="entity.Users,java.util.ArrayList,java.sql.ResultSet" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Add Debtor</title>
         <style>
         </style>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .search-form {
+                display: flex; 
+                justify-content: center; 
+                align-items: center;
+                margin: 0 auto;
+                border: #000;
+            }
+
+        </style>
+
     </head>
+
     <body>
 
         <div id="popup" class="overlay">                    
@@ -35,16 +47,49 @@
                                                 <div class="pull-right"></div>
                                             </div>
 
+                                            <div id="search" class="search-form">
+                                                <form action="DebtController" method="get">
+                                                    <input placeholder="Enter username" type="text" name="name" value="${name}" style="background-color: #ffffff">
+                                                    <input type="hidden" name="service" value="searchDebtor">
+                                                    <button type="submit" ><i class="fa fa-search"></i></button>
+                                                </form>
+                                            </div>
+                                            <% ArrayList<Users> listDebtor = (ArrayList) request.getAttribute("listDebtor");
+                                               if (listDebtor != null && !listDebtor.isEmpty()){
+                                            %>
+                                            <table class="data-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th>Address</th>
+                                                        <th>Phone number</th>
+                                                        <th>Email</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    <c:forEach items="${listDebtor}" var="o">
+                                                        <tr>
+                                                            <td>${o.fullName}</td>
+                                                            <td>${o.address}</td>
+                                                            <td>${o.phone}</td>
+                                                            <td>${o.email}</td>
+                                                            <td>
+                                                                <div>
+                                                                    <a href="DebtController?service=addDebt&debtorUserID=${o.uid}">
+                                                                        <button type="button" data-toggle="tooltip" title="Choose" class="btn btn-outline-success">Add</button></a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </c:forEach>
+                                                </tbody>
+                                            </table>
+                                            <%}%>
                                             <form action="DebtController" method="post">
                                                 <input type="hidden" name="service" value="addDebt">
                                                 <div class="card-body">
                                                     <div autocomplete="off">
-                                                        
-                                                        <div class="form-group mt-1">
-                                                            <label class="form-control-placeholder" for="fullName">Debtor User Name</label>
-                                                            <label class="form-control-placeholder" for="fullName">(If your debtor also uses this debt note, please enter their username)</label>
-                                                            <input name="debtorUserName" type="text" class="form-control">
-                                                        </div>
 
                                                         <div class="form-group mt-1">
                                                             <label class="form-control-placeholder" for="fullName">Debtor Name</label>

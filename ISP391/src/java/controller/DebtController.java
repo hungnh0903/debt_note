@@ -37,21 +37,21 @@ public class DebtController extends HttpServlet {
         String messDebt = null;
 
         if (service.equals("addDebt")) {
-            String debtorUserName = request.getParameter("debtorUserName").trim();
-            String partName = request.getParameter("partName").trim();
-            String address = request.getParameter("address").trim();
-            String phone = request.getParameter("phone").trim();
-            String email = request.getParameter("email").trim();
-            Timestamp createdDate = new Timestamp(System.currentTimeMillis());
-            String description = request.getParameter("description").trim();
+            String submit = request.getParameter("submit");
+            if (submit != null) {
+                String partName = request.getParameter("partName");
+                String address = request.getParameter("address");
+                String phone = request.getParameter("phone");
+                String email = request.getParameter("email");
+                Timestamp createdDate = new Timestamp(System.currentTimeMillis());
+                String description = request.getParameter("description");
 
-            // Validate format phone and email
-            boolean isPhoneValid = phone == null || phone.isEmpty() || phone.matches("^\\d{1,11}$");
-            boolean isEmailValid = email == null || email.isEmpty() || email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$");
-            boolean isNameValid = partName != null || !partName.isEmpty();
+                // Validate format phone and email
+                boolean isPhoneValid = phone == null || phone.trim().isEmpty() || phone.matches("^\\d{1,11}$");
+                boolean isEmailValid = email == null || email.trim().isEmpty() || email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$");
+                boolean isNameValid = partName != null;
 
-            // add debtor dont use app
-            if (debtorUserName == null || debtorUserName.isEmpty()) {
+                // add debtor dont use app
                 if (isPhoneValid && isEmailValid && isNameValid) {
                     Debtors debt = new Debtors(0, user.getUid(), partName, address, phone, email,
                             0, createdDate, user.getUserName(), 0, null, null, description, 0);
@@ -74,55 +74,35 @@ public class DebtController extends HttpServlet {
                     }
                     response.sendRedirect("HomeControl?messDebt=" + messDebt);
                 }
-
                 // add debtor used app
             } else {
-                Users debtor = daoUser.getUser("SELECT * FROM Users WHERE userName = '" + debtorUserName + "'");
-                if (debtor == null) {
-                    messDebt = "This user is invalid";
+                String debtorUserID = request.getParameter("debtorUserID");
+                Users userDebtor = daoUser.getUser("SELECT * FROM Users WHERE id = " + debtorUserID);
+                Debtors debtorInList = daoDebt.getDebtorByUserName(userDebtor.getUid(), user.getUid());
+                // check this new debtor is exist in list
+                if (debtorInList != null) {
+                    messDebt = "This debtor is already exist in your list";
                     response.sendRedirect("HomeControl?messDebt=" + messDebt);
                 } else {
-                    if (isPhoneValid && isEmailValid && isNameValid) {
-                        // add debtor for user
-                        if (phone == null || phone.isEmpty()) {
-                            phone = debtor.getPhone();
-                        }
-                        if (address == null || address.isEmpty()) {
-                            address = debtor.getAddress();
-                        }
-                        if (email == null || email.isEmpty()) {
-                            email = debtor.getEmail();
-                        }
-                        Debtors debt = new Debtors(0, user.getUid(), partName, address, phone, email,
-                                0, createdDate, user.getUserName(), 0, null, null, description, debtor.getUid());
-                        int n = daoDebt.addDebt(debt);
-                        
-                        // add user infor to debtor
-                        Debtors debtOfDebtor = new Debtors(0, debtor.getUid(), user.getFullName(), user.getAddress(), user.getPhone(), user.getEmail(),
-                                0, createdDate, user.getUserName(), 0, null, null, null, user.getUid());
-                        int m = daoDebt.addDebt(debtOfDebtor);
-                        response.sendRedirect("HomeControl?index=1");
-                    } else {
-                        ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
-                        request.setAttribute("index", 1);
-                        request.setAttribute("list", list);
-                        if (!isNameValid) {
-                            request.getRequestDispatcher("HomeControl").forward(request, response);
-                        }
-                        if (!isPhoneValid && !isEmailValid) {
-                            messDebt = "Wrong phone number and email format, please try again!";
-                        } else if (!isEmailValid) {
-                            messDebt = "Wrong format email, please try again!";
-                        } else if (!isPhoneValid) {
-                            messDebt = "Wrong phone number, please try again!";
-                        }
-                        response.sendRedirect("HomeControl?messDebt=" + messDebt);
-                    }
+                    Timestamp createdDate = new Timestamp(System.currentTimeMillis());
+                    // add debtor for user
+                    Debtors debt = new Debtors(0, user.getUid(), userDebtor.getFullName(), userDebtor.getAddress(), userDebtor.getPhone(), userDebtor.getEmail(),
+                            0, createdDate, user.getUserName(), 0, null, null, null, userDebtor.getUid());
+                    int n = daoDebt.addDebt(debt);
+
+                    // add user infor to debtor
+                    Debtors debtOfDebtor = new Debtors(0, userDebtor.getUid(), user.getFullName(), user.getAddress(), user.getPhone(), user.getEmail(),
+                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid());
+                    int m = daoDebt.addDebt(debtOfDebtor);
+                    response.sendRedirect("HomeControl");
+
                 }
             }
-
-        } else if (service.equals("updateDebt")) {
+        }
+        // update debtor infor
+        if (service.equals("updateDebt")) {
             String submit = request.getParameter("submit");
+            int index = Integer.parseInt(request.getParameter("index"));
             if (submit == null) {
                 int debtID = Integer.parseInt(request.getParameter("debtID"));
                 Debtors debt = daoDebt.getDebtor(debtID);
@@ -135,13 +115,13 @@ public class DebtController extends HttpServlet {
                 request.setAttribute("description", debt.getDescription());
 
                 int count = daoDebt.totalDebt(user.getUid());
-                int endPage = count / 3;
-                if (count % 3 != 0) {
+                int endPage = count / 5;
+                if (count % 5 != 0) {
                     endPage++;
                 }
 
-                ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
-                request.setAttribute("index", 1);
+                ArrayList<Debtors> list = daoDebt.pagingDebt(index, user.getUid());
+                request.setAttribute("index", index);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);
@@ -161,7 +141,8 @@ public class DebtController extends HttpServlet {
                 boolean isPhoneValid = phone == null || phone.isEmpty() || phone.matches("^\\d{1,11}$");
                 boolean isEmailValid = email == null || email.isEmpty() || email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}$");
                 boolean isNameValid = partName != null;
-                if (isNameValid && isEmailValid && isNameValid) {
+
+                if (isPhoneValid && isEmailValid && isNameValid) {
                     debt.setPartnerName(partName);
                     debt.setPartnerAddress(address);
                     debt.setPartnerPhone(phone);
@@ -169,7 +150,7 @@ public class DebtController extends HttpServlet {
                     debt.setDescription(description);
                     int n = daoDebt.updateDebt(debt);
                     if (n > 0) {
-                        response.sendRedirect("HomeControl");
+                        response.sendRedirect("HomeControl?index="+index);
                     } else {
                         request.setAttribute("partName", partName);
                         request.setAttribute("address", address);
@@ -180,8 +161,7 @@ public class DebtController extends HttpServlet {
                         request.getRequestDispatcher("UpdateDebt.jsp").forward(request, response);
                     }
                 } else {
-                    ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
-                    request.setAttribute("index", 1);
+                    ArrayList<Debtors> list = daoDebt.pagingDebt(index, user.getUid());
                     request.setAttribute("list", list);
                     if (!isNameValid) {
                         request.getRequestDispatcher("HomeControl").forward(request, response);
@@ -193,6 +173,16 @@ public class DebtController extends HttpServlet {
                     } else if (!isPhoneValid) {
                         messDebt = "Wrong phone number, please try again!";
                     }
+
+                    int count = daoDebt.totalDebt(user.getUid());
+                    int endPage = count / 5;
+                    if (count % 5 != 0) {
+                        endPage++;
+                    }
+                    request.setAttribute("endPage", endPage);
+                    request.setAttribute("count", count);
+                    request.setAttribute("index", index);
+                    request.setAttribute("debtID", debtID);
                     request.setAttribute("partName", partName);
                     request.setAttribute("address", address);
                     request.setAttribute("email", email);
@@ -203,6 +193,11 @@ public class DebtController extends HttpServlet {
                     request.getRequestDispatcher("UpdateDebt.jsp").forward(request, response);
                 }
             }
+        }
+        if (service.equals("searchDebtor")) {
+            String name = request.getParameter("name");
+            messDebt = "  ";
+            response.sendRedirect("HomeControl?name=" + name + "&messDebt=" + messDebt);
         }
     }
 
