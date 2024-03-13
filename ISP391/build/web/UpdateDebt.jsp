@@ -429,7 +429,8 @@
 
                                                 <form action="DebtController" method="post">
                                                     <input type="hidden" name="service" value="updateDebt">
-                                                    <!--<input type="hidden" name="debtID" value="${debtID}">-->
+                                                    <input type="hidden" name="debtID" value="${debtID}">
+                                                    <input type="hidden" name="index" value="${index}">
                                                     <div class="card-body">
                                                         <div autocomplete="off">
 

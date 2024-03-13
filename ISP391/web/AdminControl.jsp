@@ -46,7 +46,7 @@
                                 </div>
                             </form>
                         </div>
-                        <div class="col-sm-1" style="font-size: 40px">
+                        <div class="home-button">
                             <a href="HomeControl" title="Home" >
                                 <i class="fa fa-home"></i>
                             </a>

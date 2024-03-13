@@ -112,7 +112,7 @@
 
             <!-- Header -->
             <header class="w3-container" style="padding-top:22px">
-                <h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5>
+                <a href="HomeControl"><h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5></a>
             </header>
 
             <div class="w3-row-padding w3-margin-bottom">
@@ -231,7 +231,7 @@
                                                 <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
                                             <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
                                                 <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
-                                            <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
+                                            <a href="DebtController?service=updateDebt&debtID=${o.debtID}&index=${index}">
                                                 <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
                                                     Edit
                                                 </button></a>
@@ -343,12 +343,13 @@
                     var addButton = document.getElementById("box2");
                     var popup = document.getElementById("popup");
                     var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
+                    var name = "<%=(String) request.getAttribute("name") %>";
                     addButton.addEventListener("click", function () {
                         // Hiển thị pop-up
                         popup.style.display = "flex";
                     });
 
-                    if (messDebt && messDebt.trim() !== "") {
+                    if (messDebt !== "" || name !== "") {
                         // Display the popup
                         popup.style.display = "flex";
                     }

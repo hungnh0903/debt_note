@@ -216,7 +216,7 @@ public class DAOUser {
     public int deleteUser(String userName){
         int n =0;
         String sql = "UPDATE Users SET isDelete = 1 WHERE userName LIKE '" + userName + "' ";
-        
+
         try {
             Statement state = db.getConnection().createStatement();
             n = state.executeUpdate(sql);
@@ -227,25 +227,39 @@ public class DAOUser {
         }
         return n;
     }
-    
+
+    public ArrayList<Users> searchUser(String name, String userName) {
+        ArrayList<Users> list = new ArrayList<>();
+        String sql = "select * from Users WHERE userName LIKE '%" + name + "%' AND userName != '" + userName + "'";
+        try {
+
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                list.add(new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14)));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return list;
+    }
+
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();
-//        Vector<Users> vector = dao.getUsers();
+//        ArrayList<Users> vector = dao.searchUser("ung","hungnh");
 //        for (Users o : vector) {
 //            System.out.println(o);
 //        }
-//    Users a = dao.login("hungnh",HashPass.toSHA1("123456"));
-//    if (a == null){
-//            System.out.println("nooo");
-//        } else {
-//            System.out.println("yesss");
-//        }
-//        int listSearch = dao.totalDebtDetail(13);
-//        System.out.println(listSearch);
-
-        Users list = dao.getInfoUser("tungpham");
-
-            System.out.println(list);
-
+//        int n = dao.resetPassword(HashPass.toSHA1("1234"), 12);
+//        System.out.println(n);
+        Users userDebtor = dao.getUser("SELECT * FROM Users WHERE id = 12");
+        System.out.println(userDebtor);
     }
 }

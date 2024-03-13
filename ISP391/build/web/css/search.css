@@ -14,7 +14,7 @@ body {
 }
 .table-title {        
     padding-bottom: 15px;
-    background: #435d7d;
+    background: #007000;
     color: #fff;
     padding: 16px 30px;
     margin: -20px -25px 10px;
@@ -262,9 +262,6 @@ table.table .avatar {
     left: calc(50% - 2.5px);
 }
 .home-button {
-  position: fixed;
-  top: 20px;
-  left: 20px;
   z-index: 9999; /* Đảm bảo nút hiển thị trên tất cả các phần khác */
   color: #000; /* Màu của icon */
   font-size: 40px; /* Kích thước của icon */
