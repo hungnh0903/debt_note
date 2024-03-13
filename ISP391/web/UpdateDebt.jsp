@@ -297,8 +297,8 @@
                                     <td>${o.createdDate}</td>
                                     <td>
                                         <div>
-                                            <a href="BillController?service=infoBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button></a>
+                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
                                             <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                 <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                             <a href="DebtController?service=updateDebt&debtID=${o.debtID}">

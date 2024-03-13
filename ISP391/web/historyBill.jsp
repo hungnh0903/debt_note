@@ -9,7 +9,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Info Bill</title>
+        <title>History Bill</title>S
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
@@ -295,8 +295,8 @@
                                     <td>${o.createdDate}</td>
                                     <td>
                                         <div>
-                                            <a href="BillController?service=infoBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button></a>
+                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
                                             <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                 <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                             <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
@@ -419,16 +419,19 @@
 
                                                 <div class="card-header">
                                                     <div class="pull-left">
-                                                        <div id="el1"><h3 class="mb-0">Partner: ${param.partnerName}</h3></div>
+                                                        <div id="el1"><h3 class="mb-0">Partner: ${partnerName}</h3></div>
                                                         <div id="el2"><p class="small text-muted m-0">Total: ${countt}</p></div>
 
                                                     </div>
-                                                    <div class="pull-right"></div>
+                                                    <div class="pull-right">
+                                                        <a href="BillController?service=createBill&deptId=${deptId}&partnerName=${partnerName}">
+                                                            <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
+                                                    </div>
                                                 </div>
 
                                                 <div class="row">
                                                     <div class="card-body">
-                                                        <table class="data-table">
+                                                        <table class="w3-table w3-striped w3-bordered w3-border w3-hoverable w3-white">
                                                             <thead>
                                                                 <tr>
                                                                     <th>ID</th>
@@ -436,6 +439,7 @@
                                                                     <th>Amount</th>
                                                                     <th>Created Date</th>
                                                                     <th>Description</th>
+                                                                    <th>Info</th>
                                                                 </tr>
                                                             </thead>
 
@@ -447,6 +451,13 @@
                                                                         <td>${String.format("%,.0f", o.amount)} VND</td>
                                                                         <td>${o.createdDate}</td>
                                                                         <td>${o.description}</td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <a href="BillController?service=infoBill&debtdetailID=${o.deptRepayId}&partnerName=${partnerName}&deptId=${param.deptId}">
+                                                                                    <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
+                                                                                </a>
+                                                                            </div>
+                                                                        </td>
                                                                     </tr>
                                                                 </c:forEach>
                                                             </tbody>

@@ -34,7 +34,7 @@
                 <div class="row justify-content-center">
                     <div class="col-md-7 col-lg-5">
                         <div class="wrap">
-                            <div class="img" style="background-image: url(images/anh.jpg);"></div>
+                            <div class="img" style="background-image: url(images/bg-2.jpg);"></div>
                             <div class="login-wrap p-4 p-md-5">
                                 <div class="d-flex">
                                     <div class="w-100">
@@ -66,14 +66,15 @@
                                     </div>
 
                                     <div>
-                                        <input type="submit" name ="submit" value="update" />
-                                        <input type="reset" value="Clear" />                                                                           
+                                        <input style="border-radius: 5px 5px 5px 5px " type="submit" name ="submit" value="Update" />
+                                        <input style="border-radius: 5px 5px 5px 5px " type="reset" value="Clear" />                                                                           
                                     </div>
                                 </form>
+                                <br></br>
                                 <div class="form-group">
                                     <a href="HomeControl"><button class="form-control btn btn-primary rounded submit px-3">Come Back</button></a>
                                 </div>
-                                
+
                                 <b class="text-center"><a href="userControlURL?service=deleteUser">Delete Account ?</a></b>
                             </div>
                         </div>

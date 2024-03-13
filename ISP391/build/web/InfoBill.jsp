@@ -9,7 +9,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Info Bill</title>
+        <title>Bill</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
@@ -89,6 +89,48 @@
                 color: black; /* Màu chữ đen */
             }
 
+        </style>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f8f9fa;
+                margin: 0;
+                padding: 20px;
+            }
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 20px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            .bill-header {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            .bill-details {
+                border-top: 1px solid #ccc;
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            .form-control-placeholder {
+                font-size: 14px;
+                color: #6c757d;
+            }
+            .form-control {
+                border: none;
+                border-bottom: 1px solid #ccc;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 8px 0;
+            }
+            .form-control[readonly] {
+                background-color: #f8f9fa;
+            }
         </style>
     </head>
     <body class="w3-light-grey">
@@ -295,8 +337,8 @@
                                     <td>${o.createdDate}</td>
                                     <td>
                                         <div>
-                                            <a href="BillController?service=infoBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button></a>
+                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
                                             <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                 <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                             <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
@@ -412,58 +454,37 @@
                     <div class="modal-dialog modal-lg" role="document">
                         <div class="modal-content">
                             <div class="modal-body">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="card-group">
-                                            <div class="card">
-
-                                                <div class="card-header">
-                                                    <div class="pull-left">
-                                                        <div id="el1"><h3 class="mb-0">Partner: ${param.partnerName}</h3></div>
-                                                        <div id="el2"><p class="small text-muted m-0">Total: ${countt}</p></div>
-
-                                                    </div>
-                                                    <div class="pull-right"></div>
-                                                </div>
-
-                                                <div class="row">
-                                                    <div class="card-body">
-                                                        <table class="data-table">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>ID</th>
-                                                                    <th>Type</th>
-                                                                    <th>Amount</th>
-                                                                    <th>Created Date</th>
-                                                                    <th>Description</th>
-                                                                </tr>
-                                                            </thead>
-
-                                                            <tbody>
-                                                                <c:forEach items="${listt}" var="o">
-                                                                    <tr>
-                                                                        <td>${o.deptRepayId}</td>
-                                                                        <td>${o.status == 1 ? "Debit" : "Credit"}</td>
-                                                                        <td>${String.format("%,.0f", o.amount)} VND</td>
-                                                                        <td>${o.createdDate}</td>
-                                                                        <td>${o.description}</td>
-                                                                    </tr>
-                                                                </c:forEach>
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                <div class="bill-header">
+                                    <h2>Bill Information</h2>
+                                    <div id="el2"><p class="medium text-muted m-3">ID: ${deptRepayId}</p></div>
+                                </div>
+                                <div class="bill-details">
+                                    <div class="form-group">
+                                        <label class="form-control-placeholder" for="description">Description</label>
+                                        <input name="description" type="text" class="form-control" value="${description}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-placeholder" for="status">Status</label>
+                                        <input name="status" type="text" class="form-control" value="${type == 1 ? 'Debit' : 'Credit'}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-placeholder" for="amount">Created Date</label>
+                                        <input class="form-control" type="datetime-local" id="timestampInput" name="timestampInput" value="${createdDate}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-control-placeholder" for="amount">Amount</label>
+                                        <input name="amount" type="text" class="form-control" value="${String.format('%,.0f', amount)} VND" readonly>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="modal-footer">
-                                <a href="HomeControl"><button type="button" class="btn btn-secondary">Close</button></a>
+                                <div class="bill-footer">  
+                                    <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}"><button type="button" class="btn btn-secondary">Come Back</button></a>
+                                </div> 
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+
     </body>
 </html>

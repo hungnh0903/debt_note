@@ -10,14 +10,13 @@
 
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Add Debtor</title>
         <style>
         </style>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
-
         <div id="popup" class="overlay">                    
             <div class="modal show" role="dialog" tabindex="-1" style="display: block;">
                 <div class="modal-dialog modal-lg" role="document">

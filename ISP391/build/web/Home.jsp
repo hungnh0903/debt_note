@@ -85,7 +85,6 @@
                 </c:if>
                 <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
-                <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-users fa-fw"></i>  Traffic</a>
                 <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  General</a>
                 <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
                 <div id="dropdown-setting" class="dropdown-menu">
@@ -228,9 +227,9 @@
                                     <td>${o.createdDate}</td>
                                     <td>
                                         <div>
-                                            <a href="BillController?service=infoBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button></a>
-                                            <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
+                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
+                                            <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
                                                 <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                             <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
                                                 <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">

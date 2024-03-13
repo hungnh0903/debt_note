@@ -11,7 +11,7 @@ import java.sql.Timestamp;
  * @author PC
  */
 public class Debt_Details {
-    
+
     private int deptRepayId;
     private int deptId;
     private double amount;
@@ -22,6 +22,7 @@ public class Debt_Details {
     private String deleteBy;
     private Timestamp deleteAt;
     private int status;
+    private int isConfirm;
 
     public Debt_Details() {
     }
@@ -34,7 +35,7 @@ public class Debt_Details {
         this.status = status;
     }
 
-    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status) {
+    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;
@@ -45,6 +46,7 @@ public class Debt_Details {
         this.deleteBy = deleteBy;
         this.deleteAt = deleteAt;
         this.status = status;
+        this.isConfirm = isConfirm;
     }
 
     public int getDeptRepayId() {
@@ -127,10 +129,17 @@ public class Debt_Details {
         this.status = status;
     }
 
-    @Override
-    public String toString() {
-        return "Debt_Details{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", description=" + description + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + ", status=" + status + '}';
+    public int getIsConfirm() {
+        return isConfirm;
     }
 
-    
+    public void setIsConfirm(int isConfirm) {
+        this.isConfirm = isConfirm;
+    }
+
+    @Override
+    public String toString() {
+        return "Debt_Details{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", description=" + description + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + ", status=" + status + ", isConfirm=" + isConfirm + '}';
+    }
+
 }

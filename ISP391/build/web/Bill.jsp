@@ -28,7 +28,7 @@
             html,body,h1,h2,h3,h4,h5 {
                 font-family: "Raleway", sans-serif
             }
-            
+
             /* CSS để làm mờ nền xung quanh modal */
             .overlay {
                 position: fixed;
@@ -295,8 +295,8 @@
                                     <td>${o.createdDate}</td>
                                     <td>
                                         <div>
-                                            <a href="BillController?service=infoBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button></a>
+                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
                                             <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
                                                 <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
                                             <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
@@ -406,7 +406,7 @@
 
                 </div>
             </div>
-            
+
             <div class="overlay">                    
                 <div class="modal show" role="dialog" tabindex="-1" style="display: block;">
                     <div class="modal-dialog modal-lg" role="document">
@@ -436,7 +436,7 @@
                                                             </div>
 
                                                             <div class="form-group mt-1">
-                                                                <label class="form-control-placeholder" for="Status">Status</label>
+                                                                <label class="form-control-placeholder" for="Status">Type</label>
                                                                 <select class="form-control" name="status" id="status">
                                                                     <option value=1>Debit</option>
                                                                     <option value=0>Credit</option>
@@ -444,9 +444,15 @@
                                                             </div>
 
                                                             <div class="form-group mt-1">
+                                                                <label class="form-control-placeholder" for="createdDate">Created Date</label>
+                                                                <input class="form-control" type="date" name="createdDate"> 
+                                                            </div>
+
+                                                            <div class="form-group mt-1">
                                                                 <label class="form-control-placeholder" for="Amount">Amount</label>
                                                                 <input placeholder="Input number" type="number" class="form-control" id="money" name="amount" min="1000" step="1" oninput="convertToWords()">
-                                                                <div id="result">Amount in works</div>
+                                                                <br></br>
+                                                                <div id="result"><p class="small text-muted m-0"></p></div>
                                                                 <script>
                                                                     function convertToWords() {
                                                                         // Lấy giá trị từ input
