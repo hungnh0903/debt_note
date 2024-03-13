@@ -34,6 +34,15 @@ public class Users {
     public Users(int uid) {
         this.uid = uid;
     }
+
+    public Users(String fullName, String userName, String address, String phone, String email) {
+        this.fullName = fullName;
+        this.userName = userName;
+        this.address = address;
+        this.phone = phone;
+        this.email = email;
+    }
+    
     public Users(int uid, String fullName, String userName, String password, String address, String phone, String email, int isAdmin, Timestamp createdDate, Timestamp updateAt, String createBy, int isDelete, Timestamp deleteAt, String deleteBy) {
         this.uid = uid;
         this.fullName = fullName;
@@ -164,15 +173,10 @@ public class Users {
         this.deleteAt = deleteAt;
     }
 
-
-
     @Override
     public String toString() {
         return "Users{" + "uid=" + uid + ", fullanme=" + fullName + ", username=" + userName + ", password=" + password + ", address=" + address + ", phone=" + phone + ", email=" + email + ", isAdmin=" + isAdmin + ", updateAt=" + updateAt + ", createAt=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteDate=" + deleteAt + '}';
     }
 
-
-
-    
     
 }

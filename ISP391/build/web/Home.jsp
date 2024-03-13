@@ -1,19 +1,16 @@
-<%-- 
-    Document   : Home
-    Created on : Jan 19, 2024, 12:35:23 AM
-    Author     : User
-
---%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
-
 <!DOCTYPE html>
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Home</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <link rel="stylesheet" href="./css/bootstrap.css" />
         <link rel="stylesheet" href="./font/css/all.css" />
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
@@ -21,156 +18,159 @@
         <script src="./js/bootstrap.bundle.min.js"></script>
         <link rel="stylesheet" href="./css/styleHome.css">
         <link rel="stylesheet" href="stylemess.css">
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
         <style>
-            .ellipsis {
-                max-width: 200px; /* Adjust the max-width as needed */
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
+            html,body,h1,h2,h3,h4,h5 {
+                font-family: "Raleway", sans-serif
             }
         </style>
     </head>
-    <body>
+    <body class="w3-light-grey">
 
-        <div id="header">
-            <div class="container">
-                <div class="row">
-                    <div id="logo" class="col-lg-4 col-md-4 col-sm-12">
-                        <a href="HomeControl"><img src="./images/logo.jpg" alt="alt"/></a>
-                        <h4>Debt Note</h4>
-                    </div>
+        <!-- Top container -->
+        <div class="w3-bar w3-top w3-black w3-large" style="z-index:4">
+            <span class="w3-bar-item w3-right">DEBT NOTE</span>
+        </div>
 
-                    <div id="search" class="col-lg-6 col-md-6 col-sm-12">
-                        <form action="action"></form>
-                        <form action="search" method="get">
-                            <input placeholder="Enter name" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
-                            <input type="hidden" name="searchType" value="name">
-                            <button type="submit" ><i class="fa fa-search"></i></button>
-                        </form>
-                    </div>
+        <!-- Sidebar/menu -->
+        <nav class="w3-sidebar w3-collapse w3-white w3-animate-left" style="z-index:3;width:300px;" id="mySidebar">
+            <br>
+            <div class="w3-container w3-row">
+                <div class="w3-col s4">
+                    <img src="/w3images/avatar2.png" class="w3-circle w3-margin-right" style="width:46px">
 
-                    <div class="col-lg-2 col-md-2 col-sm-12 user_message">
-                        <div id="user" >     
-
-                            <button id="bell" data-toggle="dropdown" aria-expanded="false" ><i style="color: brown" class="fa fa-bell"></i></button>
-
-
-                            <div id="dropdown-setting" class="dropdown-menu">
-                                <div class="dropdown-item dropdown-item1">
-                                    <button class="btn-crtnotice" id="form-open"><i class="fa fa-ellipsis-h"  aria-hidden="true" ></i>   
-                                    </button>
-                                    <p class="p-crtnotice">Create notification</p>
-                                </div>
-                                <%
-                                ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
-                                if (rs != null) {
-                                while (rs.next()) {
-                                String messageType = rs.getString("messageType");
-                                %>
-                                <a class="dropdown-item" href="#">
-                                    <div class="notification-list">
-                                        <div class="notification-list_content">
-                                            <div class="notification-list_img">
-                                                <img src="https://i.imgur.com/CtAQDCP.jpg">
-                                            </div>
-                                            <div class="notification-list_detail">
-                                                <p><b><%=rs.getString("userName")%></b> reacted to your post</p>
-                                                <p class="mess_content"><%=rs.getString("messageContent")%></p>
-                                                <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
-                                            </div>
-                                        </div>
-                                        <div class="notification-list_feature-img">
-                                            <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>"><i class="fa fa-trash" aria-hidden="true"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </a>
-                                <%}}%>
-
-                            </div>
-
-                        </div>
-                        <div id="user" >     
-                            <button id="box1" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i style="color: brown" class="fas fa-user-circle"></i></button>
-                            <div id="dropdown-setting" class="dropdown-menu">
-                                <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
-                                <c:if test="${sessionScope.user.isAdmin == 1}">
-                                    <a class="dropdown-item" href="admin">Admin Control</a>
-                                </c:if>
-                                <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
-                                <a class="dropdown-item" href="Feedback.jsp">Send feedback</a>
-                                <a class="dropdown-item" href="Logout">Logout</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>     
-            </div> 
-        </div>  
-        <section class="home">
-            <div class="form_container">
-                <div class="crt_head">
-                    <h2 class="crt_notice">CREATE NOTIFICATION</h2>
-                    <i class="fa fa-times form_close"></i>
                 </div>
-                <!-- Notification From -->
-                <div class="form noti_form">
-                    <form action="MessControl" method="post">
-                        <div class="input_box">
-                            <input type="hidden" name="service" value="insertMess">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-                        <div class="input_box">
-                            <input type="text" name="messType" placeholder="Message Type" required="">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-                        <div class="input_box">
-                            <input type="text" name="messContent" placeholder="Message Content" required="">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-                        <div class="input_box">
-                            <input type="text" name="userName" placeholder="Reciever Name" required="">
-                            <i class="uil uil-envelope-alt"></i>
-                        </div>
-
-                        <button class="send_notice" type="submit" >Send</button>
-                    </form>
+                <div class="w3-col s8 w3-bar">
+                    <span>Welcome<strong> <br> User: ${sessionScope.user.fullName}</strong></span><br>
+                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-envelope"></i></button>
+                    <div id="dropdown-setting" class="dropdown-menu">
+                        <%
+                        ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
+                        if (rs != null) {
+                        while (rs.next()) {
+                        String messageType = rs.getString("messageType");
+                        %>
+                        <a class="dropdown-item" href="#">
+                            <div class="notification-list">
+                                <div class="notification-list_content">
+                                    <div class="notification-list_img">
+                                        <img src="https://i.imgur.com/CtAQDCP.jpg">
+                                    </div>
+                                    <div class="notification-list_detail">
+                                        <p><b><%=rs.getString("userName")%></b> reacted to your post</p>
+                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
+                                    </div>
+                                </div>
+                                <div class="notification-list_feature-img">
+                                    <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>"><i class="fa fa-trash" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </a>
+                        <%}}%>
+                    </div>
+                    
+                    <a href="userControlURL?service=updateUser&username=${sessionScope.user.userName}" class="w3-bar-item w3-button"><i class="fa fa-user"></i></a>
+                    <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button"><i class="fa fa-cog"></i></a>
                 </div>
             </div>
-        </section>
-        <script src="script.js"></script>
-        <div id="menu">
-            <div id="menu-top" class="container">
-                <div class="row">
+            <hr>
+            <div class="w3-container">
+                <h5><b>OPTIONS</b></h5>
+            </div>
+            <div class="w3-bar-block">
+                <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-hide-large w3-dark-grey w3-hover-black" onclick="w3_close()" title="close menu"><i class="fa fa-remove fa-fw"></i>  Close Menu</a> 
+                <c:if test="${sessionScope.user.isAdmin == 1}">
+                    <a href="admin" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
+                </c:if>
+                <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
+                <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  General</a>
+                <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
+                <div id="dropdown-setting" class="dropdown-menu">
+                    <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
+                    <c:if test="${sessionScope.user.isAdmin == 1}">
+                        <a class="dropdown-item" href="admin">Admin Control</a>
+                    </c:if>
+                    <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
+                    <a class="dropdown-item" href="Feedback.jsp">Send feedback</a>
+                    <a class="dropdown-item" href="Logout">Logout</a>
+                </div>
+                <br><br>
+                <br><br>
+                <br><br>
+                <a href="Logout" class="w3-bar-item w3-button w3-padding w3-light-grey"><i class="fa fa-bullseye fa-fw"></i>  Logout</a>
+                <div/>
+        </nav>
 
-                    <div id="menu-top-left" class="col-lg-4 col-md-4 col-sm-12">
-                        <div id="el1"><h3>List of debtors</h3></div>
-                        <div id="el2"><p class="small text-muted m-0">Total: ${count} debtors</p></div>
-                        <div style="color: red">${mess1}</div>
+
+        <!-- Overlay effect when opening sidebar on small screens -->
+        <div class="w3-overlay w3-hide-large w3-animate-opacity" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
+
+        <!-- !PAGE CONTENT! -->
+        <div class="w3-main" style="margin-left:300px;margin-top:43px;">
+
+            <!-- Header -->
+            <header class="w3-container" style="padding-top:22px">
+                <a href="HomeControl"><h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5></a>
+            </header>
+
+            <div class="w3-row-padding w3-margin-bottom">
+                <div class="w3-third">
+                    <div class="w3-container w3-teal w3-padding-16">
+                        <div><h2 style="color: black">List of debtors</h2></div>
+                        <div><p>Total: ${count} debtors</p></div>
                     </div>
-
-                    <div id="menu-top-mid1" class="col-lg-3 col-md-3 col-sm-12"> 
-
-                        <form action="search" method="get" style="">
-                            <table>
-                                <tr>
-                                    <td><input type="number" id="minAmount" name="min" value="${min}" placeholder="Enter min money" required style="width: 160px;"></td>
-                                    <td><input type="number" id="maxAmount" name="max" value="${max}" placeholder="Enter max money" required style="width: 160px;"></td>
-                                </tr>
-                                <tr>
-                                    <td colspan="2">
-                                        <input type="hidden" name="searchType" value="amount">
-                                        <button type="submit" ><i class="fa fa-search"></i></button>
-                                    </td>
-                                    <td></td>
-                                </tr>
-                            </table>
-                        </form>
+                </div>
+                <div class="w3-third">
+                    <div class="w3-container w3-none w3-padding-16">
+                        <div id="search">
+                            <form action="action"></form>
+                            <form action="search" method="get">
+                                <table>
+                                    <tr>
+                                        <td colspan="2"><input placeholder="Enter name" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <input type="hidden" name="searchType" value="name">
+                                            <button type="submit" ><i class="fa fa-search"></i></button>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </table>
+                            </form>
+                        </div>
+                    </div>       
+                </div>
+                <div class="w3-third">
+                    <div class="w3-container w3-none w3-padding-16">
+                        <div id="search2"> 
+                            <form action="search" method="get" style="">
+                                <table>
+                                    <tr>
+                                        <td><input type="number" id="minAmount" name="min" value="${min}" placeholder="Enter min money" required style="width: 160px; background-color: #ffffff"></td>
+                                        <td><input type="number" id="maxAmount" name="max" value="${max}" placeholder="Enter max money" required style="width: 160px; background-color: #ffffff"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <input type="hidden" name="searchType" value="amount">
+                                            <button type="submit" ><i class="fa fa-search"></i></button>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </table>
+                            </form>
+                        </div>
                     </div>
+                </div>
+            </div>
 
-                    <div id="menu-top-mid2" class="col-lg-3 col-md-3 col-sm-12">
+            <div id="menu">
+                <div id="menu-main" class="w3-container">
+                    <h5><div style="color: red">${mess1}</div></h5>
+                    <div id="sort">
 
                         <form action="HomeControl" method="get">
                             <select name="sortBy" onchange="submitForm()" style="height: 36px;">
@@ -201,167 +201,313 @@
                         });
 
                     </script>
-                    <div id="menu-top-left" class="col-lg-2 col-md-2 col-sm-12">
-                        <button id="box2"><i class="fas fa-user-plus"></i></button>
-                            <%@ include file="AddDebt.jsp" %>
-                    </div>
-                </div>
-            </div>
-            <div id="menu-main" class="container">
-                <div class="row">
-                    <div class="card-body">
-                        <table class="data-table">
-                            <thead>
+                    <table class="w3-table w3-striped w3-bordered w3-border w3-hoverable w3-white">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Phone number</th>
+                                <th>Email</th>
+                                <th>Total amount</th>
+                                <th>Created date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <c:forEach items="${list}" var="o">
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Address</th>
-                                    <th>Phone number</th>
-                                    <th>Email</th>
-                                    <th>Total amount</th>
-                                    <th>Created date</th>
-                                    <th>Action</th>
+                                    <td>${o.debtID}</td>
+                                    <td>${o.partnerName}</td>
+                                    <td>${o.partnerAddress}</td>
+                                    <td>${o.partnerPhone}</td>
+                                    <td>${o.partnerEmail}</td>
+                                    <td style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
+                                    <td>${o.createdDate}</td>
+                                    <td>
+                                        <div>
+                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
+                                            <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                                <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
+                                            <a href="DebtController?service=updateDebt&debtID=${o.debtID}&index=${index}">
+                                                <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
+                                                    Edit
+                                                </button></a>
+
+                                        </div>
+                                    </td>
                                 </tr>
-                            </thead>
-
-                            <tbody>
-                                <c:forEach items="${list}" var="o">
-                                    <tr>
-                                        <td>${o.debtID}</td>
-                                        <td class="ellipsis">${o.partnerName}</td>
-                                        <td class="ellipsis">${o.partnerAddress}</td>
-                                        <td class="ellipsis">${o.partnerPhone}</td>
-                                        <td class="ellipsis">${o.partnerEmail}</td>
-                                        <td class="ellipsis" style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
-                                        <td>${o.createdDate}</td>
-                                        <td>
-                                            <div>
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
-                                                <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
-                                                    <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
-                                                <a href="DebtController?service=updateDebt&debtID=${o.debtID}&index=${index}">
-                                                    <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
-                                                        Edit
-                                                    </button></a>
-
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </c:forEach>
-                            </tbody>
-                        </table>
-                        <%
-                        int index = (Integer)request.getAttribute("index");
-                        int preIndex, nextIndex;
-                        int endPage = (Integer)request.getAttribute("endPage");
-                        // Logic để xác định cửa sổ trang hiện tại
-                        int windowSize = 5; // Số trang hiển thị trong một cửa sổ
-                        int windowStart = Math.max(1, index - windowSize / 2);
-                        int windowEnd = Math.min(windowStart + windowSize - 1, endPage);
-
-                        if (windowEnd - windowStart < windowSize) {
-                            windowStart = Math.max(1, windowEnd - windowSize + 1);
-                        }
-                        
-                        if (index == 0 || index == 1) {
-                            preIndex = 1;
-                        } else {
-                            preIndex = index - 1;
-                        }
-                        
-                        if (index == endPage) {
-                            nextIndex = endPage;
-                        } else {
-                            nextIndex = index + 1;
-                        }
-                        %>
-                        <% String searchType = (String) request.getAttribute("searchType"); %>
-                        <% if ("name".equals(searchType) || searchType == null || searchType.isEmpty()) { %>
-                        <div class="pagination-bottom">
-                            <div class="-pagination">
-                                <ul class="pagination-list">
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=1&keyword=${keyword}&searchType=${searchType}" class="page-link">First</a>
-                                    </li>
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Previous</a>
-                                    </li>
-
-                                    <div class="-center">
-                                        <ul class="pagination-list">
-                                            <% for (int i = windowStart; i <= windowEnd; i++) { %>
-                                            <li class="page-item <%= (i == index) ? "active" : "" %>">
-                                                <a href="HomeControl?index=<%=i%>&keyword=${keyword}&searchType=${searchType}" class="page-link"><%=i%></a>
-                                            </li>
-                                            <% } %>
-                                        </ul>
-                                    </div>
-
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Next</a>
-                                    </li>
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Last</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <% } else if ("amount".equals(searchType)) { %>
-                        <div class="pagination-bottom">
-                            <div class="-pagination">
-                                <ul class="pagination-list">
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=1&min=${min}&max=${max}&searchType=${searchType}" class="page-link">First</a>
-                                    </li>
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=<%=preIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Previous</a>
-                                    </li>
-
-                                    <div class="-center">
-                                        <ul class="pagination-list">
-                                            <% for (int i = windowStart; i <= windowEnd; i++) { %>
-                                            <li class="page-item <%= (i == index) ? "active" : "" %>">
-                                                <a href="HomeControl?index=<%=i%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link"><%=i%></a>
-                                            </li>
-                                            <% } %>
-                                        </ul>
-                                    </div>
-
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=<%=nextIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Next</a>
-                                    </li>
-                                    <li class="page-item">
-                                        <a href="HomeControl?index=<%=endPage%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Last</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <% } %>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                    <div>
+                        <button id="box2">MORE DEBTOR</button>
+                        <%@ include file="AddDebt.jsp" %>
                     </div>
+                    <br>
+                    <%
+                            int index = (Integer)request.getAttribute("index");
+                            int preIndex, nextIndex;
+                            int endPage = (Integer)request.getAttribute("endPage");
+                            // Logic để xác định cửa sổ trang hiện tại
+                            int windowSize = 5; // Số trang hiển thị trong một cửa sổ
+                            int windowStart = Math.max(1, index - windowSize / 2);
+                            int windowEnd = Math.min(windowStart + windowSize - 1, endPage);
+
+                            if (windowEnd - windowStart < windowSize) {
+                                windowStart = Math.max(1, windowEnd - windowSize + 1);
+                            }
+                        
+                            if (index == 0 || index == 1) {
+                                preIndex = 1;
+                            } else {
+                                preIndex = index - 1;
+                            }
+                        
+                            if (index == endPage) {
+                                nextIndex = endPage;
+                            } else {
+                                nextIndex = index + 1;
+                            }
+                    %>
+                    <% String searchType = (String) request.getAttribute("searchType"); %>
+                    <% if ("name".equals(searchType) || searchType == null || searchType.isEmpty()) { %>
+                    <div class="pagination-bottom">
+                        <div class="-pagination">
+                            <ul class="pagination-list">
+                                <li class="page-item">
+                                    <a href="HomeControl?index=1&keyword=${keyword}&searchType=${searchType}" class="page-link">First</a>
+                                </li>
+                                <li class="page-item">
+                                    <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Previous</a>
+                                </li>
+
+                                <div class="-center">
+                                    <ul class="pagination-list">
+                                        <% for (int i = windowStart; i <= windowEnd; i++) { %>
+                                        <li class="page-item <%= (i == index) ? "active" : "" %>">
+                                            <a href="HomeControl?index=<%=i%>&keyword=${keyword}&searchType=${searchType}" class="page-link"><%=i%></a>
+                                        </li>
+                                        <% } %>
+                                    </ul>
+                                </div>
+
+                                <li class="page-item">
+                                    <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Next</a>
+                                </li>
+                                <li class="page-item">
+                                    <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Last</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <% } else if ("amount".equals(searchType)) { %>
+                    <div class="pagination-bottom">
+                        <div class="-pagination">
+                            <ul class="pagination-list">
+                                <li class="page-item">
+                                    <a href="HomeControl?index=1&min=${min}&max=${max}&searchType=${searchType}" class="page-link">First</a>
+                                </li>
+                                <li class="page-item">
+                                    <a href="HomeControl?index=<%=preIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Previous</a>
+                                </li>
+
+                                <div class="-center">
+                                    <ul class="pagination-list">
+                                        <% for (int i = windowStart; i <= windowEnd; i++) { %>
+                                        <li class="page-item <%= (i == index) ? "active" : "" %>">
+                                            <a href="HomeControl?index=<%=i%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link"><%=i%></a>
+                                        </li>
+                                        <% } %>
+                                    </ul>
+                                </div>
+
+                                <li class="page-item">
+                                    <a href="HomeControl?index=<%=nextIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Next</a>
+                                </li>
+                                <li class="page-item">
+                                    <a href="HomeControl?index=<%=endPage%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Last</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <% } %>
+
                 </div>
             </div>
-        </div>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                var addButton = document.getElementById("box2");
-                var popup = document.getElementById("popup");
-                var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
-                var name = "<%=(String) request.getAttribute("name")%>";
-                addButton.addEventListener("click", function () {
-                    // Hiển thị pop-up
-                    popup.style.display = "flex";
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    var addButton = document.getElementById("box2");
+                    var popup = document.getElementById("popup");
+                    var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
+                    var name = "<%=(String) request.getAttribute("name") %>";
+                    addButton.addEventListener("click", function () {
+                        // Hiển thị pop-up
+                        popup.style.display = "flex";
+                    });
+
+                    if (messDebt !== "" || name !== "") {
+                        // Display the popup
+                        popup.style.display = "flex";
+                    }
+                    ;
+
                 });
+            </script>
 
-                if (messDebt !== "" || name !== "") {
-                    // Display the popup
-                    popup.style.display = "flex";
-                }
-                ;
-
-            });
-        </script>
+            <!--
+                                <div class="w3-panel">
+                                    <div class="w3-row-padding" style="margin:0 -16px">
+                                        <div class="w3-third">
+                                            <h5>Regions</h5>
+                                            <img src="/w3images/region.jpg" style="width:100%" alt="Google Regional Map">
+                                        </div>
+                                        <div class="w3-twothird">
+                                            <h5>Feeds</h5>
+                                            <table class="w3-table w3-striped w3-white">
+                                                <tr>
+                                                    <td><i class="fa fa-user w3-text-blue w3-large"></i></td>
+                                                    <td>New record, over 90 views.</td>
+                                                    <td><i>10 mins</i></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><i class="fa fa-bell w3-text-red w3-large"></i></td>
+                                                    <td>Database error.</td>
+                                                    <td><i>15 mins</i></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><i class="fa fa-users w3-text-yellow w3-large"></i></td>
+                                                    <td>New record, over 40 users.</td>
+                                                    <td><i>17 mins</i></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><i class="fa fa-comment w3-text-red w3-large"></i></td>
+                                                    <td>New comments.</td>
+                                                    <td><i>25 mins</i></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><i class="fa fa-bookmark w3-text-blue w3-large"></i></td>
+                                                    <td>Check transactions.</td>
+                                                    <td><i>28 mins</i></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><i class="fa fa-laptop w3-text-red w3-large"></i></td>
+                                                    <td>CPU overload.</td>
+                                                    <td><i>35 mins</i></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><i class="fa fa-share-alt w3-text-green w3-large"></i></td>
+                                                    <td>New shares.</td>
+                                                    <td><i>39 mins</i></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+            
+                                <hr>
+                                <div class="w3-container">
+                                    <h5>Recent Users</h5>
+                                    <ul class="w3-ul w3-card-4 w3-white">
+                                        <li class="w3-padding-16">
+                                            <img src="/w3images/avatar2.png" class="w3-left w3-circle w3-margin-right" style="width:35px">
+                                            <span class="w3-xlarge">Mike</span><br>
+                                        </li>
+                                        <li class="w3-padding-16">
+                                            <img src="/w3images/avatar5.png" class="w3-left w3-circle w3-margin-right" style="width:35px">
+                                            <span class="w3-xlarge">Jill</span><br>
+                                        </li>
+                                        <li class="w3-padding-16">
+                                            <img src="/w3images/avatar6.png" class="w3-left w3-circle w3-margin-right" style="width:35px">
+                                            <span class="w3-xlarge">Jane</span><br>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <hr>
+            
+                                <div class="w3-container">
+                                    <h5>Recent Comments</h5>
+                                    <div class="w3-row">
+                                        <div class="w3-col m2 text-center">
+                                            <img class="w3-circle" src="/w3images/avatar3.png" style="width:96px;height:96px">
+                                        </div>
+                                        <div class="w3-col m10 w3-container">
+                                            <h4>John <span class="w3-opacity w3-medium">Sep 29, 2014, 9:12 PM</span></h4>
+                                            <p>Keep up the GREAT work! I am cheering for you!! Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><br>
+                                        </div>
+                                    </div>
+            
+                                    <div class="w3-row">
+                                        <div class="w3-col m2 text-center">
+                                            <img class="w3-circle" src="/w3images/avatar1.png" style="width:96px;height:96px">
+                                        </div>
+                                        <div class="w3-col m10 w3-container">
+                                            <h4>Bo <span class="w3-opacity w3-medium">Sep 28, 2014, 10:15 PM</span></h4>
+                                            <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="w3-container w3-dark-grey w3-padding-32">
+                                    <div class="w3-row">
+                                        <div class="w3-container w3-third">
+                                            <h5 class="w3-bottombar w3-border-green">Demographic</h5>
+                                            <p>Language</p>
+                                            <p>Country</p>
+                                            <p>City</p>
+                                        </div>
+                                        <div class="w3-container w3-third">
+                                            <h5 class="w3-bottombar w3-border-red">System</h5>
+                                            <p>Browser</p>
+                                            <p>OS</p>
+                                            <p>More</p>
+                                        </div>
+                                        <div class="w3-container w3-third">
+                                            <h5 class="w3-bottombar w3-border-orange">Target</h5>
+                                            <p>Users</p>
+                                            <p>Active</p>
+                                            <p>Geo</p>
+                                            <p>Interests</p>
+                                        </div>
+                                    </div>
+                                </div>
+            
+                                 Footer 
+                                <footer class="w3-container w3-padding-16 w3-light-grey">
+                                    <h4>FOOTER</h4>
+                                    <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+                                </footer>
+            
+                                 End page content 
+                            </div>
+            
+                            <script>
+                                // Get the Sidebar
+                                var mySidebar = document.getElementById("mySidebar");
+            
+                                // Get the DIV with overlay effect
+                                var overlayBg = document.getElementById("myOverlay");
+            
+                                // Toggle between showing and hiding the sidebar, and add overlay effect
+                                function w3_open() {
+                                    if (mySidebar.style.display === 'block') {
+                                        mySidebar.style.display = 'none';
+                                        overlayBg.style.display = "none";
+                                    } else {
+                                        mySidebar.style.display = 'block';
+                                        overlayBg.style.display = "block";
+                                    }
+                                }
+            
+                                // Close the sidebar with the close button
+                                function w3_close() {
+                                    mySidebar.style.display = "none";
+                                    overlayBg.style.display = "none";
+                                }
+                            </script>-->
 
     </body>
 </html>
-

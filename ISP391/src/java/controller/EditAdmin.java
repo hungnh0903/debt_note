@@ -45,7 +45,7 @@ public class EditAdmin extends HttpServlet {
         String phone = request.getParameter("phone");
         int isAdmin = 0;
         String isAdminParameter = request.getParameter("isAdmin");
-        if (isAdminParameter != null || !isAdminParameter.isEmpty()) {
+        if (isAdminParameter != null && !isAdminParameter.isEmpty()) {
             isAdmin = Integer.parseInt(isAdminParameter);
         }
         dao.updateAdmin(fullName, userName, address, phone, isAdmin);

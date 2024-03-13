@@ -102,7 +102,7 @@
                                     <a href="#editEmployeeModal" class="edit" data-toggle="modal"
                                        data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
                                         data-address="${o.address}" data-phone="${o.phone}"
-                                       data-email="${o.email}" data-is-admin="${o.isAdmin}">
+                                        data-is-admin="${o.isAdmin}">
                                         <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
                                     </a>
                                     </c:if>
@@ -161,10 +161,6 @@
                                 <input name="phone" type="text" class="form-control"  required>
                             </div>
                             <div class="form-group">
-                                <label>Email</label>
-                                <input name="email" type="text" class="form-control" readonly required>
-                            </div>
-                            <div class="form-group">
                                 <label>isAdmin</label>
                                 <div class="switch-container">
                                     <input type="checkbox" name="isAdmin" class="switch-checkbox" id="isAdminCheckbox" >
@@ -194,7 +190,6 @@
                     var username = $(this).data('username');
                     var address = $(this).data('address');
                     var phone = $(this).data('phone');
-                    var email = $(this).data('email');
                     var isAdmin = $(this).data('is-admin');
 
                     // Đặt giá trị cho các trường trong modal
@@ -203,7 +198,6 @@
                     $('#userName').val(username);
                     $('input[name="address"]').val(address);
                     $('input[name="phone"]').val(phone);
-                    $('input[name="email"]').val(email);
                     if (isAdmin === 1) {
                         $('#isAdminCheckbox').prop('checked', true);
                     } else {
