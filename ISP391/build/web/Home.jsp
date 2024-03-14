@@ -13,7 +13,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>TODO supply a title</title>
+        <title>Home</title>
         <link rel="stylesheet" href="./css/bootstrap.css" />
         <link rel="stylesheet" href="./font/css/all.css" />
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>

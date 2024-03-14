@@ -26,12 +26,13 @@ public class Debtors {
     private String deleteBy;
     private String description;
     private int debtorID;
+    private int isConfirm;
     
     public Debtors() {
         
     }
 
-    public Debtors(int debtID, int uid, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description, int debtorID) {
+    public Debtors(int debtID, int uid, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description, int debtorID, int isConfirm) {
         this.debtID = debtID;
         this.uid = uid;
         this.partnerName = partnerName;
@@ -46,6 +47,7 @@ public class Debtors {
         this.deleteBy = deleteBy;
         this.description = description;
         this.debtorID = debtorID;
+        this.isConfirm = isConfirm;
     }
 
     public Debtors(int debtID, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
@@ -171,6 +173,14 @@ public class Debtors {
         this.debtorID = debtorID;
     }
 
+    public int getIsConfirm() {
+        return isConfirm;
+    }
+
+    public void setIsConfirm(int isConfirm) {
+        this.isConfirm = isConfirm;
+    }
+    
     @Override
     public String toString() {
         return "Debtors{" + "debtID=" + debtID + ", uid=" + uid + ", partnerName=" + partnerName + ", partnerAddress=" + partnerAddress + ", partnerPhone=" + partnerPhone + ", partnerEmail=" + partnerEmail + ", totalAmount=" + totalAmount + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteAt=" + deleteAt + ", deleteBy=" + deleteBy + ", description=" + description + ", debtorID=" + debtorID + '}';

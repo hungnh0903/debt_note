@@ -29,7 +29,7 @@ public class DaoDebt {
 
     public int totalDebt(int userID) {
         int n = 0;
-        String query = "SELECT COUNT(*) FROM Debtors WHERE userID = " + userID;
+        String query = "SELECT COUNT(*) FROM Debtors WHERE userID = " + userID + "AND isConfirm = 1";
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);
@@ -65,8 +65,8 @@ public class DaoDebt {
 
     public int totalDebtSearchByAmount(int userID, double min, double max) {
         int n = 0;
-        String query = "select count(*)"
-                + "from Debtors\n"
+        String query = "select count(*) "
+                + "from Debtors "
                 + "where userID = " + userID + " and totalAmount >= " + min + " and totalAmount <= " + max;
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
@@ -87,7 +87,7 @@ public class DaoDebt {
         ArrayList<Debtors> list = new ArrayList();
         String query = "SELECT * "
                 + " FROM Debtors"
-                + " WHERE userID = ? "
+                + " WHERE userID = ? AND isConfirm = 1"
                 + " ORDER BY createdDate DESC "
                 + " LIMIT ?, 5";
         try {
@@ -110,9 +110,10 @@ public class DaoDebt {
                 String description = rs.getString("description");
                 int debtorID = rs.getInt("debtorID");
                 Double totalAmount = rs.getDouble("totalAmount");
+                int isConfirm = rs.getInt("isConfirm");
                 list.add(new Debtors(id, uid, partnerName, partnerAddress,
                         partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
-                        isDelete, deleteAt, deleteBy, description, debtorID));
+                        isDelete, deleteAt, deleteBy, description, debtorID, isConfirm));
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
@@ -127,8 +128,8 @@ public class DaoDebt {
         int n = 0;
         String sql = "INSERT INTO IS1704_ISP391_G2_1.Debtors "
                 + "(id, userID, partnerName, partnerAddress, partnerPhone, partnerEmail, "
-                + " createdDate, createdBy, isDelete, deletedAt, deletedBy, description, totalAmount, debtorID) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + " createdDate, createdBy, isDelete, deletedAt, deletedBy, description, totalAmount, debtorID, isConfirm) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
             pre.setInt(1, debt.getDebtID());
@@ -145,6 +146,7 @@ public class DaoDebt {
             pre.setString(12, debt.getDescription());
             pre.setDouble(13, debt.getTotalAmount());
             pre.setInt(14, debt.getDebtorID());
+            pre.setInt(15, debt.getDebtorID());
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -359,6 +361,25 @@ public class DaoDebt {
         return n;
     }
     
+    public int deleteDebt(Debtors debt){
+        int n = 0;
+        String sql = "UPDATE Debtors "
+                + "  SET isDelete = ? "
+                + "  WHERE id = ?";
+        
+        try {
+            PreparedStatement pre = db.getConnection().prepareStatement(sql);
+            pre.setInt(1, debt.getIsDelete());
+            pre.setInt(2, debt.getDebtID());
+            n = pre.executeUpdate();
+        } catch (SQLException ex) {
+            Logger.getLogger(DaoDebt.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+    
     public Debtors getDebtor(int debtID) {
         Debtors debt = new Debtors();
         String query = "SELECT * "
@@ -384,9 +405,10 @@ public class DaoDebt {
                 String description = rs.getString("description");
                 int debtorID = rs.getInt("debtorID");
                 Double totalAmount = rs.getDouble("totalAmount");
+                int isConfirm = rs.getInt("isConfirm");
                 debt = new Debtors(id, uid, partnerName, partnerAddress,
                         partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
-                        isDelete, deleteAt, deleteBy, description, debtorID);
+                        isDelete, deleteAt, deleteBy, description, debtorID, isConfirm);
                 
                 
             }
@@ -425,9 +447,10 @@ public class DaoDebt {
                 String description = rs.getString("description");
                 int debtorID = rs.getInt("debtorID");
                 Double totalAmount = rs.getDouble("totalAmount");
+                int isConfirm = rs.getInt("isConfirm");
                 debt = new Debtors(id, uid, partnerName, partnerAddress,
                         partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
-                        isDelete, deleteAt, deleteBy, description, debtorID);
+                        isDelete, deleteAt, deleteBy, description, debtorID, isConfirm);
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);

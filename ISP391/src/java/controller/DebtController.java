@@ -54,7 +54,7 @@ public class DebtController extends HttpServlet {
                 // add debtor dont use app
                 if (isPhoneValid && isEmailValid && isNameValid) {
                     Debtors debt = new Debtors(0, user.getUid(), partName, address, phone, email,
-                            0, createdDate, user.getUserName(), 0, null, null, description, 0);
+                            0, createdDate, user.getUserName(), 0, null, null, description, 0, 1);
                     int n = daoDebt.addDebt(debt);
 
                     response.sendRedirect("HomeControl?index=1");
@@ -87,12 +87,12 @@ public class DebtController extends HttpServlet {
                     Timestamp createdDate = new Timestamp(System.currentTimeMillis());
                     // add debtor for user
                     Debtors debt = new Debtors(0, user.getUid(), userDebtor.getFullName(), userDebtor.getAddress(), userDebtor.getPhone(), userDebtor.getEmail(),
-                            0, createdDate, user.getUserName(), 0, null, null, null, userDebtor.getUid());
+                            0, createdDate, user.getUserName(), 0, null, null, null, userDebtor.getUid(), 0);
                     int n = daoDebt.addDebt(debt);
 
                     // add user infor to debtor
                     Debtors debtOfDebtor = new Debtors(0, userDebtor.getUid(), user.getFullName(), user.getAddress(), user.getPhone(), user.getEmail(),
-                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid());
+                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid(), 0);
                     int m = daoDebt.addDebt(debtOfDebtor);
                     response.sendRedirect("HomeControl");
 
