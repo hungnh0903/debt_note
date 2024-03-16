@@ -103,8 +103,8 @@ public class BillController extends HttpServlet {
                 endPageHistory++;
             }
             int count = daoDebtD.totalDebtDetail(user.getUid());
-            int endPage = count / 3;
-            if (count % 3 != 0) {
+            int endPage = count / 5;
+            if (count % 5 != 0) {
                 endPage++;
             }
             // Đặt các thuộc tính vào request để chuyển đến trang JSP

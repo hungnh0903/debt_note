@@ -225,17 +225,15 @@ public class DaoDebt_Details {
         if (sortStatus != null && !sortStatus.isEmpty()) {
             switch (sortStatus) {
                 case "Debit":
-                    sql += " AND type = 1";
+                    sql += " and type = 1";
                     break;
                 case "Credit":
-                    sql += " AND type = 0";
+                    sql += " and type = 0";
                     break;
                 default:
-                    // Default sorting option
                     break;
             }
         }
-
         if (sortAmount != null && !sortAmount.isEmpty()) {
             switch (sortAmount) {
                 case "sortByAmountAsc":
@@ -248,9 +246,7 @@ public class DaoDebt_Details {
                     // Default sorting option
                     break;
             }
-        }
-
-        if (sortCreateDate != null && !sortCreateDate.isEmpty()) {
+        } else if (sortCreateDate != null && !sortCreateDate.isEmpty()) {
             switch (sortCreateDate) {
                 case "sortByCreateDateAsc":
                     sql += " ORDER BY createdDate ASC";
@@ -262,7 +258,29 @@ public class DaoDebt_Details {
                     // Default sorting option
                     break;
             }
+        } else if((sortAmount != null && !sortAmount.isEmpty()) && (sortCreateDate != null && !sortCreateDate.isEmpty())){
+            switch (sortAmount) {
+                case "sortByAmountAsc":
+                    if(sortCreateDate.equals("sortByCreateDateAsc")){
+                        sql += " ORDER BY createdDate ASC, amount ASC";
+                    }else if(sortCreateDate.equals("sortByCreateDateDesc")){
+                        sql += " ORDER BY createdDate DESC, amount ASC";
+                    }
+                    break;
+                case "sortByAmountDesc":
+                    if(sortCreateDate.equals("sortByCreateDateAsc")){
+                        sql += " ORDER BY createdDate ASC, amount DESC";
+                    }else if(sortCreateDate.equals("sortByCreateDateDesc")){
+                        sql += " ORDER BY createdDate DESC,amount DESC";
+                    }
+                    break;
+                default:
+                    // Default sorting option
+                    break;
+            }
+            
         }
+
 
         try {
             PreparedStatement statement = db.getConnection().prepareStatement(sql);
@@ -286,6 +304,6 @@ public class DaoDebt_Details {
         for (Debt_Details debt_Details : list) {
             System.out.println(debt_Details);
         }
-        System.out.println(dao.totalDebtDetailAfterFilter(62, "Debit", null, null));
+        System.out.println(dao.totalDebtDetailAfterFilter(62, "Credit", null, null));
     }
 }

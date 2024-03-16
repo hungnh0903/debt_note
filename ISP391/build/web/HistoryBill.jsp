@@ -500,6 +500,7 @@
                                                             <form name="historyFilterForm" action="BillController" method="get">
                                                                 <input type="hidden" name="service" value="HistoryBill">
                                                                 <input type="hidden" name="deptId" value="${deptId}">
+                                                                <input type="hidden" name="partnerName" value="${partnerName}">
                                                                 <tr>
                                                                     <td></td>
                                                                     <td><select name="sortByStatus">
@@ -645,27 +646,27 @@
                                                             <div class="-pagination">
                                                                 <ul class="pagination-list">
                                                                     <li class="page-item">
-                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&indexHistory=1&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">First</a>
+                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=1&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">First</a>
                                                                     </li>
                                                                     <li class="page-item">
-                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&indexHistory=${preIndexHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Previous</a>
+                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=${preIndexHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Previous</a>
                                                                     </li>
 
                                                                     <div class="-center">
                                                                         <ul class="pagination-list">
                                                                             <% for (int i = windowStartHistory; i <= windowEndHistory; i++) { %>
                                                                             <li class="page-item <%= (i == indexHistory) ? "active" : "" %>">
-                                                                                <a href="BillController?service=HistoryBill&deptId=${deptId}&indexHistory=<%=i%>&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link"><%=i%></a>
+                                                                                <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=<%=i%>&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link"><%=i%></a>
                                                                             </li>
                                                                             <% } %>
                                                                         </ul>
                                                                     </div>
 
                                                                     <li class="page-item">
-                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&indexHistory=${nextIndexHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Next</a>
+                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=${nextIndexHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Next</a>
                                                                     </li>
                                                                     <li class="page-item">
-                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&indexHistory=${endPageHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Last</a>
+                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=${endPageHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Last</a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
