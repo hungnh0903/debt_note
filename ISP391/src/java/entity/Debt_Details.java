@@ -48,6 +48,19 @@ public class Debt_Details {
         this.status = status;
         this.isConfirm = isConfirm;
     }
+    public Debt_Details(int deptRepayId, int deptId, double amount, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt,  String description,int status, int isConfirm) {
+        this.deptRepayId = deptRepayId;
+        this.deptId = deptId;
+        this.amount = amount;
+        this.description = description;
+        this.createdDate = createdDate;
+        this.createBy = createBy;
+        this.isDelete = isDelete;
+        this.deleteBy = deleteBy;
+        this.deleteAt = deleteAt;
+        this.status = status;
+        this.isConfirm = isConfirm;
+    }
 
     public int getDeptRepayId() {
         return deptRepayId;
