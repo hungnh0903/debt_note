@@ -58,7 +58,7 @@ public class HomeControl extends HttpServlet {
                 Double min = null;
                 Double max = null;
                 ArrayList<Users> listDebtor = null;
-                
+
                 if (indexStr == null) {
                     index = 1;
                 } else {
@@ -71,7 +71,7 @@ public class HomeControl extends HttpServlet {
                     messDebt = "";
                 }
                 if (name != null) {
-                    listDebtor = daoUser.searchUser(name,user.getUserName());
+                    listDebtor = daoUser.searchUser(name, user.getUserName());
                 } else {
                     name = "";
                 }

@@ -30,8 +30,8 @@ public class DaoDebt_Details {
     public int addDebtRepayment(Debt_Details deptR) {
         int n = 0;
         String sql = "INSERT INTO IS1704_ISP391_G2_1.debt_detail "
-                + "(id, debtorID, amount, createdDate, createdBy, isDelete, deletedAt, deletedBy, description, type, isConfirm) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "(id, debtorID, amount, createdDate, createdBy, isDelete, deletedAt, deletedBy, description, type, isConfirm, fileName, path) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
             pre.setInt(1, deptR.getDeptRepayId());
@@ -45,6 +45,8 @@ public class DaoDebt_Details {
             pre.setString(9, deptR.getDescription());
             pre.setInt(10, deptR.getStatus());
             pre.setInt(11, deptR.getIsConfirm());
+            pre.setString(12, deptR.getFileName());
+            pre.setString(13, deptR.getPath());
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -148,11 +150,11 @@ public class DaoDebt_Details {
 //        int listSearch = dao.totalDebtDetail(13);
 //        System.out.println(listSearch);
 
-//        ArrayList<Debt_Details> list = dao.selectDebt(13);
+//        ArrayList<Debt_Details> list = dao.selectDebt(62);
 //        for (Debt_Details dd : list) {
 //            System.out.println(dd);
 //        }
-        Debt_Details debtR = new Debt_Details(0, 13, 19302003, "tung tra tien hung", null, null, 0, null, null, 0, 0);
+        Debt_Details debtR = new Debt_Details(0, 62, 19302003, "tung tra tien hung", null, null, 0, null, null, 0, 0, "name", "tung");
         int n = dao.addDebtRepayment(debtR);
         System.out.println(n);
     }

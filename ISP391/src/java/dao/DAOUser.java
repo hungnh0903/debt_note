@@ -4,6 +4,7 @@
  */
 package dao;
 
+import com.oracle.wls.shaded.java_cup.runtime.Scanner;
 import entity.Users;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -259,7 +260,12 @@ public class DAOUser {
 //        }
 //        int n = dao.resetPassword(HashPass.toSHA1("1234"), 12);
 //        System.out.println(n);
-        Users userDebtor = dao.getUser("SELECT * FROM Users WHERE id = 12");
-        System.out.println(userDebtor);
+
+//        Users userDebtor = dao.getUser("SELECT * FROM Users WHERE id = 12");
+//        System.out.println(userDebtor);
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        System.out.println("nhap: ");
+        int n = sc.nextInt();
+        System.out.println(n);
     }
 }

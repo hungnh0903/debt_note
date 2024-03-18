@@ -18,11 +18,6 @@
         <script src="./js/bootstrap.bundle.min.js"></script>
         <link rel="stylesheet" href="./css/styleHome.css">
         <link rel="stylesheet" href="stylemess.css">
-        <style>
-            html,body,h1,h2,h3,h4,h5 {
-                font-family: "Raleway", sans-serif
-            }
-        </style>
     </head>
     <body class="w3-light-grey">
 
@@ -36,7 +31,12 @@
             <br>
             <div class="w3-container w3-row">
                 <div class="w3-col s4">
-                    <img src="/w3images/avatar2.png" class="w3-circle w3-margin-right" style="width:46px">
+                    <c:if test="${sessionScope.user.isAdmin == 1}">
+                        <img src="./images/avatar2.jpg" class="w3-circle w3-margin-right" style="width:56px">
+                    </c:if>
+                    <c:if test="${sessionScope.user.isAdmin == 0}">
+                        <img src="./images/avatar.jpg" class="w3-circle w3-margin-right" style="width:56px">
+                    </c:if> 
 
                 </div>
                 <div class="w3-col s8 w3-bar">
@@ -69,7 +69,7 @@
                         </a>
                         <%}}%>
                     </div>
-                    
+
                     <a href="userControlURL?service=updateUser&username=${sessionScope.user.userName}" class="w3-bar-item w3-button"><i class="fa fa-user"></i></a>
                     <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button"><i class="fa fa-cog"></i></a>
                 </div>
@@ -81,11 +81,17 @@
             <div class="w3-bar-block">
                 <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-hide-large w3-dark-grey w3-hover-black" onclick="w3_close()" title="close menu"><i class="fa fa-remove fa-fw"></i>  Close Menu</a> 
                 <c:if test="${sessionScope.user.isAdmin == 1}">
-                    <a href="admin" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
+                    <a href="admin" class="w3-bar-item w3-button w3-padding"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
                 </c:if>
-                <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                <a href="HomeControl" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-home fa-fw"></i>  Home</a>
+                <c:if test="${sessionScope.user.isAdmin == 0}">
+                    <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                </c:if>
+                <c:if test="${sessionScope.user.isAdmin == 1}">
+                    <a href="Feedback?service=viewfeedback" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  View feedback</a>
+                </c:if>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
-                <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  General</a>
+                <a href="userControlURL?service=deleteUser" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  Delete Account</a>
                 <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
                 <div id="dropdown-setting" class="dropdown-menu">
                     <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
@@ -112,7 +118,7 @@
 
             <!-- Header -->
             <header class="w3-container" style="padding-top:22px">
-                <a href="HomeControl"><h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5></a>
+                <h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5>
             </header>
 
             <div class="w3-row-padding w3-margin-bottom">
@@ -357,157 +363,6 @@
 
                 });
             </script>
-
-            <!--
-                                <div class="w3-panel">
-                                    <div class="w3-row-padding" style="margin:0 -16px">
-                                        <div class="w3-third">
-                                            <h5>Regions</h5>
-                                            <img src="/w3images/region.jpg" style="width:100%" alt="Google Regional Map">
-                                        </div>
-                                        <div class="w3-twothird">
-                                            <h5>Feeds</h5>
-                                            <table class="w3-table w3-striped w3-white">
-                                                <tr>
-                                                    <td><i class="fa fa-user w3-text-blue w3-large"></i></td>
-                                                    <td>New record, over 90 views.</td>
-                                                    <td><i>10 mins</i></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><i class="fa fa-bell w3-text-red w3-large"></i></td>
-                                                    <td>Database error.</td>
-                                                    <td><i>15 mins</i></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><i class="fa fa-users w3-text-yellow w3-large"></i></td>
-                                                    <td>New record, over 40 users.</td>
-                                                    <td><i>17 mins</i></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><i class="fa fa-comment w3-text-red w3-large"></i></td>
-                                                    <td>New comments.</td>
-                                                    <td><i>25 mins</i></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><i class="fa fa-bookmark w3-text-blue w3-large"></i></td>
-                                                    <td>Check transactions.</td>
-                                                    <td><i>28 mins</i></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><i class="fa fa-laptop w3-text-red w3-large"></i></td>
-                                                    <td>CPU overload.</td>
-                                                    <td><i>35 mins</i></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><i class="fa fa-share-alt w3-text-green w3-large"></i></td>
-                                                    <td>New shares.</td>
-                                                    <td><i>39 mins</i></td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-            
-                                <hr>
-                                <div class="w3-container">
-                                    <h5>Recent Users</h5>
-                                    <ul class="w3-ul w3-card-4 w3-white">
-                                        <li class="w3-padding-16">
-                                            <img src="/w3images/avatar2.png" class="w3-left w3-circle w3-margin-right" style="width:35px">
-                                            <span class="w3-xlarge">Mike</span><br>
-                                        </li>
-                                        <li class="w3-padding-16">
-                                            <img src="/w3images/avatar5.png" class="w3-left w3-circle w3-margin-right" style="width:35px">
-                                            <span class="w3-xlarge">Jill</span><br>
-                                        </li>
-                                        <li class="w3-padding-16">
-                                            <img src="/w3images/avatar6.png" class="w3-left w3-circle w3-margin-right" style="width:35px">
-                                            <span class="w3-xlarge">Jane</span><br>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <hr>
-            
-                                <div class="w3-container">
-                                    <h5>Recent Comments</h5>
-                                    <div class="w3-row">
-                                        <div class="w3-col m2 text-center">
-                                            <img class="w3-circle" src="/w3images/avatar3.png" style="width:96px;height:96px">
-                                        </div>
-                                        <div class="w3-col m10 w3-container">
-                                            <h4>John <span class="w3-opacity w3-medium">Sep 29, 2014, 9:12 PM</span></h4>
-                                            <p>Keep up the GREAT work! I am cheering for you!! Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><br>
-                                        </div>
-                                    </div>
-            
-                                    <div class="w3-row">
-                                        <div class="w3-col m2 text-center">
-                                            <img class="w3-circle" src="/w3images/avatar1.png" style="width:96px;height:96px">
-                                        </div>
-                                        <div class="w3-col m10 w3-container">
-                                            <h4>Bo <span class="w3-opacity w3-medium">Sep 28, 2014, 10:15 PM</span></h4>
-                                            <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><br>
-                                        </div>
-                                    </div>
-                                </div>
-                                <br>
-                                <div class="w3-container w3-dark-grey w3-padding-32">
-                                    <div class="w3-row">
-                                        <div class="w3-container w3-third">
-                                            <h5 class="w3-bottombar w3-border-green">Demographic</h5>
-                                            <p>Language</p>
-                                            <p>Country</p>
-                                            <p>City</p>
-                                        </div>
-                                        <div class="w3-container w3-third">
-                                            <h5 class="w3-bottombar w3-border-red">System</h5>
-                                            <p>Browser</p>
-                                            <p>OS</p>
-                                            <p>More</p>
-                                        </div>
-                                        <div class="w3-container w3-third">
-                                            <h5 class="w3-bottombar w3-border-orange">Target</h5>
-                                            <p>Users</p>
-                                            <p>Active</p>
-                                            <p>Geo</p>
-                                            <p>Interests</p>
-                                        </div>
-                                    </div>
-                                </div>
-            
-                                 Footer 
-                                <footer class="w3-container w3-padding-16 w3-light-grey">
-                                    <h4>FOOTER</h4>
-                                    <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
-                                </footer>
-            
-                                 End page content 
-                            </div>
-            
-                            <script>
-                                // Get the Sidebar
-                                var mySidebar = document.getElementById("mySidebar");
-            
-                                // Get the DIV with overlay effect
-                                var overlayBg = document.getElementById("myOverlay");
-            
-                                // Toggle between showing and hiding the sidebar, and add overlay effect
-                                function w3_open() {
-                                    if (mySidebar.style.display === 'block') {
-                                        mySidebar.style.display = 'none';
-                                        overlayBg.style.display = "none";
-                                    } else {
-                                        mySidebar.style.display = 'block';
-                                        overlayBg.style.display = "block";
-                                    }
-                                }
-            
-                                // Close the sidebar with the close button
-                                function w3_close() {
-                                    mySidebar.style.display = "none";
-                                    overlayBg.style.display = "none";
-                                }
-                            </script>-->
 
     </body>
 </html>

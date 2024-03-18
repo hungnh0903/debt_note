@@ -26,7 +26,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
             html,body,h1,h2,h3,h4,h5 {
-                font-family: "Raleway", sans-serif
+                font-family: sans-serif
             }
 
             /* CSS để làm mờ nền xung quanh modal */
@@ -453,7 +453,7 @@
                                                                         <td>${o.description}</td>
                                                                         <td>
                                                                             <div>
-                                                                                <a href="BillController?service=infoBill&debtdetailID=${o.deptRepayId}&partnerName=${partnerName}&deptId=${param.deptId}">
+                                                                                <a href="BillController?service=infoBill&debtdetailID=${o.deptRepayId}&partnerName=${partnerName}&deptId=${deptId}">
                                                                                     <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">Info</button>
                                                                                 </a>
                                                                             </div>

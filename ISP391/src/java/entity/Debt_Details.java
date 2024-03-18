@@ -23,6 +23,8 @@ public class Debt_Details {
     private Timestamp deleteAt;
     private int status;
     private int isConfirm;
+    private String fileName;
+    private String path;
 
     public Debt_Details() {
     }
@@ -35,7 +37,7 @@ public class Debt_Details {
         this.status = status;
     }
 
-    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm) {
+    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm, String fileName, String path) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;
@@ -47,7 +49,10 @@ public class Debt_Details {
         this.deleteAt = deleteAt;
         this.status = status;
         this.isConfirm = isConfirm;
+        this.fileName = fileName;
+        this.path = path;
     }
+
 
     public int getDeptRepayId() {
         return deptRepayId;
@@ -137,9 +142,26 @@ public class Debt_Details {
         this.isConfirm = isConfirm;
     }
 
-    @Override
-    public String toString() {
-        return "Debt_Details{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", description=" + description + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + ", status=" + status + ", isConfirm=" + isConfirm + '}';
+    public String getFileName() {
+        return fileName;
     }
 
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
+    }
+
+    @Override
+    public String toString() {
+        return "Debt_Details{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", description=" + description + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + ", status=" + status + ", isConfirm=" + isConfirm + ", fileName=" + fileName + ", path=" + path + '}';
+    }
+
+    
 }

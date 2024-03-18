@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
 
 /**
  *
@@ -35,14 +36,43 @@ public class Feedback extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
+        String service = request.getParameter("service");
         HttpSession session = request.getSession();
-        Users user = (Users) session.getAttribute("user");
-        String fb = request.getParameter("feedtext");
         DAOAdmin dao = new DAOAdmin();
-        dao.sendFeedback(fb, user.getUid());
-        request.setAttribute("mess", "Feedback sent successfully !!!");
-        RequestDispatcher dispatcher = request.getRequestDispatcher("Feedback.jsp");
-        dispatcher.forward(request, response);
+        Users user = (Users) session.getAttribute("user");
+        if (service.equals("sendfeedback")) {
+            String fb = request.getParameter("feedtext");
+            dao.sendFeedback(fb, user.getUid());
+            request.setAttribute("mess", "Feedback sent successfully !!!");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("Feedback.jsp");
+            dispatcher.forward(request, response);
+        }
+
+        if (service.equals("viewfeedback")) {
+            String indexStr = request.getParameter("index");
+            
+            int index = 1;
+            if (indexStr == null) {
+                index = 1;
+            }else{
+                index = Integer.parseInt(indexStr);
+            }
+
+            int count = dao.totalFeedback();
+            int endPage = count / 10;
+            if (count % 10 != 0) {
+                endPage++;
+            }
+            
+            ArrayList<entity.Feedback> list = dao.viewFeedback(index);
+            request.setAttribute("index", index);
+            request.setAttribute("count", count);
+            request.setAttribute("endPage", endPage);
+            request.setAttribute("list", list);
+            RequestDispatcher dispath = request.getRequestDispatcher("viewfeedback.jsp");
+            dispath.forward(request, response);
+        }
+
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

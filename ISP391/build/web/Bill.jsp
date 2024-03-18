@@ -26,7 +26,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
             html,body,h1,h2,h3,h4,h5 {
-                font-family: "Raleway", sans-serif
+                font-family: sans-serif
             }
 
             /* CSS để làm mờ nền xung quanh modal */
@@ -444,15 +444,14 @@
                                                             </div>
 
                                                             <div class="form-group mt-1">
-                                                                <label class="form-control-placeholder" for="createdDate">Created Date</label>
+                                                                <label class="form-control-placeholder" for="createdDate">Created Date   <p class="small text-muted m-0">(If don't enter, system will select current time)</p></label>
                                                                 <input class="form-control" type="date" name="createdDate"> 
                                                             </div>
 
                                                             <div class="form-group mt-1">
                                                                 <label class="form-control-placeholder" for="Amount">Amount</label>
                                                                 <input placeholder="Input number" type="number" class="form-control" id="money" name="amount" min="1000" step="1" oninput="convertToWords()">
-                                                                <br></br>
-                                                                <div id="result"><p class="small text-muted m-0"></p></div>
+                                                                <div  id="result" class="small text-muted m-0"></div>
                                                                 <script>
                                                                     function convertToWords() {
                                                                         // Lấy giá trị từ input
@@ -532,6 +531,11 @@
                                                                     }
 
                                                                 </script>
+                                                            </div>
+                                                            
+                                                            <div class="form-group mt-1">
+                                                                <label class="form-control-placeholder" for="upload">Upload file</label>
+                                                                <input name="file" type="file" class="form-control">
                                                             </div>
 
                                                             <p class ="text-danger">${mess2}</p>

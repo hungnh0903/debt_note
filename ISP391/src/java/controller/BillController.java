@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -138,7 +141,17 @@ public class BillController extends HttpServlet {
 
                 String description = request.getParameter("description");
                 String amountStr = request.getParameter("amount");
-                
+                try {
+                    Part part = request.getPart("file");
+                    String realPath = request.getServletContext().getRealPath("/images");
+                    String fileName = Paths.get(part.getSubmittedFileName()).getFileName().toString();
+                    if (Files.exists(Paths.get(realPath))) {
+                        Files.createDirectory(Paths.get(realPath));
+                    }
+                    part.write(realPath + "/" + fileName);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
                 int status = Integer.parseInt(request.getParameter("status"));
                 String datetimeString = request.getParameter("createdDate");
 
@@ -167,7 +180,7 @@ public class BillController extends HttpServlet {
                 }
 
                 // add debt note in debt_detail
-                Debt_Details debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0);
+                Debt_Details debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, null, null);
                 int n = daoDebtD.addDebtRepayment(debtR);
 
                 // calculate total amount in Debtor

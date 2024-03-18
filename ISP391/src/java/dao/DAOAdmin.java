@@ -5,6 +5,7 @@
 package dao;
 
 import entity.Debtors;
+import entity.Feedback;
 import entity.Users;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,6 +13,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Vector;
 import java.util.logging.Level;
@@ -144,7 +146,47 @@ public class DAOAdmin {
             db.closeConnection();
         }
     }
+    
+    public int totalFeedback() {
+        int n = 0;
+        String query = "SELECT COUNT(*) FROM feedback";
+        try {
+            Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            ResultSet rs = state.executeQuery(query);
 
+            while (rs.next()) {
+                n = rs.getInt(1);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+
+    public ArrayList<Feedback> viewFeedback(int index) {
+        ArrayList<Feedback> list = new ArrayList();
+        String sql = "select id, description, createdAt, userID from feedback LIMIT ?, 10";
+        try {
+            PreparedStatement pre = db.getConnection().prepareStatement(sql);
+            pre.setInt(1, (index - 1) * 10);
+            ResultSet rs = pre.executeQuery();
+            while (rs.next()) {
+                int fid = rs.getInt("id");
+                String description = rs.getString("description");
+                Timestamp createdAt = rs.getTimestamp("createdAt");
+                int uid = rs.getInt("userID");
+                list.add(new Feedback(fid, description, createdAt, uid));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+        return list;
+    }
+    
     public int sendFeedback(String text, int uid) {
         int n = 0;
         String sql = "insert into feedback ( description, isDelete, userID) values (?,0,?);";
@@ -164,5 +206,12 @@ public class DAOAdmin {
 
     public static void main(String[] args) {
         DAOAdmin dao = new DAOAdmin();
+//        ArrayList<Feedback> list = dao.viewFeedback();
+//        for (Feedback fb : list) {
+//            System.out.println(fb);
+//        }
+
+        int n = dao.totalFeedback();
+        System.out.println(n);
     }
 }
