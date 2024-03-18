@@ -77,29 +77,54 @@ public class BillController extends HttpServlet {
             RequestDispatcher dispath = request.getRequestDispatcher("InfoBill.jsp");
             dispath.forward(request, response);
         }
-        if (service.equals("HistoryBill")) {
-            // get total page
-            int count = daoDebtD.totalDebtDetail(user.getUid());
-            int endPage = count / 3;
-            if (count % 3 != 0) {
-                endPage++;
-            }
-            ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
-
+        if ( service.equals("HistoryBill")) {
             String partnerName = request.getParameter("partnerName");
             int deptId = Integer.parseInt(request.getParameter("deptId"));
-            ArrayList<Debt_Details> listt = daoDebtD.selectDebt(deptId);
-            // get total debt_detail
-            int countt = daoDebtD.totalDebtDetail(deptId);
+            String indexStr = request.getParameter("indexHistory");
+            String sortByStatus = request.getParameter("sortByStatus");
+            String sortByAmount = request.getParameter("sortByAmount");
+            String sortCreateDate = request.getParameter("sortCreateDate");
+            ArrayList<Debt_Details> listt = new ArrayList<>();
+            // Chuyển index từ String sang int, mặc định là 1 nếu không có index được truyền vào
+            int indexHistory = 1;
+            int countt = 0;
+            if (indexStr == null) {
+                indexHistory = 1;
+            }else{
+                indexHistory = Integer.parseInt(indexStr);
+            }
+            if ((sortByStatus != null && !sortByStatus.isEmpty()) || (sortByAmount != null && !sortByAmount.isEmpty()) || (sortCreateDate != null && !sortCreateDate.isEmpty())) {
+                listt = daoDebtD.sortHistoryList(indexHistory, deptId, sortByStatus, sortByAmount, sortCreateDate);
+                countt = daoDebtD.totalDebtDetailAfterFilter(deptId, sortByStatus, sortByAmount, sortCreateDate);
+            } else {
+                listt = daoDebtD.sortHistoryList(indexHistory, deptId, null, null, null);
+                countt = daoDebtD.totalDebtDetailAfterFilter(deptId, sortByStatus, sortByAmount, sortCreateDate);
+            }
+
+            int endPageHistory = countt / 5;
+            if (countt % 5 != 0) {
+                endPageHistory++;
+            }
+            int count = daoDebtD.totalDebtDetail(user.getUid());
+            int endPage = count / 5;
+            if (count % 5 != 0) {
+                endPage++;
+            }
+            // Đặt các thuộc tính vào request để chuyển đến trang JSP
+            request.setAttribute("indexHistory", indexHistory);
             request.setAttribute("index", 1);
-            request.setAttribute("list", list);
             request.setAttribute("listt", listt);
+            request.setAttribute("endPageHistory", endPageHistory);
             request.setAttribute("endPage", endPage);
-            request.setAttribute("count", count);
             request.setAttribute("countt", countt);
             request.setAttribute("partnerName", partnerName);
             request.setAttribute("deptId", deptId);
-            RequestDispatcher dispath = request.getRequestDispatcher("HistoryBill.jsp");
+            request.setAttribute("sortByStatus", sortByStatus);
+            request.setAttribute("sortByAmount", sortByAmount);
+            request.setAttribute("sortCreateDate", sortCreateDate);
+
+            // Chuyển hướng đến trang historyBill.jsp để hiển thị kết quả
+            RequestDispatcher dispath = request.getRequestDispatcher("historyBill.jsp");
             dispath.forward(request, response);
         }
         if (service.equals("createBill")) {
@@ -160,9 +185,9 @@ public class BillController extends HttpServlet {
                     request.getRequestDispatcher("Bill.jsp").forward(request, response);
                     return;
                 }
-                
+
                 Double amount = Double.parseDouble(amountStr);
-                
+
                 SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
                 Timestamp createdDate = null;
                 if (datetimeString == "") {
@@ -176,7 +201,7 @@ public class BillController extends HttpServlet {
                         request.getRequestDispatcher("Bill.jsp").forward(request, response);
                         Logger.getLogger(BillController.class.getName()).log(Level.SEVERE, null, ex);
                     }
-                    
+
                 }
 
                 // add debt note in debt_detail

@@ -47,16 +47,15 @@ public class HomeControl extends HttpServlet {
             if (service.equals("homePage")) {
                 String indexStr = request.getParameter("index");
                 String keyword = request.getParameter("keyword");
-                String searchType = request.getParameter("searchType");
-                String mess1 = (String) request.getAttribute("mess1");
                 String messDebt = request.getParameter("messDebt");
                 String name = request.getParameter("name");
+                String sortPartnerName = request.getParameter("sortPartnerName");
+                String sortTotalAmount = request.getParameter("sortTotalAmount");
+                String sortCreateDate = request.getParameter("sortCreateDate");
                 ArrayList<Debtors> list = (ArrayList) request.getAttribute("list");
 
                 int count;
                 int index;
-                Double min = null;
-                Double max = null;
                 ArrayList<Users> listDebtor = null;
 
                 if (indexStr == null) {
@@ -64,38 +63,15 @@ public class HomeControl extends HttpServlet {
                 } else {
                     index = Integer.parseInt(indexStr);
                 }
-                if (mess1 == null) {
-                    mess1 = "";
-                }
                 if (messDebt == null) {
                     messDebt = "";
                 }
-                if (name != null) {
-                    listDebtor = daoUser.searchUser(name, user.getUserName());
-                } else {
-                    name = "";
-                }
-
-                if ("name".equals(searchType)) { // Xử lý tìm kiếm theo tên
+                if (keyword != null && !keyword.isEmpty()) {
                     count = daoDebt.totalDebtSearchByName(user.getUid(), keyword);
-                    list = daoDebt.searchByName(index, user.getUid(), keyword);
-                } else if ("amount".equals(searchType) && mess1.isEmpty()) { // Xử lý tìm kiếm theo số lượng nợ
-                    String minParam = request.getParameter("min");
-                    String maxParam = request.getParameter("max");
-
-                    if (minParam != null && !minParam.isEmpty()) {
-                        min = Double.parseDouble(minParam);
-                    }
-
-                    if (maxParam != null && !maxParam.isEmpty()) {
-                        max = Double.parseDouble(maxParam);
-                    }
-                    count = daoDebt.totalDebtSearchByAmount(user.getUid(), min, max);
-                    list = daoDebt.searchByAmount(index, user.getUid(), min, max);
-                } else { // Xử lý tìm kiếm thông thường
-                    count = daoDebt.totalDebt(user.getUid());
-                    list = daoDebt.pagingDebt(index, user.getUid());
-
+                    list = daoDebt.filterAndSortDebtors(index, user.getUid(), keyword, sortPartnerName, sortTotalAmount, sortCreateDate);
+                } else {
+                    list = daoDebt.filterAndSortDebtors(index, user.getUid(), "", sortPartnerName, sortTotalAmount, sortCreateDate);
+                    count = daoDebt.totalDebtSearchByName(user.getUid(), "");
                 }
                 int endPage = count / 5;
                 if (count % 5 != 0) {
@@ -127,18 +103,17 @@ public class HomeControl extends HttpServlet {
                             + " order by uno.createdAt desc;");
                     request.setAttribute("rs_noti", rs);
                 }
-                request.setAttribute("searchType", searchType);
                 request.setAttribute("keyword", keyword);
-                request.setAttribute("min", min);
-                request.setAttribute("max", max);
                 request.setAttribute("index", index);
                 request.setAttribute("list", list);
                 request.setAttribute("endPage", endPage);
                 request.setAttribute("count", count);
-                request.setAttribute("mess1", mess1);
                 request.setAttribute("messDebt", messDebt);
                 request.setAttribute("name", name);
                 request.setAttribute("listDebtor", listDebtor);
+                request.setAttribute("sortPartnerName",sortPartnerName );
+                request.setAttribute("sortTotalAmount",sortTotalAmount );
+                request.setAttribute("sortCreateDate", sortCreateDate);
                 RequestDispatcher dispath = request.getRequestDispatcher("Home.jsp");
                 dispath.forward(request, response);
             }
