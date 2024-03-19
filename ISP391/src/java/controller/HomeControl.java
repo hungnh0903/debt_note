@@ -66,6 +66,11 @@ public class HomeControl extends HttpServlet {
                 if (messDebt == null) {
                     messDebt = "";
                 }
+                if (name != null) {
+                    listDebtor = daoUser.searchUser(name, user.getUserName());
+                } else {
+                    name = "";
+                }
                 if (keyword != null && !keyword.isEmpty()) {
                     count = daoDebt.totalDebtSearchByName(user.getUid(), keyword);
                     list = daoDebt.filterAndSortDebtors(index, user.getUid(), keyword, sortPartnerName, sortTotalAmount, sortCreateDate);
@@ -111,8 +116,8 @@ public class HomeControl extends HttpServlet {
                 request.setAttribute("messDebt", messDebt);
                 request.setAttribute("name", name);
                 request.setAttribute("listDebtor", listDebtor);
-                request.setAttribute("sortPartnerName",sortPartnerName );
-                request.setAttribute("sortTotalAmount",sortTotalAmount );
+                request.setAttribute("sortPartnerName", sortPartnerName);
+                request.setAttribute("sortTotalAmount", sortTotalAmount);
                 request.setAttribute("sortCreateDate", sortCreateDate);
                 RequestDispatcher dispath = request.getRequestDispatcher("Home.jsp");
                 dispath.forward(request, response);

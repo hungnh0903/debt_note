@@ -17,11 +17,35 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
             .search-form {
-                display: flex; 
-                justify-content: center; 
+                display: flex;
+                justify-content: center;
                 align-items: center;
                 margin: 0 auto;
                 border: #000;
+            }
+
+            #searchh input{
+                width: 330px;
+                height: 40px;
+                padding-left: 20px;
+                margin-top: 9px;
+                border: none;
+                border-radius: 10px 0px 0px 10px;
+                background: #f5f5f5;
+            }
+
+            #searchh button{
+                width: 70px;
+                height: 40px;
+                font-size: 22px;
+                color: #FFF;
+                padding-left: 15px;
+                padding-right: 15px;
+                margin-top: 9px;
+                background: green;
+                border: none;
+                border-radius: 0px 10px 10px 0px;
+                float: left;
             }
 
         </style>
@@ -46,11 +70,14 @@
                                                 <div class="pull-right"></div>
                                             </div>
 
-                                            <div id="search" class="search-form">
+                                            <div id="searchh" class="search-form">
                                                 <form action="DebtController" method="get">
-                                                    <input placeholder="Enter username" type="text" name="name" value="${name}" style="background-color: #ffffff">
-                                                    <input type="hidden" name="service" value="searchDebtor">
-                                                    <button type="submit" ><i class="fa fa-search"></i></button>
+                                                    <table>
+                                                        <tr>
+                                                            <td><input placeholder="Enter username" type="text" name="name" value="${name}" style="background-color: gainsboro"></td>
+                                                            <td><button type="submit" name="service" value="searchDebtor"><i class="fa fa-search"></i></button></td>
+                                                        </tr>
+                                                    </table>
                                                 </form>
                                             </div>
                                             <% ArrayList<Users> listDebtor = (ArrayList) request.getAttribute("listDebtor");
@@ -134,7 +161,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" onclick="closePopup()">Close</button></a>
+                            <a href="HomeControl?index=${index}"><button type="button" class="btn btn-secondary">Close</button></a>
                         </div>
                     </div>
                 </div>

@@ -145,7 +145,12 @@
             <br>
             <div class="w3-container w3-row">
                 <div class="w3-col s4">
-                    <img src="/w3images/avatar2.png" class="w3-circle w3-margin-right" style="width:46px">
+                    <c:if test="${sessionScope.user.isAdmin == 1}">
+                        <img src="./images/avatar2.jpg" class="w3-circle w3-margin-right" style="width:56px">
+                    </c:if>
+                    <c:if test="${sessionScope.user.isAdmin == 0}">
+                        <img src="./images/avatar.jpg" class="w3-circle w3-margin-right" style="width:56px">
+                    </c:if> 
 
                 </div>
                 <div class="w3-col s8 w3-bar">
@@ -190,12 +195,17 @@
             <div class="w3-bar-block">
                 <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-hide-large w3-dark-grey w3-hover-black" onclick="w3_close()" title="close menu"><i class="fa fa-remove fa-fw"></i>  Close Menu</a> 
                 <c:if test="${sessionScope.user.isAdmin == 1}">
-                    <a href="admin" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
+                    <a href="admin" class="w3-bar-item w3-button w3-padding"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
                 </c:if>
-                <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                <a href="HomeControl" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-home fa-fw"></i>  Home</a>
+                <c:if test="${sessionScope.user.isAdmin == 0}">
+                    <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                </c:if>
+                <c:if test="${sessionScope.user.isAdmin == 1}">
+                    <a href="Feedback?service=viewfeedback" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  View feedback</a>
+                </c:if>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
-                <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-users fa-fw"></i>  Traffic</a>
-                <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  General</a>
+                <a href="userControlURL?service=deleteUser" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  Delete Account</a>
                 <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
                 <div id="dropdown-setting" class="dropdown-menu">
                     <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
@@ -234,83 +244,31 @@
                 </div>
                 <div class="w3-third">
                     <div class="w3-container w3-none w3-padding-16">
-                        <div id="search">
+                        <script>
+                            function updateKeyword() {
+                                // Lấy giá trị từ trường nhập liệu keyword trong form tìm kiếm
+                                var keywordValue = document.getElementById("search").querySelector("input[name='keyword']").value;
+
+                                // Cập nhật giá trị của trường ẩn keyword trong form filter
+                                document.querySelector("form[name='filterForm'] input[name='keyword']").value = keywordValue;
+                            }
+                        </script>
+
+                        <!-- Biểu mẫu tìm kiếm -->
+                        <div id="search" class="col-lg-6 col-md-6 col-sm-12">
                             <form action="action"></form>
-                            <form action="search" method="get">
-                                <table>
-                                    <tr>
-                                        <td colspan="2"><input placeholder="Enter name" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/></td>
-                                        <td></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <input type="hidden" name="searchType" value="name">
-                                            <button type="submit" ><i class="fa fa-search"></i></button>
-                                        </td>
-                                        <td></td>
-                                    </tr>
-                                </table>
+                            <form action="HomeControl" method="get">
+                                <input placeholder="Enter name" type="text" value="${keyword}" name="keyword" style="background-color: #ffffff"/>
+                                <button type="submit" onclick="updateKeyword()"><i class="fa fa-search"></i></button>
                             </form>
                         </div>
                     </div>       
                 </div>
-                <div class="w3-third">
-                    <div class="w3-container w3-none w3-padding-16">
-                        <div id="search2"> 
-                            <form action="search" method="get" style="">
-                                <table>
-                                    <tr>
-                                        <td><input type="number" id="minAmount" name="min" value="${min}" placeholder="Enter min money" required style="width: 160px; background-color: #ffffff"></td>
-                                        <td><input type="number" id="maxAmount" name="max" value="${max}" placeholder="Enter max money" required style="width: 160px; background-color: #ffffff"></td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <input type="hidden" name="searchType" value="amount">
-                                            <button type="submit" ><i class="fa fa-search"></i></button>
-                                        </td>
-                                        <td></td>
-                                    </tr>
-                                </table>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+
             </div>
 
             <div id="menu">
                 <div id="menu-main" class="w3-container">
-                    <h5><div style="color: red">${mess1}</div></h5>
-                    <div id="sort">
-
-                        <form action="HomeControl" method="get">
-                            <select name="sortBy" onchange="submitForm()" style="height: 36px;">
-                                <option value="" selected disabled hidden>Sort by</option>
-                                <option value="sortByPartnerNameAsc">Sort by name A-Z</option>
-                                <option value="sortByPartnerNameDesc">Sort by name Z-A</option>
-                                <option value="sortByTotalAmountDesc">Sort by amount decrease</option>
-                                <option value="sortByTotalAmountAsc" >Sort by amount increase</option>
-                            </select>
-                        </form>
-                    </div>
-                    <script>
-                        function submitForm() {
-                            document.getElementById("sortForm").submit();
-                        }
-
-                        document.addEventListener("DOMContentLoaded", function () {
-                            var selectElement = document.querySelector("select[name='sortBy']");
-                            var placeholderOption = selectElement.querySelector("option[disabled]");
-
-                            selectElement.addEventListener("change", function () {
-                                var selectedOption = this.options[this.selectedIndex];
-
-                                if (selectedOption.value !== "") {
-                                    placeholderOption.textContent = selectedOption.textContent;
-                                }
-                            });
-                        });
-
-                    </script>
                     <table class="w3-table w3-striped w3-bordered w3-border w3-hoverable w3-white">
                         <thead>
                             <tr>
@@ -326,30 +284,154 @@
                         </thead>
 
                         <tbody>
-                            <c:forEach items="${list}" var="o">
-                                <tr>
-                                    <td>${o.debtID}</td>
-                                    <td>${o.partnerName}</td>
-                                    <td>${o.partnerAddress}</td>
-                                    <td>${o.partnerPhone}</td>
-                                    <td>${o.partnerEmail}</td>
-                                    <td style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
-                                    <td>${o.createdDate}</td>
-                                    <td>
-                                        <div>
-                                            <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
-                                                <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
-                                            <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}&partnerAddress=${o.partnerAddress}&partnerPhone=${o.partnerPhone}&partnerEmail=${o.partnerEmail}&totalAmount=${o.totalAmount}&createdDate=${o.createdDate}">
-                                                <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
-                                            <a href="DebtController?service=updateDebt&debtID=${o.debtID}">
-                                                <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
-                                                    Edit
-                                                </button></a>
+                        <form name="filterForm" action="HomeControl" method="get">
+                            <td></td>
+                            <td>
+                                <select name="sortPartnerName" onchange="updateSelectedValues(this)">
+                                    <option value="" selected disabled hidden>All</option>
+                                    <option value="sortByPartnerNameAsc" ${sortPartnerName == "sortByPartnerNameAsc" ? "selected" : ""}>Sort by name A-Z</option>
+                                    <option value="sortByPartnerNameDesc" ${sortPartnerName == "sortByPartnerNameDesc" ? "selected" : ""}>Sort by name Z-A</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>
+                                <select name="sortTotalAmount" onchange="updateSelectedValues(this)">
+                                    <option value="" selected disabled hidden>All</option>
+                                    <option value="sortByTotalAmountDesc" ${sortTotalAmount == "sortByTotalAmountDesc" ? "selected" : ""} >Sort by amount decrease</option>
+                                    <option value="sortByTotalAmountAsc" ${sortTotalAmount == "sortByTotalAmountAsc" ? "selected" : ""}>Sort by amount increase</option>
+                                </select>
+                                <span id="selectedPartnerName"></span>
+                            </td>
+                            <td>
+                                <select name="sortCreateDate" onchange="updateSelectedValues(this)">
+                                    <option value="" selected disabled hidden>All</option>
+                                    <option value="sortByCreateDateDesc"  ${sortCreateDate == "sortByCreateDateDesc" ? "selected" : ""}>Sort by latest creation date</option>
+                                    <option value="sortByCreateDateAsc" ${sortCreateDate == "sortByCreateDateAsc" ? "selected" : ""}>Sort by oldest creation date</option>
+                                </select>
 
-                                        </div>
-                                    </td>
-                                </tr>
-                            </c:forEach>
+                            </td>
+                            <td>
+                                <!-- Nút "Filter" -->
+                                <!--<button type="submit" data-toggle="tooltip" title="Filter" class="btn btn-info">Filter</button>-->
+                                <!-- Thêm nút "Bỏ filter" -->
+                                <button type="button" onclick="clearFilter()" class="btn btn-secondary">Clear Filter</button>
+                            </td>
+                            <!-- Trường ẩn để chứa giá trị keyword -->
+                            <input type="hidden" name="keyword" value="${keyword}">
+                        </form>
+
+                        <script>
+                            var selectedValues = {};
+                            var lastSelectedOptions = {}; // Biến để lưu trữ giá trị của tùy chọn gần nhất
+
+                            // Hàm để xóa các tùy chọn đã chọn và gửi biểu mẫu
+                            function clearFilter() {
+                                document.querySelectorAll('select').forEach(function (select) {
+                                    select.value = ''; // Xóa giá trị đã chọn
+                                });
+                                document.querySelector('form[name="filterForm"]').submit(); // Gửi biểu mẫu
+                            }
+
+                            // Hàm cập nhật giá trị của các tùy chọn đã chọn và URL
+                            function updateSelectedValues(select) {
+                                var paramName = select.getAttribute('name');
+                                var selectedValue = select.value;
+                                selectedValues[paramName] = selectedValue;
+
+                                // Lưu trữ giá trị của tùy chọn gần nhất
+                                lastSelectedOptions[paramName] = selectedValue;
+
+                                // Đặt giá trị của các tùy chọn trước đó về null nếu chọn một tùy chọn mới
+                                for (var key in selectedValues) {
+                                    if (key !== paramName && selectedValues.hasOwnProperty(key)) {
+                                        if (selectedValues[key] === selectedValue) {
+                                            selectedValues[key] = '';
+                                        }
+                                    }
+                                }
+
+                                // Cập nhật URL với các tham số mới
+                                updateURL();
+                            }
+
+                            // Hàm để khôi phục giá trị của các dropdown từ URL
+                            function restoreDropdownValuesFromURL() {
+                                var urlParams = new URLSearchParams(window.location.search);
+                                for (var key in selectedValues) {
+                                    if (selectedValues.hasOwnProperty(key) && urlParams.has(key)) {
+                                        var value = urlParams.get(key);
+                                        selectedValues[key] = value;
+                                        var selectElement = document.querySelector('select[name="' + key + '"]');
+                                        if (selectElement) {
+                                            // Gán giá trị cho các thẻ <select>
+                                            selectElement.value = value;
+                                            // Kích hoạt sự kiện change thủ công để cập nhật giá trị
+                                            var event = new Event('change');
+                                            selectElement.dispatchEvent(event);
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Hàm cập nhật URL với các tham số mới
+                            function updateURL() {
+                                var url = 'HomeControl?';
+                                for (var key in selectedValues) {
+                                    if (selectedValues.hasOwnProperty(key) && selectedValues[key]) {
+                                        url += key + '=' + selectedValues[key] + '&';
+                                    }
+                                }
+                                // Loại bỏ ký tự '&' cuối cùng nếu có
+                                url = url.slice(0, -1);
+                                // Cập nhật href của form để phản ánh các thay đổi mới trong dropdown
+                                document.querySelector('form[name="filterForm"]').setAttribute('action', url);
+                            }
+
+                            // Lắng nghe sự kiện window.onload để khôi phục giá trị của các dropdown khi trang được tải hoàn toàn
+                            window.onload = function () {
+                                // Khôi phục giá trị của các dropdown từ URL
+                                restoreDropdownValuesFromURL();
+
+                                // Lắng nghe sự kiện change trên các dropdown và gửi biểu mẫu khi có thay đổi
+                                document.querySelectorAll('select').forEach(function (select) {
+                                    // Lắng nghe sự kiện change trên các dropdown
+                                    select.addEventListener('change', function () {
+                                        // Cập nhật giá trị của các dropdown đã chọn
+                                        updateSelectedValues(select);
+                                        // Gửi biểu mẫu khi có thay đổi trong dropdown
+                                        document.querySelector('form[name="filterForm"]').submit();
+                                    });
+                                });
+                            };
+                        </script>
+
+
+                        <c:forEach items="${list}" var="o">
+                            <tr>
+                                <td class="ellipsis">${o.debtID}</td>
+                                <td class="ellipsis">${o.partnerName}</td>
+                                <td class="ellipsis">${o.partnerAddress}</td>
+                                <td class="ellipsis">${o.partnerPhone}</td>
+                                <td class="ellipsis">${o.partnerEmail}</td>
+                                <td class="ellipsis" style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
+                                <td class="ellipsis">${o.createdDate}</td>
+                                <td>
+                                    <div>
+                                        <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                            <button type="button" data-toggle="tooltip" title="Detail" class="btn btn-info">History</button></a>
+                                        <a href="BillController?service=createBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
+                                            <button type="button" data-toggle="tooltip" title="Add" class="btn btn-outline-success">Add</button></a>
+                                        <a href="DebtController?service=updateDebt&debtID=${o.debtID}&index=${index}">
+                                            <button id="edit" type="button" data-toggle="tooltip" title="Edit" class="btn btn-warning">
+                                                Edit
+                                            </button></a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        </c:forEach>
                         </tbody>
                     </table>
                     <div>
@@ -382,69 +464,35 @@
                                 nextIndex = index + 1;
                             }
                     %>
-                    <% String searchType = (String) request.getAttribute("searchType"); %>
-                    <% if ("name".equals(searchType) || searchType == null || searchType.isEmpty()) { %>
                     <div class="pagination-bottom">
                         <div class="-pagination">
                             <ul class="pagination-list">
                                 <li class="page-item">
-                                    <a href="HomeControl?index=1&keyword=${keyword}&searchType=${searchType}" class="page-link">First</a>
+                                    <a href="HomeControl?index=1&keyword=${keyword}&sortPartnerName=${param.sortPartnerName}&sortTotalAmount=${param.sortTotalAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">First</a>
                                 </li>
                                 <li class="page-item">
-                                    <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Previous</a>
+                                    <a href="HomeControl?index=<%=preIndex%>&keyword=${keyword}&sortPartnerName=${param.sortPartnerName}&sortTotalAmount=${param.sortTotalAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Previous</a>
                                 </li>
 
                                 <div class="-center">
                                     <ul class="pagination-list">
                                         <% for (int i = windowStart; i <= windowEnd; i++) { %>
                                         <li class="page-item <%= (i == index) ? "active" : "" %>">
-                                            <a href="HomeControl?index=<%=i%>&keyword=${keyword}&searchType=${searchType}" class="page-link"><%=i%></a>
+                                            <a href="HomeControl?index=<%=i%>&keyword=${keyword}&sortPartnerName=${param.sortPartnerName}&sortTotalAmount=${param.sortTotalAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link"><%=i%></a>
                                         </li>
                                         <% } %>
                                     </ul>
                                 </div>
 
                                 <li class="page-item">
-                                    <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Next</a>
+                                    <a href="HomeControl?index=<%=nextIndex%>&keyword=${keyword}&sortPartnerName=${param.sortPartnerName}&sortTotalAmount=${param.sortTotalAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Next</a>
                                 </li>
                                 <li class="page-item">
-                                    <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}&searchType=${searchType}" class="page-link">Last</a>
+                                    <a href="HomeControl?index=<%=endPage%>&keyword=${keyword}&sortPartnerName=${param.sortPartnerName}&sortTotalAmount=${param.sortTotalAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Last</a>
                                 </li>
                             </ul>
                         </div>
                     </div>
-                    <% } else if ("amount".equals(searchType)) { %>
-                    <div class="pagination-bottom">
-                        <div class="-pagination">
-                            <ul class="pagination-list">
-                                <li class="page-item">
-                                    <a href="HomeControl?index=1&min=${min}&max=${max}&searchType=${searchType}" class="page-link">First</a>
-                                </li>
-                                <li class="page-item">
-                                    <a href="HomeControl?index=<%=preIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Previous</a>
-                                </li>
-
-                                <div class="-center">
-                                    <ul class="pagination-list">
-                                        <% for (int i = windowStart; i <= windowEnd; i++) { %>
-                                        <li class="page-item <%= (i == index) ? "active" : "" %>">
-                                            <a href="HomeControl?index=<%=i%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link"><%=i%></a>
-                                        </li>
-                                        <% } %>
-                                    </ul>
-                                </div>
-
-                                <li class="page-item">
-                                    <a href="HomeControl?index=<%=nextIndex%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Next</a>
-                                </li>
-                                <li class="page-item">
-                                    <a href="HomeControl?index=<%=endPage%>&min=${min}&max=${max}&searchType=${searchType}" class="page-link">Last</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <% } %>
 
                 </div>
             </div>

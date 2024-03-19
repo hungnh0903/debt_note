@@ -92,16 +92,7 @@
                 </c:if>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
                 <a href="userControlURL?service=deleteUser" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  Delete Account</a>
-                <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
-                <div id="dropdown-setting" class="dropdown-menu">
-                    <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
-                    <c:if test="${sessionScope.user.isAdmin == 1}">
-                        <a class="dropdown-item" href="admin">Admin Control</a>
-                    </c:if>
-                    <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
-                    <a class="dropdown-item" href="Feedback.jsp">Send feedback</a>
-                    <a class="dropdown-item" href="Logout">Logout</a>
-                </div>
+                
                 <br><br>
                 <br><br>
                 <br><br>
@@ -296,13 +287,13 @@
 
                         <c:forEach items="${list}" var="o">
                             <tr>
-                                <td>${o.debtID}</td>
-                                <td>${o.partnerName}</td>
-                                <td>${o.partnerAddress}</td>
-                                <td>${o.partnerPhone}</td>
-                                <td>${o.partnerEmail}</td>
-                                <td style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
-                                <td>${o.createdDate}</td>
+                                <td class="ellipsis">${o.debtID}</td>
+                                <td class="ellipsis">${o.partnerName}</td>
+                                <td class="ellipsis">${o.partnerAddress}</td>
+                                <td class="ellipsis">${o.partnerPhone}</td>
+                                <td class="ellipsis">${o.partnerEmail}</td>
+                                <td class="ellipsis" style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
+                                <td class="ellipsis">${o.createdDate}</td>
                                 <td>
                                     <div>
                                         <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
@@ -382,25 +373,25 @@
 
                 </div>
             </div>
-            <!--            <script>
-                            document.addEventListener("DOMContentLoaded", function () {
-                                var addButton = document.getElementById("box2");
-                                var popup = document.getElementById("popup");
-                                var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
-                                var name = "<%=(String) request.getAttribute("name") %>";
-                                addButton.addEventListener("click", function () {
-                                    // Hiển thị pop-up
-                                    popup.style.display = "flex";
-                                });
-            
-                                if (messDebt !== "" || name !== "") {
-                                    // Display the popup
-                                    popup.style.display = "flex";
-                                }
-                                ;
-            
-                            });
-                        </script>-->
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    var addButton = document.getElementById("box2");
+                    var popup = document.getElementById("popup");
+                    var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
+                    var name = "<%=(String) request.getAttribute("name") %>";
+                    addButton.addEventListener("click", function () {
+                        // Hiển thị pop-up
+                        popup.style.display = "flex";
+                    });
+
+                    if (messDebt !== "" || name !== "") {
+                        // Display the popup
+                        popup.style.display = "flex";
+                    }
+                    ;
+
+                });
+            </script>
 
     </body>
 </html>

@@ -50,11 +50,11 @@ public class Feedback extends HttpServlet {
 
         if (service.equals("viewfeedback")) {
             String indexStr = request.getParameter("index");
-            
+
             int index = 1;
             if (indexStr == null) {
                 index = 1;
-            }else{
+            } else {
                 index = Integer.parseInt(indexStr);
             }
 
@@ -63,14 +63,22 @@ public class Feedback extends HttpServlet {
             if (count % 10 != 0) {
                 endPage++;
             }
-            
+
             ArrayList<entity.Feedback> list = dao.viewFeedback(index);
             request.setAttribute("index", index);
             request.setAttribute("count", count);
             request.setAttribute("endPage", endPage);
             request.setAttribute("list", list);
-            RequestDispatcher dispath = request.getRequestDispatcher("viewfeedback.jsp");
-            dispath.forward(request, response);
+            Users userList = (Users) session.getAttribute("user");
+            int isAdmin = userList.getIsAdmin();
+            int isDelete = userList.getIsDelete();
+            if (isAdmin == 1 && isDelete == 0) {
+                request.getRequestDispatcher("viewfeedback.jsp").forward(request, response);
+            } else if (isDelete == 1) {
+                request.getRequestDispatcher("Login.jsp").forward(request, response);
+            } else {
+                request.getRequestDispatcher("Home.jsp").forward(request, response);
+            }
         }
 
     }

@@ -84,6 +84,7 @@ public class BillController extends HttpServlet {
             String sortByStatus = request.getParameter("sortByStatus");
             String sortByAmount = request.getParameter("sortByAmount");
             String sortCreateDate = request.getParameter("sortCreateDate");
+            ArrayList<Debtors> list = daoDebt.pagingDebt(1, user.getUid());
             ArrayList<Debt_Details> listt = new ArrayList<>();
             // Chuyển index từ String sang int, mặc định là 1 nếu không có index được truyền vào
             int indexHistory = 1;
@@ -113,6 +114,7 @@ public class BillController extends HttpServlet {
             // Đặt các thuộc tính vào request để chuyển đến trang JSP
             request.setAttribute("indexHistory", indexHistory);
             request.setAttribute("index", 1);
+            request.setAttribute("list", list);
             request.setAttribute("listt", listt);
             request.setAttribute("endPageHistory", endPageHistory);
             request.setAttribute("endPage", endPage);
@@ -124,7 +126,7 @@ public class BillController extends HttpServlet {
             request.setAttribute("sortCreateDate", sortCreateDate);
 
             // Chuyển hướng đến trang historyBill.jsp để hiển thị kết quả
-            RequestDispatcher dispath = request.getRequestDispatcher("historyBill.jsp");
+            RequestDispatcher dispath = request.getRequestDispatcher("HistoryBill.jsp");
             dispath.forward(request, response);
         }
         if (service.equals("createBill")) {

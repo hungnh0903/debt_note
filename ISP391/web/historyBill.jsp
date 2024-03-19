@@ -103,7 +103,12 @@
             <br>
             <div class="w3-container w3-row">
                 <div class="w3-col s4">
-                    <img src="/w3images/avatar2.png" class="w3-circle w3-margin-right" style="width:46px">
+                    <c:if test="${sessionScope.user.isAdmin == 1}">
+                        <img src="./images/avatar2.jpg" class="w3-circle w3-margin-right" style="width:56px">
+                    </c:if>
+                    <c:if test="${sessionScope.user.isAdmin == 0}">
+                        <img src="./images/avatar.jpg" class="w3-circle w3-margin-right" style="width:56px">
+                    </c:if> 
 
                 </div>
                 <div class="w3-col s8 w3-bar">
@@ -148,11 +153,17 @@
             <div class="w3-bar-block">
                 <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-hide-large w3-dark-grey w3-hover-black" onclick="w3_close()" title="close menu"><i class="fa fa-remove fa-fw"></i>  Close Menu</a> 
                 <c:if test="${sessionScope.user.isAdmin == 1}">
-                    <a href="admin" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
+                    <a href="admin" class="w3-bar-item w3-button w3-padding"><i class="fa fa-users fa-fw"></i>  Admin Control</a>
                 </c:if>
-                <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                <a href="HomeControl" class="w3-bar-item w3-button w3-padding w3-green"><i class="fa fa-home fa-fw"></i>  Home</a>
+                <c:if test="${sessionScope.user.isAdmin == 0}">
+                    <a href="Feedback.jsp" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Send feedback</a>
+                </c:if>
+                <c:if test="${sessionScope.user.isAdmin == 1}">
+                    <a href="Feedback?service=viewfeedback" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  View feedback</a>
+                </c:if>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
-                <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  General</a>
+                <a href="userControlURL?service=deleteUser" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  Delete Account</a>
                 <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
                 <div id="dropdown-setting" class="dropdown-menu">
                     <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
@@ -179,7 +190,7 @@
 
             <!-- Header -->
             <header class="w3-container" style="padding-top:22px">
-                <a href="HomeControl"><h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5></a>
+                <h5><b><i class="fa fa-dashboard"></i> My Dashboard</b></h5>
             </header>
 
             <div class="w3-row-padding w3-margin-bottom">
@@ -236,8 +247,8 @@
                             <td>
                                 <select name="sortPartnerName" onchange="updateSelectedValues(this)">
                                     <option value="" selected disabled hidden>All</option>
-                                    <option value="sortByPartnerNameAsc">Sort by name A-Z</option>
-                                    <option value="sortByPartnerNameDesc">Sort by name Z-A</option>
+                                    <option value="sortByPartnerNameAsc" ${sortPartnerName == "sortByPartnerNameAsc" ? "selected" : ""}>Sort by name A-Z</option>
+                                    <option value="sortByPartnerNameDesc" ${sortPartnerName == "sortByPartnerNameDesc" ? "selected" : ""}>Sort by name Z-A</option>
                                 </select>
                             </td>
                             <td></td>
@@ -246,22 +257,22 @@
                             <td>
                                 <select name="sortTotalAmount" onchange="updateSelectedValues(this)">
                                     <option value="" selected disabled hidden>All</option>
-                                    <option value="sortByTotalAmountDesc">Sort by amount decrease</option>
-                                    <option value="sortByTotalAmountAsc">Sort by amount increase</option>
+                                    <option value="sortByTotalAmountDesc" ${sortTotalAmount == "sortByTotalAmountDesc" ? "selected" : ""} >Sort by amount decrease</option>
+                                    <option value="sortByTotalAmountAsc" ${sortTotalAmount == "sortByTotalAmountAsc" ? "selected" : ""}>Sort by amount increase</option>
                                 </select>
                                 <span id="selectedPartnerName"></span>
                             </td>
                             <td>
                                 <select name="sortCreateDate" onchange="updateSelectedValues(this)">
                                     <option value="" selected disabled hidden>All</option>
-                                    <option value="sortByCreateDateDesc">Sort by latest creation date</option>
-                                    <option value="sortByCreateDateAsc">Sort by oldest creation date</option>
+                                    <option value="sortByCreateDateDesc"  ${sortCreateDate == "sortByCreateDateDesc" ? "selected" : ""}>Sort by latest creation date</option>
+                                    <option value="sortByCreateDateAsc" ${sortCreateDate == "sortByCreateDateAsc" ? "selected" : ""}>Sort by oldest creation date</option>
                                 </select>
 
                             </td>
                             <td>
                                 <!-- Nút "Filter" -->
-                                <button type="submit" data-toggle="tooltip" title="Filter" class="btn btn-info">Filter</button>
+                                <!--<button type="submit" data-toggle="tooltip" title="Filter" class="btn btn-info">Filter</button>-->
                                 <!-- Thêm nút "Bỏ filter" -->
                                 <button type="button" onclick="clearFilter()" class="btn btn-secondary">Clear Filter</button>
                             </td>
@@ -269,99 +280,15 @@
                             <input type="hidden" name="keyword" value="${keyword}">
                         </form>
 
-                        <script>
-                            var selectedValues = {};
-                            var lastSelectedOptions = {}; // Biến để lưu trữ giá trị của tùy chọn gần nhất
-
-                            // Hàm để xóa các tùy chọn đã chọn và gửi biểu mẫu
-                            function clearFilter() {
-                                document.querySelectorAll('select').forEach(function (select) {
-                                    select.value = ''; // Xóa giá trị đã chọn
-                                });
-                                document.querySelector('form[name="filterForm"]').submit(); // Gửi biểu mẫu
-                            }
-
-                            // Hàm cập nhật giá trị của các tùy chọn đã chọn
-                            function updateSelectedValues(select) {
-                                var paramName = select.getAttribute('name');
-                                var selectedValue = select.value;
-                                selectedValues[paramName] = selectedValue;
-
-                                // Lưu trữ giá trị của tùy chọn gần nhất
-                                lastSelectedOptions[paramName] = selectedValue;
-
-                                // Đặt giá trị của các tùy chọn trước đó về null nếu chọn một tùy chọn mới
-                                for (var key in selectedValues) {
-                                    if (key !== paramName && selectedValues.hasOwnProperty(key)) {
-                                        if (selectedValues[key] === selectedValue) {
-                                            selectedValues[key] = '';
-                                        }
-                                    }
-                                }
-
-                                // Cập nhật URL với các tham số mới
-                                updateURL();
-                            }
-
-                            // Hàm cập nhật URL với các tham số mới
-                            function updateURL() {
-                                var url = 'HomeControl?';
-                                for (var key in selectedValues) {
-                                    if (selectedValues.hasOwnProperty(key) && selectedValues[key]) {
-                                        url += key + '=' + selectedValues[key] + '&';
-                                    }
-                                }
-                                // Loại bỏ ký tự '&' cuối cùng nếu có
-                                url = url.slice(0, -1);
-                                // Cập nhật href của form để phản ánh các thay đổi mới trong dropdown
-                                document.querySelector('form[name="filterForm"]').setAttribute('action', url);
-                            }
-
-                            // Hàm để khôi phục giá trị của các dropdown từ URL
-                            function restoreDropdownValuesFromURL() {
-                                var urlParams = new URLSearchParams(window.location.search);
-                                for (var key in selectedValues) {
-                                    if (selectedValues.hasOwnProperty(key) && urlParams.has(key)) {
-                                        var value = urlParams.get(key);
-                                        selectedValues[key] = value;
-                                        var selectElement = document.querySelector('select[name="' + key + '"]');
-                                        if (selectElement) {
-                                            selectElement.value = value;
-                                            // Since setting the value programmatically doesn't trigger the change event,
-                                            // we should explicitly call the updateSelectedValues function to update other values
-                                            updateSelectedValues(selectElement);
-                                        }
-                                    }
-                                }
-                            }
-
-
-                            // Lắng nghe sự kiện DOMContentLoaded để khôi phục giá trị của các dropdown khi trang được tải
-                            document.addEventListener('DOMContentLoaded', function () {
-                                // Khôi phục giá trị của các dropdown từ URL
-                                restoreDropdownValuesFromURL();
-
-                                // Lắng nghe sự kiện change trên các dropdown và gửi biểu mẫu khi có thay đổi
-                                document.querySelectorAll('select').forEach(function (select) {
-                                    // Lắng nghe sự kiện change trên các dropdown
-                                    select.addEventListener('change', function () {
-                                        // Cập nhật giá trị của các dropdown đã chọn
-                                        updateSelectedValues(select);
-                                        // Gửi biểu mẫu khi có thay đổi trong dropdown
-                                        document.querySelector('form[name="filterForm"]').submit();
-                                    });
-                                });
-                            });
-                        </script>
                         <c:forEach items="${list}" var="o">
                             <tr>
-                                <td>${o.debtID}</td>
-                                <td>${o.partnerName}</td>
-                                <td>${o.partnerAddress}</td>
-                                <td>${o.partnerPhone}</td>
-                                <td>${o.partnerEmail}</td>
-                                <td style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
-                                <td>${o.createdDate}</td>
+                                <td class="ellipsis">${o.debtID}</td>
+                                <td class="ellipsis">${o.partnerName}</td>
+                                <td class="ellipsis">${o.partnerAddress}</td>
+                                <td class="ellipsis">${o.partnerPhone}</td>
+                                <td class="ellipsis">${o.partnerEmail}</td>
+                                <td class="ellipsis" style="color: ${o.totalAmount < 0 ? 'red' : 'green'}">${String.format("%,.0f", o.totalAmount)} VND</td>
+                                <td class="ellipsis">${o.createdDate}</td>
                                 <td>
                                     <div>
                                         <a href="BillController?service=HistoryBill&deptId=${o.debtID}&partnerName=${o.partnerName}">
@@ -441,25 +368,6 @@
 
                 </div>
             </div>
-            <!--            <script>
-                            document.addEventListener("DOMContentLoaded", function () {
-                                var addButton = document.getElementById("box2");
-                                var popup = document.getElementById("popup");
-                                var messDebt = "<%=(String) request.getAttribute("messDebt") %>";
-                                var name = "<%=(String) request.getAttribute("name") %>";
-                                addButton.addEventListener("click", function () {
-                                    // Hiển thị pop-up
-                                    popup.style.display = "flex";
-                                });
-            
-                                if (messDebt !== "" || name !== "") {
-                                    // Display the popup
-                                    popup.style.display = "flex";
-                                }
-                                ;
-            
-                            });
-                        </script>-->
 
             <div class="overlay">                    
                 <div class="modal show" role="dialog" tabindex="-1" style="display: block;">
