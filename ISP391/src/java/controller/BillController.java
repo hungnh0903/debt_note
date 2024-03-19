@@ -47,7 +47,7 @@ public class BillController extends HttpServlet {
         String service = request.getParameter("service");
         HttpSession session = request.getSession();
         Users user = (Users) session.getAttribute("user");
-        
+
         if (service.equals("confirmBill")) {
             int detailID = Integer.parseInt(request.getParameter("id"));
             Debt_Details debtDetail = daoDebtD.findDebtDetailByID(detailID);
@@ -70,6 +70,7 @@ public class BillController extends HttpServlet {
             int deptId = Integer.parseInt(request.getParameter("deptId"));
             int deptRepayId = Integer.parseInt(request.getParameter("debtdetailID"));
             Debt_Details dd = daoDebtD.chooseDebt(deptRepayId);
+            Debtors debtors = daoDebt.getDebtor(deptId);
 
             int id = dd.getDeptRepayId();
             String description = dd.getDescription();
@@ -78,6 +79,7 @@ public class BillController extends HttpServlet {
             Timestamp createdDate = dd.getCreatedDate();
             String fileName = dd.getFileName();
             int cf = dd.getIsConfirm();
+            int debtorID = debtors.getDebtorID();
 
             request.setAttribute("deptRepayId", id);
             request.setAttribute("description", description);
@@ -92,12 +94,13 @@ public class BillController extends HttpServlet {
             request.setAttribute("count", count);
             request.setAttribute("partnerName", partnerName);
             request.setAttribute("deptId", deptId);
-            request.setAttribute("fileName", fileName); 
+            request.setAttribute("fileName", fileName);
             request.setAttribute("cf", cf);
+            request.setAttribute("debtorID", debtorID);
             RequestDispatcher dispath = request.getRequestDispatcher("InfoBill.jsp");
             dispath.forward(request, response);
         }
-        if ( service.equals("HistoryBill")) {
+        if (service.equals("HistoryBill")) {
             String partnerName = request.getParameter("partnerName");
             int deptId = Integer.parseInt(request.getParameter("deptId"));
             String indexStr = request.getParameter("indexHistory");
@@ -111,7 +114,7 @@ public class BillController extends HttpServlet {
             int countt = 0;
             if (indexStr == null || indexStr.isEmpty()) {
                 indexHistory = 1;
-            }else{
+            } else {
                 indexHistory = Integer.parseInt(indexStr);
             }
             if ((sortByStatus != null && !sortByStatus.isEmpty()) || (sortByAmount != null && !sortByAmount.isEmpty()) || (sortCreateDate != null && !sortCreateDate.isEmpty())) {
@@ -187,7 +190,7 @@ public class BillController extends HttpServlet {
                 request.setAttribute("deptId", deptId);
 
                 String description = request.getParameter("description");
-                String amountStr = request.getParameter("amount");                
+                String amountStr = request.getParameter("amount");
                 int status = Integer.parseInt(request.getParameter("status"));
                 String datetimeString = request.getParameter("createdDate");
 
@@ -201,7 +204,7 @@ public class BillController extends HttpServlet {
 
                 SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
                 Timestamp createdDate = null;
-                if (datetimeString == "") {
+                if (datetimeString.equals("")) {
                     createdDate = new Timestamp(System.currentTimeMillis());
                 } else {
                     try {
@@ -215,59 +218,87 @@ public class BillController extends HttpServlet {
 
                 }
 
-                // upload file
-                String fileName = null;
-                String path = null;
-                Part part = request.getPart("file"); // lấy dữ liệu lên
+                // check debtor ID 
                 Debt_Details debtR = new Debt_Details();
-                if (part != null) {
-                    String realPath = request.getServletContext().getRealPath("/images");
-                    fileName = Path.of(part.getSubmittedFileName()).getFileName().toString();
-                    path = realPath + File.separator + fileName;
-                    if (!Files.exists(Path.of(realPath))) {
-                        Files.createDirectory(Path.of(realPath));
-                    }
-                    InputStream input = part.getInputStream();                    
-                    ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                    byte[] buffer = new byte[1024];
-                    int bytesRead;
-                    while ((bytesRead = input.read(buffer)) != -1) {
-                        baos.write(buffer, 0, bytesRead);
-                    }
-                    byte[] fileContent = baos.toByteArray();
+                if (deptId != 0) {
+                    // upload file
+                    String fileName = null;
+                    String path = null;
+                    Part part = request.getPart("file"); // lấy dữ liệu lên
 
-                    // Add debt note in debt_detail
-                    debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, fileName, fileContent);
-                } // Now you can save debtR to the database
-                else {
-                    // add debt note in debt_detail
-                    debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, null, null);
-                }
-                
-                // add debt note in debt_detail                
-                int n = daoDebtD.addDebtRepayment(debtR);
+                    if (part != null) {
+                        String realPath = request.getServletContext().getRealPath("/images");
+                        fileName = Path.of(part.getSubmittedFileName()).getFileName().toString();
+                        path = realPath + File.separator + fileName;
+                        if (!Files.exists(Path.of(realPath))) {
+                            Files.createDirectory(Path.of(realPath));
+                        }
+                        InputStream input = part.getInputStream();
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        byte[] buffer = new byte[1024];
+                        int bytesRead;
+                        while ((bytesRead = input.read(buffer)) != -1) {
+                            baos.write(buffer, 0, bytesRead);
+                        }
+                        byte[] fileContent = baos.toByteArray();
 
-                //create notification for debtDetail
-                Debt_Details debtDetail = daoDebtD.selectDebtDetailIdAndDate(debtR.getDeptId(), debtR.getCreatedDate());
-                if (debtDetail != null) {
-                    daoMess.createNotiForDebtors(debtDetail);
-                    daoMess.createNotiForCreditor(debtDetail);
-                } else {
-                    System.out.println(" ");
+                        // Add debt note in debt_detail
+                        debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, fileName, fileContent);
+                    } // Now you can save debtR to the database
+                    else {
+                        // add debt note in debt_detail
+                        debtR = new Debt_Details(0, deptId, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, null, null);
+                    }
+
+                    // add debt note in debt_detail                
+                    int n = daoDebtD.addDebtRepayment(debtR);
+
+                    //create notification for debtDetail
+                    Debt_Details debtDetail = daoDebtD.selectDebtDetailIdAndDate(debtR.getDeptId(), debtR.getCreatedDate());
+                    if (debtDetail != null) {
+                        daoMess.createNotiForDebtors(debtDetail);
+                        daoMess.createNotiForCreditor(debtDetail);
+                    } else {
+                        System.out.println(" ");
+                    }
+                    RequestDispatcher rd = request.getRequestDispatcher("BillController?service=infoBill&debtdetailID="
+                            + debtDetail.getDeptRepayId() + "&partnerName=&deptId=" + debtDetail.getDeptId());
+                    rd.forward(request, response);
+                } else { // debtorID not exist
+                    // upload file
+                    String fileName = null;
+                    String path = null;
+                    Part part = request.getPart("file"); // lấy dữ liệu lên
+                    if (part != null) {
+                        String realPath = request.getServletContext().getRealPath("/images");
+                        fileName = Path.of(part.getSubmittedFileName()).getFileName().toString();
+                        path = realPath + File.separator + fileName;
+                        if (!Files.exists(Path.of(realPath))) {
+                            Files.createDirectory(Path.of(realPath));
+                        }
+                        InputStream input = part.getInputStream();
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        byte[] buffer = new byte[1024];
+                        int bytesRead;
+                        while ((bytesRead = input.read(buffer)) != -1) {
+                            baos.write(buffer, 0, bytesRead);
+                        }
+                        byte[] fileContent = baos.toByteArray();
+
+                        // Add debt note in debt_detail
+                        debtR = new Debt_Details(0, 0, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, fileName, fileContent);
+                    } // Now you can save debtR to the database
+                    else {
+                        // add debt note in debt_detail
+                        debtR = new Debt_Details(0, 0, amount, description, createdDate, user.getUserName(), 0, null, null, status, 0, null, null);
+                    }
                 }
-                
+
                 // calculate total amount in Debtor
                 if (status == 0) {
                     amount = amount * -1;
                 }
-                if (status > 0) {
-
-                    RequestDispatcher rd = request.getRequestDispatcher("BillController?service=infoBill&debtdetailID="
-                            + debtDetail.getDeptRepayId() + "&partnerName=&deptId=" + debtDetail.getDeptId());
-                    rd.forward(request, response);
-                    System.out.println("File uploaded successfully...");
-                    System.out.println("Uploaded Path: " + path);
-                }
+                
                 Debtors debtor = daoDebt.getDebtor(deptId);
                 Double newTotalAmount = debtor.getTotalAmount() + amount;
                 int m = daoDebtD.calTotalAmount(deptId, newTotalAmount);

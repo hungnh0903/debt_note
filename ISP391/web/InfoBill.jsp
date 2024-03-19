@@ -3,7 +3,7 @@
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
 --%>
-<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet,entity.Debt_Details" %>
+<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet,entity.Debt_Details, entity.Users" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
@@ -533,7 +533,8 @@
                                 </div>
                                 <div class="bill-footer">  
                                     <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}"><button type="button" class="btn btn-secondary">Come Back</button></a>
-                                    <%if ( (int)request.getAttribute("cf") == 0){%>
+                                    <% Users user = (Users) session.getAttribute("user"); %>
+                                    <%if ( (int)request.getAttribute("cf") == 0 && user.getUid() == (int)request.getAttribute("debtorID")){%>
                                     <button onclick="confirmAction('${deptRepayId}')">Confirm</button>
                                     <%}%>
                                     <script>

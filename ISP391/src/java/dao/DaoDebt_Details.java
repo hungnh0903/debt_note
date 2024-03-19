@@ -78,7 +78,7 @@ public class DaoDebt_Details {
 
     public ArrayList<Debt_Details> selectDebt(int deptID) {
         ArrayList<Debt_Details> list = new ArrayList();
-        String query = "SELECT id, type, amount, createdDate, description "
+        String query = "SELECT id, type, amount, createdDate, description , isConfirm"
                 + " FROM debt_detail"
                 + " WHERE debtorID = " + deptID;
         try {
@@ -90,7 +90,8 @@ public class DaoDebt_Details {
                 double amount = rs.getDouble("amount");
                 Timestamp createdDate = rs.getTimestamp("createdDate");
                 String description = rs.getString("description");
-                list.add(new Debt_Details(id, amount, description, createdDate, type));
+                int isConfirm = rs.getInt("isConfirm");
+                list.add(new Debt_Details(id, amount, description, createdDate, type, isConfirm));
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
@@ -115,7 +116,8 @@ public class DaoDebt_Details {
                 double amount = rs.getDouble("amount");
                 Timestamp createdDate = rs.getTimestamp("createdDate");
                 String description = rs.getString("description");
-                dd = new Debt_Details(id, amount, description, createdDate, type);
+                int isConfirm = rs.getInt("isConfirm");
+                dd = new Debt_Details(id, amount, description, createdDate, type, isConfirm);
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);

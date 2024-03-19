@@ -30,12 +30,13 @@ public class Debt_Details {
     public Debt_Details() {
     }
 
-    public Debt_Details(int deptRepayId, double amount, String description, Timestamp createdDate, int status) {
+    public Debt_Details(int deptRepayId, double amount, String description, Timestamp createdDate, int status, int isConfirm) {
         this.deptRepayId = deptRepayId;
         this.amount = amount;
         this.description = description;
         this.createdDate = createdDate;
         this.status = status;
+        this.isConfirm = isConfirm;
     }
 
     public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm, String fileName, byte[] path) {
