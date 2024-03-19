@@ -22,6 +22,13 @@ public class Feedback {
     public Feedback() {
     }
 
+    public Feedback(int fid, String description, Timestamp createdAt, int uid) {
+        this.fid = fid;
+        this.description = description;
+        this.createdAt = createdAt;
+        this.uid = uid;
+    }
+
     public Feedback(int fid, String description, Timestamp createdAt, int isDelete, Timestamp deletedAt, String DeletedBy, int uid) {
         this.fid = fid;
         this.description = description;

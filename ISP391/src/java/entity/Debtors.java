@@ -49,16 +49,23 @@ public class Debtors {
         this.debtorID = debtorID;
         this.isConfirm = isConfirm;
     }
+    
 
-    public Debtors(int debtID, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, double totalAmount, Timestamp createdDate) {
+    public Debtors(int debtID, int uid, String partnerName, String partnerAddress, String partnerPhone, String partnerEmail, Timestamp createdDate, String createBy, int isDelete, Timestamp deleteAt, String deleteBy, String description,double totalAmount, int debtorID) {
         this.debtID = debtID;
+        this.uid = uid;
         this.partnerName = partnerName;
         this.partnerAddress = partnerAddress;
         this.partnerPhone = partnerPhone;
         this.partnerEmail = partnerEmail;
-        this.totalAmount = totalAmount;
         this.createdDate = createdDate;
-        
+        this.createBy = createBy;
+        this.isDelete = isDelete;
+        this.deleteAt = deleteAt;
+        this.deleteBy = deleteBy;
+        this.description = description;
+        this.totalAmount = totalAmount;
+        this.debtorID = debtorID;
     }
 
     public int getDebtID() {

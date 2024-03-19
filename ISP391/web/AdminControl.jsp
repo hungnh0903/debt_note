@@ -27,34 +27,67 @@
                 width: 200px;
                 height: 120px;
             }
+
+            #search{
+                float: left;
+                padding-left: 170px;
+            }
+
+            #search input{
+                width: 330px;
+                height: 40px;
+                color: #495057;
+                padding-left: 20px;
+                margin-top: 9px;
+                border: none;
+                border-radius: 10px 0px 0px 10px;
+                background: #f5f5f5;
+            }
+
+            #search button{
+                width: 70px;
+                height: 40px;
+                font-size: 22px;
+                padding-left: 15px;
+                padding-right: 15px;
+                margin-top: 9px;
+                background: whitesmoke;
+                border: none;
+                border-radius: 0px 10px 10px 0px;
+            }
+
+            #homebut{
+                float: right;
+                padding-right: 50px;
+            }
         </style>
     <body>
         <div class="container">
             <div class="table-wrapper">
-                <div class="table-title">
+                <div class="table-title" style="width: auto; height: auto" >
                     <div class="home-button">                        
-                        </div>
+                    </div>
                     <div class="row">                        
-                        <div class="col-sm-6">
-                            <h2>Admin <b>Control</b></h2>
+                        <div class="col-sm-3" style=" margin-top: 10px;">
+                            <h2><b>Admin Control</b></h2>
                         </div>
-                        <div class="col-sm-5 search-container">
+                        <div class="col-sm-8 search-container">
                             <form action="SearchAdmin" method="post" class="form-inline my-2 my-lg-0">
                                 <div id="search" class="col-lg-6 col-md-6 col-sm-12">
-                                    <input value="${keep}" placeholder="Tìm kiếm" type="text" name="search" style="background-color: #000000"/>
-                                    <button type="submit" name="submit"><i class="fa fa-search"></i></button>
+                                    <table>
+                                        <td><input value="${keep}" placeholder="SEARCH" type="text" name="search" style="background-color: #ffffff"/></td>
+                                        <td><button type="submit" name="submit" style="background-color: grey"><i style="color: white" class="fa fa-search"></i></button></td>
+                                    </table>
+
+
                                 </div>
                             </form>
                         </div>
-                        <div class="col-sm-1" style="font-size: 40px">
+                        <div id="homebut" class="home-button">
                             <a href="HomeControl" title="Home" >
-                                <i class="fa fa-home"></i>
+                                <i style="color: white" class="fa fa-home"></i>
                             </a>
                         </div>
-                        <!--                        <div class="col-sm-6">
-                                                    <a href="#addEmployeeModal"  class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i> <span>Add New Product</span></a>
-                                                    <a href="#deleteEmployeeModal" class="btn btn-danger" data-toggle="modal"><i class="material-icons">&#xE15C;</i> <span>Delete</span></a>						
-                                                </div>-->
                     </div>
                 </div>
                 <table class="table table-striped table-hover">
@@ -82,39 +115,39 @@
                         <tr>
                             <c:forEach items="${show}" var="o">
                                 <c:if test="${o.userName != sessionScope.user.userName}">
-                            <tr >
-                                <td>${o.uid}</td>      
-                                <td>${o.fullName}</td>  
-                                <td>${o.userName}</td>  
-                                <td>${o.address}</td>      
-                                <td>${o.phone}</td>  
-                                <td>${o.email}</td>  
-                                <td>${o.isAdmin == 1 ? 'Yes' : 'No'}</td>
-                                <td>${o.createdDate}</td>  
-                                <td>${o.updateAt}</td>
-                                <td>${o.createBy}</td>
-                                <td>${o.isDelete == 1 ? 'Yes' : 'No'}</td>
-                                <td>${o.deleteAt}</td>
-                                <td>${o.deleteBy}</td>
+                                <tr >
+                                    <td>${o.uid}</td>      
+                                    <td>${o.fullName}</td>  
+                                    <td>${o.userName}</td>  
+                                    <td>${o.address}</td>      
+                                    <td>${o.phone}</td>  
+                                    <td>${o.email}</td>  
+                                    <td>${o.isAdmin == 1 ? 'Yes' : 'No'}</td>
+                                    <td>${o.createdDate}</td>  
+                                    <td>${o.updateAt}</td>
+                                    <td>${o.createBy}</td>
+                                    <td>${o.isDelete == 1 ? 'Yes' : 'No'}</td>
+                                    <td>${o.deleteAt}</td>
+                                    <td>${o.deleteBy}</td>
 
-                                <td>
-                                    <c:if test="${o.isDelete == 0}">
-                                    <a href="#editEmployeeModal" class="edit" data-toggle="modal"
-                                       data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
-                                        data-address="${o.address}" data-phone="${o.phone}"
-                                       data-email="${o.email}" data-is-admin="${o.isAdmin}">
-                                        <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
-                                    </a>
-                                    </c:if>
-                                    <c:if test="${o.isDelete == 0}">
-                                        <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
-                                    </c:if>                     
-      
-                                    <c:if test="${o.isDelete == 1}">
-                                        <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Refresh">&#xE5D5;</i></a>
-                                    </c:if>
-                                </td>   
-                            </tr>
+                                    <td>
+                                        <c:if test="${o.isDelete == 0}">
+                                            <a href="#editEmployeeModal" class="edit" data-toggle="modal"
+                                               data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
+                                               data-address="${o.address}" data-phone="${o.phone}"
+                                               data-is-admin="${o.isAdmin}">
+                                                <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
+                                            </a>
+                                        </c:if>
+                                        <c:if test="${o.isDelete == 0}">
+                                            <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+                                        </c:if>                     
+
+                                        <c:if test="${o.isDelete == 1}">
+                                            <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Refresh">&#xE5D5;</i></a>
+                                        </c:if>
+                                    </td>   
+                                </tr>
                             </c:if>
                         </c:forEach>
 
@@ -161,10 +194,6 @@
                                 <input name="phone" type="text" class="form-control"  required>
                             </div>
                             <div class="form-group">
-                                <label>Email</label>
-                                <input name="email" type="text" class="form-control" readonly required>
-                            </div>
-                            <div class="form-group">
                                 <label>isAdmin</label>
                                 <div class="switch-container">
                                     <input type="checkbox" name="isAdmin" class="switch-checkbox" id="isAdminCheckbox" >
@@ -194,7 +223,6 @@
                     var username = $(this).data('username');
                     var address = $(this).data('address');
                     var phone = $(this).data('phone');
-                    var email = $(this).data('email');
                     var isAdmin = $(this).data('is-admin');
 
                     // Đặt giá trị cho các trường trong modal
@@ -203,7 +231,6 @@
                     $('#userName').val(username);
                     $('input[name="address"]').val(address);
                     $('input[name="phone"]').val(phone);
-                    $('input[name="email"]').val(email);
                     if (isAdmin === 1) {
                         $('#isAdminCheckbox').prop('checked', true);
                     } else {

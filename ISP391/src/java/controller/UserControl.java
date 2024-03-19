@@ -15,6 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import org.apache.catalina.User;
 
 /**
@@ -37,6 +38,7 @@ public class UserControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         HttpSession mySession = request.getSession();
+        Users user = (Users) mySession.getAttribute("user");
         String service = request.getParameter("service");
 
         DAOUser dao = new DAOUser();
@@ -45,23 +47,35 @@ public class UserControl extends HttpServlet {
             RequestDispatcher dispatcher = null;
             String submit = request.getParameter("submit");
             if (submit == null) {
-                String username = request.getParameter("username");
-                Users a = dao.getUser("select * from Users " + "where `username` = '" + username + "'");
+                Users userinfo = dao.getInfoUser(user.getUserName());
+                String fullName = userinfo.getFullName();
+                String userName = userinfo.getUserName();
+                String email = userinfo.getEmail();
+                String phone = userinfo.getPhone();
+                String address = userinfo.getAddress();
+                request.setAttribute("fullName", fullName);
+                request.setAttribute("userName", userName);
+                request.setAttribute("email", email);
+                request.setAttribute("phone", phone);
+                request.setAttribute("address", address);
                 dispatcher = request.getRequestDispatcher("ViewUser.jsp");
                 dispatcher.forward(request, response);
 
             } else {
-                Users user = (Users) mySession.getAttribute("user");
-                String fullname = request.getParameter("fullName");
+                String fullName = request.getParameter("fullName");
                 String address = request.getParameter("address");
                 String phone = request.getParameter("phone");
-                String email = request.getParameter("email");
-                dao.updateUser(fullname, address, phone, email, user.getUid());
+                request.setAttribute("fullName", fullName);
+                request.setAttribute("phone", phone);
+                request.setAttribute("address", address);
+                request.setAttribute("userName", user.getUserName());
+                request.setAttribute("email", user.getEmail());
+                dao.updateUser(fullName, address, phone, user.getUid());
                 dispatcher = request.getRequestDispatcher("ViewUser.jsp");
                 dispatcher.forward(request, response);
             }
         }
-        
+
         if (service.equals("deleteUser")) {
             RequestDispatcher dispatcher = null;
             String submit = request.getParameter("submit");
@@ -70,7 +84,6 @@ public class UserControl extends HttpServlet {
                 dispatcher.forward(request, response);
 
             } else {
-                Users user = (Users) mySession.getAttribute("user");
                 String userName = user.getUserName();
                 dao.deleteUser(userName);
                 dispatcher = request.getRequestDispatcher("Login.jsp");

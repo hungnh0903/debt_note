@@ -39,19 +39,16 @@ public class EditAdmin extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         DAOAdmin dao = new DAOAdmin();
         Vector<Users> str = dao.viewUsers();
-        HttpSession session = request.getSession();
-        session.getAttribute("info");
         String fullName = request.getParameter("fullname");
         String userName = request.getParameter("userName");
         String address = request.getParameter("address");
         String phone = request.getParameter("phone");
         int isAdmin = 0;
         String isAdminParameter = request.getParameter("isAdmin");
-        if (isAdminParameter != null || !isAdminParameter.isEmpty()) {
+        if (isAdminParameter != null && !isAdminParameter.isEmpty()) {
             isAdmin = Integer.parseInt(isAdminParameter);
         }
         dao.updateAdmin(fullName, userName, address, phone, isAdmin);
-
         response.sendRedirect("admin");
 
     }

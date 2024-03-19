@@ -4,6 +4,7 @@
  */
 package dao;
 
+import com.oracle.wls.shaded.java_cup.runtime.Scanner;
 import entity.Users;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -72,11 +73,11 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }
+        }       
         return null;
     }
-
-    public Users checkUser(String user) {
+    
+        public Users checkUser(String user) {
         try {
             String sql = "select * from Users "
                     + "where isDelete = 1 and userName =?";
@@ -95,7 +96,7 @@ public class DAOUser {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             db.closeConnection();
-        }
+        }       
         return null;
     }
 
@@ -131,6 +132,31 @@ public class DAOUser {
         }
         return user;
     }
+    
+        public Users getInfoUser(String username) {
+        Users userinfo = new Users();
+        String query = "SELECT fullName, userName, address, phone, email "
+                + " FROM users"
+                + " WHERE `userName` = '" + username + "'";
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                String fullName = rs.getString("fullName");
+                String userName = rs.getString("userName");
+                String address = rs.getString("address");
+                String phone = rs.getString("phone");
+                String email = rs.getString("email");
+                userinfo = new Users(fullName, userName, address, phone, email);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return userinfo;
+    }
 
     public int resetPassword(String newPassword, int userId) {
         int n = 0;
@@ -147,8 +173,8 @@ public class DAOUser {
         }
         return n;
     }
-
-    public Users selectUserByUserId(int id) {
+    
+    public Users selectUserByUserId (int id) {
         String sql = "SELECT * FROM IS1704_ISP391_G2_1.Users WHERE id = " + id;
         DaoSignUp daoSignUp = new DaoSignUp();
         Vector<Users> user = daoSignUp.getUsersInfo(sql);
@@ -170,13 +196,12 @@ public class DAOUser {
         }
     }
 
-    public int updateUser(String fullname, String address, String phone, String email, int userId) {
+    public int updateUser(String fullname, String address, String phone, int userId) {
         int n = 0;
         String sql = "UPDATE Users "
                 + "   SET fullName = '" + fullname + "' "
                 + "   ,address = '" + address + "' "
                 + "   ,phone = '" + phone + "' "
-                + "   ,email = '" + email + "' "
                 + "   WHERE id = " + userId;
         try {
             Statement state = db.getConnection().createStatement();
@@ -188,9 +213,9 @@ public class DAOUser {
         }
         return n;
     }
-
-    public int deleteUser(String userName) {
-        int n = 0;
+    
+    public int deleteUser(String userName){
+        int n =0;
         String sql = "UPDATE Users SET isDelete = 1 WHERE userName LIKE '" + userName + "' ";
 
         try {
@@ -235,7 +260,12 @@ public class DAOUser {
 //        }
 //        int n = dao.resetPassword(HashPass.toSHA1("1234"), 12);
 //        System.out.println(n);
-        Users userDebtor = dao.getUser("SELECT * FROM Users WHERE id = 12");
-        System.out.println(userDebtor);
+
+//        Users userDebtor = dao.getUser("SELECT * FROM Users WHERE id = 12");
+//        System.out.println(userDebtor);
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        System.out.println("nhap: ");
+        int n = sc.nextInt();
+        System.out.println(n);
     }
 }
