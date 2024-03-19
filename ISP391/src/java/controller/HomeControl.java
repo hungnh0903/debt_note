@@ -70,7 +70,7 @@ public class HomeControl extends HttpServlet {
                 if (messDebt == null) {
                     messDebt = "";
                 }
-                if (name != null) {
+                if (name != null && !name.equals("")) {
                     listDebtor = daoUser.searchUser(name,user.getUserName());
                 } else {
                     name = "";

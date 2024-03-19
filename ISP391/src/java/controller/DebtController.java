@@ -195,7 +195,7 @@ public class DebtController extends HttpServlet {
             }
         }
         if (service.equals("searchDebtor")) {
-            String name = request.getParameter("name");
+            String name = request.getParameter("name").trim();
             messDebt = "  ";
             response.sendRedirect("HomeControl?name=" + name + "&messDebt=" + messDebt);
         }

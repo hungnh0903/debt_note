@@ -135,7 +135,7 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" onclick="closePopup()">Close</button></a>
+                            <a href="HomeControl?index=${index}"><button type="button" class="btn btn-secondary">Close</button></a>
                         </div>
                     </div>
                 </div>

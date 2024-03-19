@@ -26,7 +26,7 @@ public class DaoSignUp extends DAOUser {
     public int insertUsers(Users users) {
         int n = 0;
         String sql = "INSERT INTO `IS1704_ISP391_G2_1`.`Users`\n"
-                + "(`userId`, `fullName`, `userName`, `password`, `address`, `phone`, `email`, "
+                + "(`id`, `fullName`, `userName`, `password`, `address`, `phone`, `email`, "
                 + "`isAdmin`, `createdAt`, `updatedAt`, `createdBy`, `isDelete`, `deletedAt`, `deletedBy`)\n"
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
