@@ -45,6 +45,7 @@
                         </div>
                         <p class="mt-3">Your responses will be anonymous with the admin</p>
                         <p class ="text-success">${mess}</p>
+                        <p class ="text-danger">${mess2}</p>
                     </div>
                 </div>
             </div>

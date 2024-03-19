@@ -250,6 +250,27 @@ public class DAOUser {
 
         return list;
     }
+    
+    public Vector<Users> getUsersInfo(String sql) {
+        Vector<Users> vector = new Vector<>();
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(sql);
+            ResultSet rs = ps.executeQuery(sql);
+
+            while (rs.next()) {
+                vector.add(new Users(rs.getInt(1),
+                        rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getInt(8), rs.getTimestamp(9),
+                        rs.getTimestamp(10), rs.getString(11), rs.getInt(12), rs.getTimestamp(13), rs.getString(14)));
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        finally {
+            db.closeConnection();
+        }
+        return vector;
+    }
 
     public static void main(String[] args) {
         DAOUser dao = new DAOUser();

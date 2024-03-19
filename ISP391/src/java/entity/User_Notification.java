@@ -13,27 +13,27 @@ import java.sql.Timestamp;
 public class User_Notification {
 
     private int userNotiId;
-    private Users userId;
-    private Notification messId;
+    private Users user;
+    private Notification noti;
+    private Timestamp createdAt;
     private int isDelete;
     private Timestamp deleteAt;
+    private String deleteBy;
+    private int isSeen;
 
     public User_Notification() {
     }
 
-    public User_Notification(int userNotiId, Users userId, Notification messId) {
+    public User_Notification(int userNotiId, Users user, Notification noti, Timestamp createdAt, int isDelete, Timestamp deleteAt, String deleteBy, int isSeen) {
         this.userNotiId = userNotiId;
-        this.userId = userId;
-        this.messId = messId;
-    }
-
-    public User_Notification(int userNotiId, Users userId, Notification messId, int isDelete, Timestamp deleteAt) {
-        this.userNotiId = userNotiId;
-        this.userId = userId;
-        this.messId = messId;
+        this.user = user;
+        this.noti = noti;
+        this.createdAt = createdAt;
         this.isDelete = isDelete;
         this.deleteAt = deleteAt;
-    }
+        this.deleteBy = deleteBy;
+        this.isSeen = isSeen;
+    }    
 
     
     public int getUserNotiId() {
@@ -44,20 +44,20 @@ public class User_Notification {
         this.userNotiId = userNotiId;
     }
 
-    public Users getUserId() {
-        return userId;
+    public Users getUser() {
+        return user;
     }
 
-    public void setUserId(Users userId) {
-        this.userId = userId;
+    public void setUser(Users user) {
+        this.user = user;
     }
 
-    public Notification getMessId() {
-        return messId;
+    public Notification getNoti() {
+        return noti;
     }
 
-    public void setMessId(Notification messId) {
-        this.messId = messId;
+    public void setNoti(Notification noti) {
+        this.noti = noti;
     }
 
     public int getIsDelete() {
@@ -76,10 +76,34 @@ public class User_Notification {
         this.deleteAt = deleteAt;
     }
 
+    public Timestamp getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Timestamp createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public String getDeleteBy() {
+        return deleteBy;
+    }
+
+    public void setDeleteBy(String deleteBy) {
+        this.deleteBy = deleteBy;
+    }
+
+    public int getIsSeen() {
+        return isSeen;
+    }
+
+    public void setIsSeen(int isSeen) {
+        this.isSeen = isSeen;
+    }
+
     @Override
     public String toString() {
-        return "User_Notification{" + "userNotiId=" + userNotiId + ", userId=" + userId + ", messId=" + messId + ", \u00edsDelete=" + isDelete + ", deleteAt=" + deleteAt + '}';
-    }
+        return "User_Notification{" + "userNotiId=" + userNotiId + ", user=" + user + ", noti=" + noti + ", createdAt=" + createdAt + ", isDelete=" + isDelete + ", deleteAt=" + deleteAt + ", deleteBy=" + deleteBy + ", isSeen=" + isSeen + '}';
+    }    
 
         
 

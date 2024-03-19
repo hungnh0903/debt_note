@@ -4,6 +4,7 @@
  */
 package controller;
 
+import dao.DAOMessage;
 import dao.DAOUser;
 import entity.Debtors;
 import entity.Users;
@@ -23,6 +24,7 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import dao.DaoDebt;
+import dao.DaoDebt_Details;
 
 @WebServlet(name = "DebtController", urlPatterns = {"/DebtController"})
 public class DebtController extends HttpServlet {
@@ -31,6 +33,8 @@ public class DebtController extends HttpServlet {
             throws ServletException, IOException {
         DaoDebt daoDebt = new DaoDebt();
         DAOUser daoUser = new DAOUser();
+        DaoDebt_Details daoDebt_Detail = new DaoDebt_Details();
+        DAOMessage daoMess = new DAOMessage();
         String service = request.getParameter("service");
         HttpSession session = request.getSession();
         Users user = (Users) session.getAttribute("user");
@@ -89,11 +93,22 @@ public class DebtController extends HttpServlet {
                     Debtors debt = new Debtors(0, user.getUid(), userDebtor.getFullName(), userDebtor.getAddress(), userDebtor.getPhone(), userDebtor.getEmail(),
                             0, createdDate, user.getUserName(), 0, null, null, null, userDebtor.getUid(), 0);
                     int n = daoDebt.addDebt(debt);
-
+                    Debtors creditor = daoDebt.selectDebtorId(debt.getUid(), debt.getCreatedDate());
+                    if (creditor != null) {
+                    daoMess.addNotiNewCreditor(creditor);
+                    } else {
+                        return;
+                    }
                     // add user infor to debtor
                     Debtors debtOfDebtor = new Debtors(0, userDebtor.getUid(), user.getFullName(), user.getAddress(), user.getPhone(), user.getEmail(),
                             0, createdDate, user.getUserName(), 0, null, null, null, user.getUid(), 0);
                     int m = daoDebt.addDebt(debtOfDebtor);
+                    Debtors debtor = daoDebt.selectDebtorId(debtOfDebtor.getUid(), debtOfDebtor.getCreatedDate());                    
+                    if (debtor != null) {
+                    daoMess.addNotiNewCreditor(debtor);
+                    } else {
+                        return;
+                    }
                     response.sendRedirect("HomeControl");
 
                 }
@@ -198,6 +213,20 @@ public class DebtController extends HttpServlet {
             String name = request.getParameter("name").trim();
             messDebt = "  ";
             response.sendRedirect("HomeControl?name=" + name + "&messDebt=" + messDebt);
+        }
+        
+        if (service.equals("confirmDebtor")) {
+            int id = Integer.parseInt(request.getParameter("note"));
+            String messType = request.getParameter("messageType");
+            if (messType.equals("Debtors")) {
+                daoDebt.updateConfirmDebtor(id);
+            } else if (messType.equals("Debt")) {
+                daoDebt_Detail.updateConfirmDebtDetail(id);
+                daoDebt.updateConfirmDebtor(id);
+            } else {
+                response.sendRedirect("HomeControl");
+            }
+            response.sendRedirect("HomeControl");
         }
     }
 

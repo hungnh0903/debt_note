@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
+<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet,entity.Debtors,entity.Debt_Details" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
@@ -41,32 +41,112 @@
                 </div>
                 <div class="w3-col s8 w3-bar">
                     <span>Welcome<strong> <br> User: ${sessionScope.user.fullName}</strong></span><br>
-                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-envelope"></i></button>
-                    <div id="dropdown-setting" class="dropdown-menu">
-                        <%
-                        ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
-                        if (rs != null) {
-                        while (rs.next()) {
-                        String messageType = rs.getString("messageType");
+                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-bell" aria-hidden="true"></i></button>
+                    <div id="dropdown-setting" class="dropdown-menu"
+                         style="position: fixed;
+                         will-change: transform;
+                         top: 0px;
+                         left: 0px;
+                         width: 290px;
+                         transform: translate3d(12px, 25px, 0px);"
+                         >                       
+                        <%                            
+                            ResultSet rs = (ResultSet) request.getAttribute("rs_noti");
+                            if (rs != null) {
+                                while (rs.next()) {
+                                    String messageType = rs.getString("messageType");
                         %>
-                        <a class="dropdown-item" href="#">
-                            <div class="notification-list">
-                                <div class="notification-list_content">
-                                    <div class="notification-list_img">
-                                        <img src="https://i.imgur.com/CtAQDCP.jpg">
-                                    </div>
-                                    <div class="notification-list_detail">
-                                        <p><b><%=rs.getString("userName")%></b> reacted to your post</p>
-                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
-                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
-                                    </div>
+                        <div class="notification-list">
+                            <div class="notification-list_content">
+                                <div class="notification-list_img">
+                                    <img src="https://i.imgur.com/CtAQDCP.jpg">
                                 </div>
-                                <div class="notification-list_feature-img">
-                                    <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>"><i class="fa fa-trash" aria-hidden="true"></i>
-                                    </a>
+                                <div class="notification-list_detail">
+                                    <%if ("Debtors".equals(messageType)) {%>
+                                    <a href="DebtController?service=updateDebt&index=1&debtID=<%=rs.getString("note")%>">
+                                        <p><b><%=rs.getString("messageType")%></b></p>
+                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p></a>
+                                    <input type="hidden" id="note" value="<%=rs.getString("note")%>">
+                                    <%if (rs.getInt("DebtConfirm") == 0) {%>
+                                    <button onclick="confirmAction(document.getElementById('note').value, '<%=rs.getString("messageType")%>', '<%=rs.getString("unoID")%>')">Confirm</button>
+                                    <%}%>
+                                    <script>
+                                        function confirmAction(note, messageType, unoID) {
+                                            var confirmed = confirm("Are you sure you want to confirm this action?");
+                                            var note = document.getElementById('note').value;
+                                            if (confirmed) {
+                                                // Send AJAX request to update the status to 1 in the controller
+                                                var xhr = new XMLHttpRequest();
+                                                xhr.open("GET", "DebtController?service=confirmDebtor&note=" + encodeURIComponent(note) + "&messageType=Debtors", true);
+                                                xhr.onreadystatechange = function () {
+                                                    if (xhr.readyState == 4) {
+                                                        console.log("Requested URL: ", xhr.responseURL); // Log the requested URL
+                                                        console.log("XHR Status: ", xhr.status); // Log the status of the AJAX request
+                                                        if (xhr.status == 200) {
+                                                            // Do something if the update is successful
+                                                            console.log("Update successful");
+                                                            var button = document.querySelector("button[onclick*='" + messageType + "']");
+                                                            button.style.display = "none"; // Hide the button
+                                                        } else {
+                                                            console.log("Update failed");
+                                                        }
+                                                    }
+                                                };
+                                                xhr.send();
+                                            } else {
+                                                // Send AJAX request to delete the notification in the controller
+                                                var xhrDelete = new XMLHttpRequest();
+                                                xhrDelete.open("GET", "#" + encodeURIComponent(unoID), true);
+                                                xhrDelete.onreadystatechange = function () {
+                                                    if (xhrDelete.readyState == 4) {
+                                                        console.log("Requested URL: ", xhrDelete.responseURL); // Log the requested URL
+                                                        console.log("XHR Status: ", xhrDelete.status); // Log the status of the AJAX request
+                                                        if (xhrDelete.status == 200) {
+                                                            // Do something if the delete is successful
+                                                            console.log("Notification deleted successfully");
+                                                        } else {
+                                                            console.log("Delete failed");
+                                                        }
+                                                    }
+                                                };
+                                                xhrDelete.send();
+                                            }
+                                        }
+                                    </script>
+                                    <%} else if ("Debt".equals(messageType)) {%>
+                                    <a href="BillController?service=confirmBill&id=<%=rs.getString("note")%>">
+                                        <p><b><%=rs.getString("messageType")%></b></p>
+                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p></a>                                 
+                                        <%} else {%>
+                                    <p><b><%=rs.getString("messageType")%></b></p>
+                                    <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                    <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
+                                    <%}%>
                                 </div>
                             </div>
-                        </a>
+                            <div class="notification-list_feature-img">
+                                <button onclick="deleteAction('<%=rs.getString("unoID")%>')"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                                <script>
+                                    function deleteAction(unoID) {
+                                        var confirmed = confirm("Are you sure you want to delete this notification?");
+                                        if (confirmed) {
+                                            // Send AJAX request to update the status to 1 in the controller
+                                            var xhr = new XMLHttpRequest();
+                                            xhr.open("GET", "MessControl?service=deleteMess&messID=" + unoID, true);
+                                            xhr.onreadystatechange = function () {
+                                                if (xhr.readyState == 4 && xhr.status == 200) {
+                                                    // Do something if the update is successful
+                                                    console.log("Status updated successfully");
+                                                }
+                                            };
+                                            xhr.send();
+                                        }
+                                    }
+                                </script>
+                            </div>
+                        </div>
                         <%}}%>
                     </div>
 
@@ -92,7 +172,7 @@
                 </c:if>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
                 <a href="userControlURL?service=deleteUser" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  Delete Account</a>
-                
+
                 <br><br>
                 <br><br>
                 <br><br>

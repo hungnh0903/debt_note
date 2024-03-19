@@ -4,6 +4,7 @@
  */
 package entity;
 
+import java.io.InputStream;
 import java.sql.Timestamp;
 
 /**
@@ -24,7 +25,7 @@ public class Debt_Details {
     private int status;
     private int isConfirm;
     private String fileName;
-    private String path;
+    private byte[] path;
 
     public Debt_Details() {
     }
@@ -37,7 +38,7 @@ public class Debt_Details {
         this.status = status;
     }
 
-    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm, String fileName, String path) {
+    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm, String fileName, byte[] path) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;
@@ -52,20 +53,10 @@ public class Debt_Details {
         this.fileName = fileName;
         this.path = path;
     }
-    public Debt_Details(int deptRepayId, int deptId, double amount, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt,  String description,int status, int isConfirm) {
-        this.deptRepayId = deptRepayId;
-        this.deptId = deptId;
-        this.amount = amount;
-        this.description = description;
-        this.createdDate = createdDate;
-        this.createBy = createBy;
-        this.isDelete = isDelete;
-        this.deleteBy = deleteBy;
-        this.deleteAt = deleteAt;
-        this.status = status;
-        this.isConfirm = isConfirm;
-    }
 
+    
+
+     
 
     public int getDeptRepayId() {
         return deptRepayId;
@@ -163,18 +154,16 @@ public class Debt_Details {
         this.fileName = fileName;
     }
 
-    public String getPath() {
+    public byte[] getPath() {
         return path;
     }
 
-    public void setPath(String path) {
+    public void setPath(byte[] path) {
         this.path = path;
     }
 
     @Override
     public String toString() {
         return "Debt_Details{" + "deptRepayId=" + deptRepayId + ", deptId=" + deptId + ", amount=" + amount + ", description=" + description + ", createdDate=" + createdDate + ", createBy=" + createBy + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + ", status=" + status + ", isConfirm=" + isConfirm + ", fileName=" + fileName + ", path=" + path + '}';
-    }
-
-    
+    }      
 }

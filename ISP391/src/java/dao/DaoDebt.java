@@ -11,6 +11,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -186,7 +187,7 @@ public class DaoDebt {
         Debtors debt = new Debtors();
         String query = "SELECT * "
                 + " FROM Debtors"
-                + " WHERE id = ? ";
+                + " WHERE id = ? AND isConfirm != 0 ";
 
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(query);
@@ -328,6 +329,79 @@ public class DaoDebt {
         }
 
         return debtorsList;
+    }
+    
+    public void updateConfirmDebtor(int id) {
+        try {
+            // Cập nhật trạng thái là 1
+            String updateSql = "UPDATE debtors set isConfirm = 1 where id = ?";
+
+            PreparedStatement updateStmt = db.getConnection().prepareStatement(updateSql);
+            updateStmt.setInt(1, id);
+            updateStmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+    }
+
+    
+
+    public Vector<Debtors> getAllDebt(String sql) {
+        Vector<Debtors> vector = new Vector<>();
+        try {
+            Statement state = db.getConnection().createStatement(
+                    ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            ResultSet rs = state.executeQuery(sql);
+
+            while (rs.next()) {
+
+                vector.add(new Debtors(rs.getInt("id"), rs.getInt("userID"), rs.getString("partnerName"),
+                        rs.getString("partnerAddress"), rs.getString("partnerPhone"), rs.getString("partnerEmail"),
+                        rs.getDouble("totalAmount"), rs.getTimestamp("createdDate"), rs.getString("createdBy"),
+                        rs.getInt("isDelete"), rs.getTimestamp("deletedAt"), rs.getString("deletedBy"),
+                        rs.getString("description"), rs.getInt("debtorID"), rs.getInt("isConfirm")));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return vector;
+    }
+
+    // search by userID, createDate
+    public Debtors selectDebtorId(int id, Timestamp date) {
+        long dateTmp = date.getTime() - 1000;
+        date = new Timestamp(dateTmp);
+        String sql = "select * from is1704_isp391_g2_1.debtors\n"
+                + " where userID = " + id + " and createdDate >= '" + date + "'";
+        Vector<Debtors> debtList = getAllDebt(sql);
+        if (debtList.isEmpty()) {
+            return null;
+        } else {
+            return debtList.get(0);
+        }
+    }
+
+    
+
+    //delete debtor not confirm 
+    public int deleteDebtor(int id) {
+        int n = 0;
+        String sql = "DELETE FROM `IS1704_ISP391_G2_1`.`debtors`\n"
+                + " WHERE id = " + id;
+        try {
+            Statement state = db.getConnection().createStatement();
+            n = state.executeUpdate(sql);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+        return n;
     }
 
     public static void main(String[] args) {

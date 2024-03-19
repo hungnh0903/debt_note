@@ -12,6 +12,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -46,7 +47,7 @@ public class DaoDebt_Details {
             pre.setInt(10, deptR.getStatus());
             pre.setInt(11, deptR.getIsConfirm());
             pre.setString(12, deptR.getFileName());
-            pre.setString(13, deptR.getPath());
+            pre.setBytes(13, deptR.getPath());
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -102,7 +103,7 @@ public class DaoDebt_Details {
 
     public Debt_Details chooseDebt(int deptID) {
         Debt_Details dd = new Debt_Details();
-        String query = "SELECT id, type, amount, createdDate, description "
+        String query = "SELECT id, type, amount, createdDate, description, isConfirm "
                 + " FROM debt_detail"
                 + " WHERE id = " + deptID;
         try {
@@ -129,7 +130,7 @@ public class DaoDebt_Details {
         int n = 0;
         String sql = "UPDATE Debtors "
                 + " SET totalAmount = ? "
-                + " WHERE id = ?";
+                + " WHERE id = ? AND isConfirm = 1 ";
 
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
@@ -147,7 +148,7 @@ public class DaoDebt_Details {
 
     public ArrayList<Debt_Details> sortHistoryList(int index, int debtId, String sortStatus, String sortAmount, String sortCreateDate) {
         ArrayList<Debt_Details> historyList = new ArrayList<>();
-        String sql = "select * from debt_detail where debtorID = ?";
+        String sql = "select * from debt_detail where debtorID = ? AND isConfirm = 1 ";
         if (sortStatus != null && !sortStatus.isEmpty()) {
             switch (sortStatus) {
                 case "Debit":
@@ -184,19 +185,19 @@ public class DaoDebt_Details {
                     // Default sorting option
                     break;
             }
-        } else if((sortAmount != null && !sortAmount.isEmpty()) && (sortCreateDate != null && !sortCreateDate.isEmpty())){
+        } else if ((sortAmount != null && !sortAmount.isEmpty()) && (sortCreateDate != null && !sortCreateDate.isEmpty())) {
             switch (sortAmount) {
                 case "sortByAmountAsc":
-                    if(sortCreateDate.equals("sortByCreateDateAsc")){
+                    if (sortCreateDate.equals("sortByCreateDateAsc")) {
                         sql += " ORDER BY createdDate ASC, amount ASC";
-                    }else if(sortCreateDate.equals("sortByCreateDateDesc")){
+                    } else if (sortCreateDate.equals("sortByCreateDateDesc")) {
                         sql += " ORDER BY createdDate DESC, amount ASC";
                     }
                     break;
                 case "sortByAmountDesc":
-                    if(sortCreateDate.equals("sortByCreateDateAsc")){
+                    if (sortCreateDate.equals("sortByCreateDateAsc")) {
                         sql += " ORDER BY createdDate ASC, amount DESC";
-                    }else if(sortCreateDate.equals("sortByCreateDateDesc")){
+                    } else if (sortCreateDate.equals("sortByCreateDateDesc")) {
                         sql += " ORDER BY createdDate DESC,amount DESC";
                     }
                     break;
@@ -204,15 +205,17 @@ public class DaoDebt_Details {
                     // Default sorting option
                     break;
             }
-            
+
         }
         sql += " LIMIT " + (index - 1) * 5 + ", 5";
         try ( PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
             ps.setInt(1, debtId);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                historyList.add(new Debt_Details(rs.getInt(1), rs.getInt(2), rs.getDouble(3),
-                        rs.getTimestamp(4), rs.getString(5), rs.getInt(6), rs.getString(7), rs.getTimestamp(8), rs.getString(9), rs.getInt(10), rs.getInt(11)));
+                historyList.add(new Debt_Details(rs.getInt("id"), rs.getInt("debtorID"), rs.getDouble("amount"),
+                        rs.getString("description"), rs.getTimestamp("createdDate"), rs.getString("createdBy"),
+                        rs.getInt("isDelete"), rs.getString("deletedBy"), rs.getTimestamp("deletedAt"),
+                        rs.getInt("type"), rs.getInt("isConfirm"), rs.getString("fileName"), rs.getBytes("path")));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -222,7 +225,7 @@ public class DaoDebt_Details {
 
     public int totalDebtDetailAfterFilter(int deptID, String sortStatus, String sortAmount, String sortCreateDate) {
         int count = 0;
-        String sql = "SELECT COUNT(*) FROM debt_detail WHERE debtorID = ?";
+        String sql = "SELECT COUNT(*) FROM debt_detail WHERE debtorID = ? AND isConfirm = 1 ";
 
         if (sortStatus != null && !sortStatus.isEmpty()) {
             switch (sortStatus) {
@@ -260,19 +263,19 @@ public class DaoDebt_Details {
                     // Default sorting option
                     break;
             }
-        } else if((sortAmount != null && !sortAmount.isEmpty()) && (sortCreateDate != null && !sortCreateDate.isEmpty())){
+        } else if ((sortAmount != null && !sortAmount.isEmpty()) && (sortCreateDate != null && !sortCreateDate.isEmpty())) {
             switch (sortAmount) {
                 case "sortByAmountAsc":
-                    if(sortCreateDate.equals("sortByCreateDateAsc")){
+                    if (sortCreateDate.equals("sortByCreateDateAsc")) {
                         sql += " ORDER BY createdDate ASC, amount ASC";
-                    }else if(sortCreateDate.equals("sortByCreateDateDesc")){
+                    } else if (sortCreateDate.equals("sortByCreateDateDesc")) {
                         sql += " ORDER BY createdDate DESC, amount ASC";
                     }
                     break;
                 case "sortByAmountDesc":
-                    if(sortCreateDate.equals("sortByCreateDateAsc")){
+                    if (sortCreateDate.equals("sortByCreateDateAsc")) {
                         sql += " ORDER BY createdDate ASC, amount DESC";
-                    }else if(sortCreateDate.equals("sortByCreateDateDesc")){
+                    } else if (sortCreateDate.equals("sortByCreateDateDesc")) {
                         sql += " ORDER BY createdDate DESC,amount DESC";
                     }
                     break;
@@ -280,9 +283,8 @@ public class DaoDebt_Details {
                     // Default sorting option
                     break;
             }
-            
-        }
 
+        }
 
         try {
             PreparedStatement statement = db.getConnection().prepareStatement(sql);
@@ -298,6 +300,71 @@ public class DaoDebt_Details {
         }
 
         return count;
+    }
+    
+    public Vector<Debt_Details> getAllDebtDetail(String sql) {
+        Vector<Debt_Details> vector = new Vector<>();
+        try {
+            Statement state = db.getConnection().createStatement(
+                    ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            ResultSet rs = state.executeQuery(sql);
+
+            while (rs.next()) {
+
+                vector.add(new Debt_Details(rs.getInt("id"), rs.getInt("debtorID"), rs.getDouble("amount"),
+                        rs.getString("description"), rs.getTimestamp("createdDate"), rs.getString("createdBy"),
+                        rs.getInt("isDelete"), rs.getString("deletedBy"), rs.getTimestamp("deletedAt"),
+                        rs.getInt("type"), rs.getInt("isConfirm"), rs.getString("fileName"), rs.getBytes("path")));
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return vector;
+    }
+
+    public Debt_Details selectDebtDetailIdAndDate(int id, Timestamp date) {
+        long dateTmp = date.getTime() - 1000;
+        date = new Timestamp(dateTmp);
+        String sql = "select * from is1704_isp391_g2_1.debt_detail\n"
+                + " where debtorID = " + id + " and createdDate >= '" + date + "' "
+                + "ORDER BY id DESC\n"
+                + "LIMIT 1";
+        Vector<Debt_Details> debtDetailList = getAllDebtDetail(sql);
+        if (debtDetailList.isEmpty()) {
+            return null;
+        } else {
+            System.out.println(debtDetailList.get(0).getDeptId());
+            System.out.println(debtDetailList.get(0).getCreatedDate());
+            return debtDetailList.get(0);
+        }
+    }
+
+    public Debt_Details findDebtDetailByID(int id) {
+        String sql = "SELECT * FROM is1704_isp391_g2_1.debt_detail \n"
+                + " WHERE id = " + id;
+        Vector<Debt_Details> detail = getAllDebtDetail(sql);
+        if (detail.isEmpty()) {
+            return null;
+        } else {
+            return detail.get(0);
+        }
+    }
+
+    public void updateConfirmDebtDetail(int id) {
+        try {
+            // Cập nhật trạng thái là 1
+            String updateSql = "UPDATE debt_detail set isConfirm = 1 where id = ?";
+
+            PreparedStatement updateStmt = db.getConnection().prepareStatement(updateSql);
+            updateStmt.setInt(1, id);
+            updateStmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
     }
 
     public static void main(String[] args) {

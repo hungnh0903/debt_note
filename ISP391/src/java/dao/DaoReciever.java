@@ -43,8 +43,8 @@ public class DaoReciever {
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
             pre.setInt(1, use_noti.getUserNotiId());
-            pre.setInt(2, use_noti.getUserId().getUid());
-            pre.setInt(3, use_noti.getMessId().getMessId());
+            pre.setInt(2, use_noti.getUser().getUid());
+            pre.setInt(3, use_noti.getNoti().getMessId());
             pre.setInt(4, use_noti.getIsDelete());
             pre.setTimestamp(5, use_noti.getDeleteAt());
             n = pre.executeUpdate();
@@ -83,7 +83,8 @@ public class DaoReciever {
                 int noti = rs.getInt("messageID");
 
                 vector.add(new User_Notification(rs.getInt("id"), daoUsers.selectUserByUserId(user),
-                        daoMess.selectById(noti), rs.getInt("isDelete"), rs.getTimestamp("deleteAt")));
+                        daoMess.selectById(noti), rs.getTimestamp("createdAt"), rs.getInt("isDelete"),
+                        rs.getTimestamp("deleteAt"), rs.getString("deleteBy"), rs.getInt("isConfirm")));
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
@@ -111,6 +112,22 @@ public class DaoReciever {
         }
     }
 
+    public void updateConfirmNotification(int userId, int messageId) {
+        try {
+            // Cập nhật trạng thái xóa là 1
+                String updateSql = "UPDATE User_notifications SET isConfirm = 1 WHERE id = ?";
+
+                PreparedStatement updateStmt = db.getConnection().prepareStatement(updateSql);
+                updateStmt.setInt(1, messageId);
+
+                updateStmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            db.closeConnection();
+        }
+    }
+    
     public static void main(String[] args) {
         int n = 0;
         DaoReciever dao = new DaoReciever();

@@ -49,7 +49,6 @@
                                                 <thead>
                                                     <tr>
                                                         <th>FeedBackID</th>
-                                                        <th>UserID</th>
                                                         <th>CreateAt</th>
                                                         <th>Description</th>
                                                     </tr>
@@ -59,7 +58,6 @@
                                                     <c:forEach items="${list}" var="o">
                                                         <tr>
                                                             <td>${o.fid}</td>
-                                                            <td>${o.uid}</td>
                                                             <td>${o.createdAt}</td>
                                                             <td>${o.description}</td>
                                                         </tr>

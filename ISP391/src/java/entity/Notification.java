@@ -20,6 +20,7 @@ public class Notification {
     private int isDelete;
     private Timestamp deleteAt;
     private String deleteBy;
+    private String note;
 
     public Notification() {
     }
@@ -28,7 +29,7 @@ public class Notification {
         this.messId = messId;
     }
 
-    public Notification(int messId, String messType, int senderId, String messContent, Timestamp createdDate, int isDelete, Timestamp deleteAt, String deleteBy) {
+    public Notification(int messId, String messType, int senderId, String messContent, Timestamp createdDate, int isDelete, Timestamp deleteAt, String deleteBy, String note) {
         this.messId = messId;
         this.messType = messType;
         this.senderId = senderId;
@@ -37,7 +38,8 @@ public class Notification {
         this.isDelete = isDelete;
         this.deleteAt = deleteAt;
         this.deleteBy = deleteBy;
-    }
+        this.note = note;
+    }   
 
     public int getMessId() {
         return messId;
@@ -103,9 +105,18 @@ public class Notification {
         this.deleteAt = deleteAt;
     }
 
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
+    } 
+
     @Override
     public String toString() {
-        return "Notifications{" + "messId=" + messId + ", messType=" + messType + ", senderId=" + senderId + ", messContent=" + messContent + ", createdDate=" + createdDate + ", isDelete=" + isDelete + ", deleteBy=" + deleteBy + ", deleteAt=" + deleteAt + '}';
+        return "Notification{" + "messId=" + messId + ", messType=" + messType + ", senderId=" + senderId + ", messContent=" + messContent + ", createdDate=" + createdDate + ", isDelete=" + isDelete + ", deleteAt=" + deleteAt + ", deleteBy=" + deleteBy + ", note=" + note + '}';
     }
+    
 
 }

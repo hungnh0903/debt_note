@@ -2,25 +2,6 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group>
-<<<<<<< HEAD
-            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/git_isp391_nhom2/ISP391/src/java/controller/HomeControl.java</file>
-            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/git_isp391_nhom2/ISP391/src/java/controller/DebtController.java</file>
-            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/git_isp391_nhom2/ISP391/src/java/controller/DeleteControl.java</file>
-            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/git_isp391_nhom2/ISP391/web/Home.jsp</file>
-            <file>file:/C:/Users/ASUS/Documents/NetBeansProjects/git_isp391_nhom2/ISP391/src/java/controller/LoginControl.java</file>
-=======
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/Bill.jsp</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/Home.jsp</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/css/styleHome.css</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/src/java/controller/HomeControl.java</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/AdminControl.jsp</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/AddDebt.jsp</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/HistoryBill.jsp</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/src/java/controller/DebtController.java</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/src/java/controller/BillController.java</file>
-            <file>file:/C:/git_isp391_nhom2/ISP391/web/UpdateDebt.jsp</file>
->>>>>>> main
-        </group>
+        <group/>
     </open-files>
 </project-private>

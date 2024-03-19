@@ -472,7 +472,7 @@
                                                     <div class="pull-right"></div>
                                                 </div>
 
-                                                <form action="BillController" method="post">
+                                                <form action="BillController" method="post" enctype="multipart/form-data">
                                                     <input type="hidden" name="service" value="createBill">
                                                     <input type="hidden" name="deptId" value="${param.deptId}">
                                                     <div class="card-body">

@@ -557,7 +557,7 @@
                                                                         <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=1&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">First</a>
                                                                     </li>
                                                                     <li class="page-item">
-                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=${preIndexHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Previous</a>
+                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=<%=preIndexHistory%>&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Previous</a>
                                                                     </li>
 
                                                                     <div class="-center">
@@ -571,7 +571,7 @@
                                                                     </div>
 
                                                                     <li class="page-item">
-                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=${nextIndexHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Next</a>
+                                                                        <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=<%=nextIndexHistory%>&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Next</a>
                                                                     </li>
                                                                     <li class="page-item">
                                                                         <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}&indexHistory=${endPageHistory}&sortByStatus=${param.sortByStatus}&sortByAmount=${param.sortByAmount}&sortCreateDate=${param.sortCreateDate}" class="page-link">Last</a>

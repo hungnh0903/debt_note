@@ -3,7 +3,7 @@
     Created on : Jan 19, 2024, 12:35:23 AM
     Author     : User
 --%>
-<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet" %>
+<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet,entity.Debt_Details" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
@@ -523,9 +523,63 @@
                                         <label class="form-control-placeholder" for="amount">Amount</label>
                                         <input name="amount" type="text" class="form-control" value="${String.format('%,.0f', amount)} VND" readonly>
                                     </div>
+                                    <div class="form-group">
+                                        <label class="form-control-placeholder" for="fileName">File Name</label>
+                                        <input name="fileName" type="text" class="form-control" value="${fileName}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <a href="DownloadServlet?id=${deptRepayId}">Download</a>
+                                    </div>
                                 </div>
                                 <div class="bill-footer">  
                                     <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}"><button type="button" class="btn btn-secondary">Come Back</button></a>
+                                    <%if ( (int)request.getAttribute("cf") == 0){%>
+                                    <button onclick="confirmAction('${deptRepayId}')">Confirm</button>
+                                    <%}%>
+                                    <script>
+                                        function confirmAction(debtDetailID) {
+                                            var confirmed = confirm("Are you sure you want to confirm this action?");
+                                            if (confirmed) {
+                                                // Send AJAX request to update the status to 1 in the controller
+                                                var xhr = new XMLHttpRequest();
+                                                xhr.open("GET", "DebtController?service=confirmDebtor&note=" + encodeURIComponent(debtDetailID) + "&messageType=Debt", true);
+                                                xhr.onreadystatechange = function () {
+                                                    if (xhr.readyState == 4) {
+                                                        console.log("Requested URL: ", xhr.responseURL); // Log the requested URL
+                                                        console.log("XHR Status: ", xhr.status); // Log the status of the AJAX request
+                                                        if (xhr.status == 200) {
+                                                            // Do something if the update is successful
+                                                            console.log("Update successful");
+
+                                                            // Hide the button after confirmation
+                                                            var button = document.querySelector("button[onclick*='confirmAction']");
+                                                            button.style.display = "none";
+                                                        } else {
+                                                            console.log("Update failed");
+                                                        }
+                                                    }
+                                                };
+                                                xhr.send();
+                                            } else {
+                                                // Send AJAX request to delete the notification in the controller
+                                                var xhrDelete = new XMLHttpRequest();
+                                                xhrDelete.open("GET", "#" + encodeURIComponent(unoID), true);
+                                                xhrDelete.onreadystatechange = function () {
+                                                    if (xhrDelete.readyState == 4) {
+                                                        console.log("Requested URL: ", xhrDelete.responseURL); // Log the requested URL
+                                                        console.log("XHR Status: ", xhrDelete.status); // Log the status of the AJAX request
+                                                        if (xhrDelete.status == 200) {
+                                                            // Do something if the delete is successful
+                                                            console.log("Notification deleted successfully");
+                                                        } else {
+                                                            console.log("Delete failed");
+                                                        }
+                                                    }
+                                                };
+                                                xhrDelete.send();
+                                            }
+                                        }
+                                    </script>
                                 </div> 
                             </div>
                         </div>

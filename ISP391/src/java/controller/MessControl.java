@@ -58,35 +58,7 @@ public class MessControl extends HttpServlet {
                 request.getRequestDispatcher("MessControl?service=mess").forward(request, response);
             }
 
-            if (service.equals("insertMess")) {
-                int n = 0, m = 0;
-                String messType = request.getParameter("messType");
-                int senderID = user.getUid();
-                String messContent = request.getParameter("messContent");
-                Timestamp currentTimestamp = new Timestamp(System.currentTimeMillis());
-                Notification checkMess = daoMess.findBySender_Mess(senderID, messContent);
-                String name = request.getParameter("userName");
-                Users users = daoUser.selectUserByUserName(name);
-                if (checkMess == null) {
-                    Notification noti = new Notification(0, messType, senderID, messContent, currentTimestamp, 0, null, null);
-                    n = daoMess.insertMess(noti);
-                    String sql = " select * from IS1704_ISP391_G2_1.Notifications\n"
-                            + " order by id desc";
-                    Vector<Notification> message = daoMess.getAll(sql);
-                    User_Notification uno = new User_Notification(0, users, message.get(0));
-                    m = daoReciever.insertReciever(uno);
-                    RequestDispatcher dispath = request.getRequestDispatcher("MessControl?service=mess");
-                    dispath.forward(request, response);
-                } else {
-                    String sql = " select  * from IS1704_ISP391_G2_1.Notifications\n"
-                            + " where senderID = " + senderID + " AND messageContent = '" + messContent + "'";
-                    Vector<Notification> message = daoMess.getAll(sql);
-                    User_Notification uno = new User_Notification(0, users, message.get(0));
-                    m = daoReciever.insertReciever(uno);
-                    RequestDispatcher dispath = request.getRequestDispatcher("MessControl?service=mess");
-                    dispath.forward(request, response);
-                }
-            }
+            
         }
     }
 

@@ -42,10 +42,16 @@ public class Feedback extends HttpServlet {
         Users user = (Users) session.getAttribute("user");
         if (service.equals("sendfeedback")) {
             String fb = request.getParameter("feedtext");
-            dao.sendFeedback(fb, user.getUid());
-            request.setAttribute("mess", "Feedback sent successfully !!!");
-            RequestDispatcher dispatcher = request.getRequestDispatcher("Feedback.jsp");
-            dispatcher.forward(request, response);
+            if (fb.isEmpty() || fb == null) {
+                request.setAttribute("mess2", "Please enter your feedback before submit !!!");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("Feedback.jsp");
+                dispatcher.forward(request, response);
+            } else {
+                dao.sendFeedback(fb, user.getUid());
+                request.setAttribute("mess", "Feedback sent successfully !!!");
+                RequestDispatcher dispatcher = request.getRequestDispatcher("Feedback.jsp");
+                dispatcher.forward(request, response);
+            }
         }
 
         if (service.equals("viewfeedback")) {

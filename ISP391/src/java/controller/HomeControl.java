@@ -84,16 +84,36 @@ public class HomeControl extends HttpServlet {
                     endPage++;
                 }
                 if (user != null) {
-                    ResultSet rs = daoMess.getMessages("SELECT noti.*, user2.userName, uno.isDelete, uno.id AS 'unoID',"
-                            + "  CASE \n"
+                    ResultSet rs = daoMess.getMessages("SELECT\n"
+                            + "    noti.*, \n"
+                            + "    user2.userName, \n"
+                            + "    uno.isDelete AS 'unoDelete', \n"
+                            + "    uno.id AS 'unoID', \n"
+                            + "    debtors.isConfirm AS 'DebtConfirm', \n"
+                            + "    detail.isConfirm AS 'DetailConfirm',\n"
+                            + "    CASE \n"
                             + "        WHEN DATE(uno.createdAt) = DATE(NOW()) THEN\n"
                             + "            CONCAT(HOUR(TIMEDIFF(NOW(), uno.createdAt)), ' hour ', MINUTE(TIMEDIFF(NOW(), uno.createdAt)), ' minutes')\n"
                             + "        ELSE CONCAT(timestampdiff(DAY, uno.createdAt, NOW()), ' day')\n"
-                            + "    END AS 'timeSend' "
-                            + "FROM IS1704_ISP391_G2_1.User_notifications uno inner JOIN IS1704_ISP391_G2_1.Notifications noti ON uno.messageID = noti.id\n"
-                            + " INNER JOIN IS1704_ISP391_G2_1.Users user1 ON user1.id = uno.userID INNER JOIN IS1704_ISP391_G2_1.Users user2 ON user2.id = noti.senderID \n"
-                            + " WHERE user1.id = " + user.getUid() + " AND uno.isDelete = 0  "
-                            + "order by uno.createdAt desc");
+                            + "    END AS 'timeSend'\n"
+                            + "FROM \n"
+                            + "    User_notifications uno \n"
+                            + "INNER JOIN \n"
+                            + "    Notifications noti ON uno.messageID = noti.id\n"
+                            + "INNER JOIN \n"
+                            + "    Users user1 ON user1.id = uno.userID \n"
+                            + "INNER JOIN \n"
+                            + "    Users user2 ON user2.id = noti.senderID \n"
+                            + "LEFT JOIN \n"
+                            + "    debtors ON noti.messageType = 'Debtors' AND debtors.id = noti.note\n"
+                            + "LEFT JOIN \n"
+                            + "    debt_detail detail ON noti.messageType <> 'Debtors' AND detail.debtorID = debtors.id\n"
+                            + "WHERE \n"
+                            + "    uno.userID = " + user.getUid() + " AND uno.isDelete = 0\n"
+                            + "GROUP BY \n"
+                            + "    noti.id\n"
+                            + "ORDER BY \n"
+                            + "    uno.createdAt DESC;");
                     request.setAttribute("rs_noti", rs);
 
                 } else {
