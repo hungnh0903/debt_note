@@ -4,7 +4,6 @@
  */
 package dao;
 
-import com.oracle.wls.shaded.java_cup.runtime.Scanner;
 import entity.Users;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

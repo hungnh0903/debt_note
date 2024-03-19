@@ -265,7 +265,7 @@ public class DaoDebt {
     
     public ArrayList<Debtors> filterAndSortDebtors(int index, int uid, String keyword, String sortPartnerName, String sortTotalAmount, String sortCreateDate) {
         ArrayList<Debtors> debtorsList = new ArrayList<>();
-        String sql = "SELECT * FROM Debtors WHERE userID = ? ";
+        String sql = "SELECT * FROM Debtors WHERE userID = ? AND isConfirm = 1 ";
 
         if (keyword != null && !keyword.isEmpty()) {
             sql += "AND partnerName LIKE ? ";
@@ -320,8 +320,8 @@ public class DaoDebt {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 debtorsList.add(new Debtors(rs.getInt(1), rs.getInt(2), rs.getString(3),
-                        rs.getString(4), rs.getString(5), rs.getString(6),
-                        rs.getTimestamp(7), rs.getString(8), rs.getInt(9), rs.getTimestamp(10), rs.getString(11), rs.getString(12), rs.getDouble(13), rs.getInt(14)));
+                        rs.getString(4), rs.getString(5), rs.getString(6),  rs.getDouble(13),
+                        rs.getTimestamp(7), rs.getString(8), rs.getInt(9), rs.getTimestamp(10), rs.getString(11), rs.getString(12), rs.getInt(14), rs.getInt(15)));
             }
         } catch (SQLException e) {
             e.printStackTrace();

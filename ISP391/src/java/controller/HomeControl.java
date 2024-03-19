@@ -66,13 +66,9 @@ public class HomeControl extends HttpServlet {
                 if (messDebt == null) {
                     messDebt = "";
                 }
-<<<<<<< HEAD
+
                 if (name != null && !name.equals("")) {
                     listDebtor = daoUser.searchUser(name,user.getUserName());
-=======
-                if (name != null) {
-                    listDebtor = daoUser.searchUser(name, user.getUserName());
->>>>>>> main
                 } else {
                     name = "";
                 }
@@ -80,7 +76,7 @@ public class HomeControl extends HttpServlet {
                     count = daoDebt.totalDebtSearchByName(user.getUid(), keyword);
                     list = daoDebt.filterAndSortDebtors(index, user.getUid(), keyword, sortPartnerName, sortTotalAmount, sortCreateDate);
                 } else {
-                    list = daoDebt.filterAndSortDebtors(index, user.getUid(), "", sortPartnerName, sortTotalAmount, sortCreateDate);
+                    list = daoDebt.filterAndSortDebtors(index, user.getUid(), "", sortPartnerName, sortTotalAmount, "sortByCreateDateDesc");
                     count = daoDebt.totalDebtSearchByName(user.getUid(), "");
                 }
                 int endPage = count / 5;
