@@ -25,6 +25,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import dao.DaoDebt;
 import dao.DaoDebt_Details;
+import entity.Debt_Details;
 
 @WebServlet(name = "DebtController", urlPatterns = {"/DebtController"})
 public class DebtController extends HttpServlet {
@@ -215,6 +216,20 @@ public class DebtController extends HttpServlet {
             response.sendRedirect("HomeControl?name=" + name + "&messDebt=" + messDebt);
         }
         
+//        if (service.equals("confirmDebtor")) {
+//            int id = Integer.parseInt(request.getParameter("note"));
+//            String messType = request.getParameter("messageType");
+//            if (messType.equals("Debtors")) {
+//                daoDebt.updateConfirmDebtor(id);
+//            } else if (messType.equals("Debt")) {
+//                daoDebt_Detail.updateConfirmDebtDetail(id);
+//                daoDebt.updateConfirmDebtor(id);
+//            } else {
+//                response.sendRedirect("HomeControl");
+//            }
+//            response.sendRedirect("HomeControl");
+//        }
+
         if (service.equals("confirmDebtor")) {
             int id = Integer.parseInt(request.getParameter("note"));
             String messType = request.getParameter("messageType");
@@ -223,6 +238,21 @@ public class DebtController extends HttpServlet {
             } else if (messType.equals("Debt")) {
                 daoDebt_Detail.updateConfirmDebtDetail(id);
                 daoDebt.updateConfirmDebtor(id);
+                Debt_Details debtDetail = daoDebt_Detail.findDebtDetailByID(id);
+                // calculate for sender
+                Debtors debtor = daoDebt.getDebtor(debtDetail.getDeptId());
+                int status = debtDetail.getStatus();
+                double amount = debtDetail.getAmount();
+                if (status == 0) {
+                    amount = amount * -1;
+                } 
+                Double newTotalAmount = debtor.getTotalAmount() + amount;
+                int m = daoDebt_Detail.calTotalAmount(debtor.getDebtID(), newTotalAmount);
+                // calculate for reciver
+                daoDebt_Detail.updateConfirmDebtDetail(id+1);
+                Debtors debtorReciver = daoDebt.getDebtorByUserName(debtor.getUid(), debtor.getDebtorID());
+                double newTotalAmountReciver = newTotalAmount * -1;
+                int n = daoDebt_Detail.calTotalAmount(debtorReciver.getDebtID(), newTotalAmountReciver);
             } else {
                 response.sendRedirect("HomeControl");
             }
