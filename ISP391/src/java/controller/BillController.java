@@ -51,8 +51,10 @@ public class BillController extends HttpServlet {
         if (service.equals("confirmBill")) {
             int detailID = Integer.parseInt(request.getParameter("id"));
             Debt_Details debtDetail = daoDebtD.findDebtDetailByID(detailID);
+            Debtors debtorReciver = daoDebt.getDebtor(debtDetail.getDeptId());
+            Debtors debtorSender = daoDebt.getDebtorByUserName(debtorReciver.getUid(), debtorReciver.getDebtorID());
             RequestDispatcher dispath = request.getRequestDispatcher("BillController?service=infoBill&debtdetailID="
-                    + detailID + "&partnerName=&deptId=" + debtDetail.getDeptId());
+                    + detailID + "&partnerName= "+debtorSender.getPartnerName()+ "&deptId=" + debtDetail.getDeptId());
             dispath.forward(request, response);
         }
 

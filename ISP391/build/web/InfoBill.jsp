@@ -155,7 +155,7 @@
                 </div>
                 <div class="w3-col s8 w3-bar">
                     <span>Welcome<strong> <br> User: ${sessionScope.user.fullName}</strong></span><br>
-                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-envelope"></i></button>
+                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-bell" aria-hidden="true"></button>
                     <div id="dropdown-setting" class="dropdown-menu">
                         <%
                         ResultSet rs = (ResultSet)request.getAttribute("rs_noti");

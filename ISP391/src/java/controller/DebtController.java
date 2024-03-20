@@ -83,7 +83,7 @@ public class DebtController extends HttpServlet {
             } else {
                 String debtorUserID = request.getParameter("debtorUserID");
                 Users userDebtor = daoUser.getUser("SELECT * FROM Users WHERE id = " + debtorUserID);
-                Debtors debtorInList = daoDebt.getDebtorByUserName(userDebtor.getUid(), user.getUid());
+                Debtors debtorInList = daoDebt.getDebtorInList(userDebtor.getUid(), user.getUid());
                 // check this new debtor is exist in list
                 if (debtorInList != null) {
                     messDebt = "This debtor is already exist in your list";

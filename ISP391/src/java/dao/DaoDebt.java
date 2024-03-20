@@ -47,7 +47,7 @@ public class DaoDebt {
 
     public int totalDebtSearchByName(int userID, String keyword) {
         int n = 0;
-        String query = "SELECT COUNT(*) FROM Debtors WHERE userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
+        String query = "SELECT COUNT(*) FROM Debtors WHERE isConfirm = 1 AND userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);
@@ -229,6 +229,46 @@ public class DaoDebt {
         String query = "SELECT * "
                 + " FROM Debtors"
                 + " WHERE debtorID = ? AND userID = ?";
+
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(query);
+            ps.setInt(1, userDebtorID);
+            ps.setInt(2, userID);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int uid = rs.getInt("userID");
+                String partnerName = rs.getString("partnerName");
+                String partnerAddress = rs.getString("partnerAddress");
+                String partnerPhone = rs.getString("partnerPhone");
+                String partnerEmail = rs.getString("partnerEmail");
+                Timestamp createdDate = rs.getTimestamp("createdDate");
+                String createBy = rs.getString("createdBy");
+                int isDelete = rs.getInt("isDelete");
+                Timestamp deleteAt = rs.getTimestamp("deletedAt");
+                String deleteBy = rs.getString("deletedBy");
+                String description = rs.getString("description");
+                int debtorID = rs.getInt("debtorID");
+                Double totalAmount = rs.getDouble("totalAmount");
+                int isConfirm = rs.getInt("isConfirm");
+                debt = new Debtors(id, uid, partnerName, partnerAddress,
+                        partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
+                        isDelete, deleteAt, deleteBy, description, debtorID, isConfirm);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return debt;
+    }
+    
+    public Debtors getDebtorInList (int userDebtorID, int userID){
+        Debtors debt = null;
+        String query = "SELECT * "
+                + " FROM Debtors"
+                + " WHERE debtorID = ? AND userID = ? AND isConfirm = 1 ";
 
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(query);
