@@ -60,6 +60,73 @@
                 float: right;
                 padding-right: 50px;
             }
+            .pagination-bottom {
+                margin-top: 20px;
+                text-align: center;
+            }
+
+            .pagination-list {
+                list-style: none;
+                padding: 0;
+                display: flex;
+                align-items: center;
+            }
+
+            .page-item {
+                margin: 0 5px;
+            }
+
+            .page-link {
+                text-decoration: none;
+                color: black;
+                padding: 5px 10px;
+                border: 1px solid #ccc;
+                border-radius: 3px;
+            }
+
+            .page-item.active .page-link {
+                background-color: #ccc; /* Change to your desired active color */
+                border: 1px solid #ccc;
+            }
+
+            .page-link:hover {
+                background-color: #ccc;
+            }
+
+            .next-page {
+                background-color: #ccc;
+                color: black;
+            }
+            .pagination-bottom {
+                margin-top: 20px;
+            }
+
+            .-pagination {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .-previous, .-next {
+                flex: 1;
+            }
+
+            .-center {
+                flex: 2;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .-pageJump {
+                margin-right: 10px;
+            }
+
+            .-pageSizeOptions select {
+                padding: 8px;
+            }
+
+
         </style>
     <body>
         <div class="container">
@@ -70,13 +137,14 @@
                     <div class="row">                        
                         <div class="col-sm-3" style=" margin-top: 10px;">
                             <h2><b>Admin Control</b></h2>
+                            <h5>Total users: ${count}</h5>
                         </div>
                         <div class="col-sm-8 search-container">
-                            <form action="SearchAdmin" method="post" class="form-inline my-2 my-lg-0">
+                            <form action="admin" method="get" class="form-inline my-2 my-lg-0">
                                 <div id="search" class="col-lg-6 col-md-6 col-sm-12">
                                     <table>
-                                        <td><input value="${keep}" placeholder="SEARCH" type="text" name="search" style="background-color: #ffffff"/></td>
-                                        <td><button type="submit" name="submit" style="background-color: grey"><i style="color: white" class="fa fa-search"></i></button></td>
+                                        <td><input value="${keyword}" placeholder="SEARCH" type="text" name="search" style="background-color: #ffffff"/></td>
+                                        <td><button type="submit" style="background-color: grey"><i style="color: white" class="fa fa-search"></i></button></td>
                                     </table>
 
 
@@ -112,10 +180,9 @@
                     </thead>
                     </tr>
                     <tbody>
-                        <tr>
-                            <c:forEach items="${show}" var="o">
-                                <c:if test="${o.userName != sessionScope.user.userName}">
-                                <tr >
+                        <c:forEach items="${show}" var="o">
+                            <c:if test="${o.userName != sessionScope.user.userName}">
+                                <tr>
                                     <td>${o.uid}</td>      
                                     <td>${o.fullName}</td>  
                                     <td>${o.userName}</td>  
@@ -135,31 +202,85 @@
                                             <a href="#editEmployeeModal" class="edit" data-toggle="modal"
                                                data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
                                                data-address="${o.address}" data-phone="${o.phone}"
-                                               data-is-admin="${o.isAdmin}">
+                                               data-is-admin="${o.isAdmin}" >
                                                 <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
                                             </a>
-                                        </c:if>
-                                        <c:if test="${o.isDelete == 0}">
-                                            <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="Ban">&#xE872;</i></a>
+
+                                            <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}" >
+                                                <i class="material-icons" data-toggle="tooltip" title="Ban">&#xE872;</i>
+                                            </a>
+
                                         </c:if>                     
 
                                         <c:if test="${o.isDelete == 1}">
                                             <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="UnBan">&#xE5D5;</i></a>
                                         </c:if>
-                                    </td>   
+                                    </td>
                                 </tr>
                             </c:if>
                         </c:forEach>
-
-                        </tr>    
                     </tbody>
                 </table>    
+                <%
+                             int index = (Integer)request.getAttribute("index");
+                             int preIndex, nextIndex;
+                             int endPage = (Integer)request.getAttribute("endPage");
+                             // Logic để xác định cửa sổ trang hiện tại
+                             int windowSize = 10; // Số trang hiển thị trong một cửa sổ
+                             int windowStart = Math.max(1, index - windowSize / 2);
+                             int windowEnd = Math.min(windowStart + windowSize - 1, endPage);
 
+                             if (windowEnd - windowStart < windowSize) {
+                                 windowStart = Math.max(1, windowEnd - windowSize + 1);
+                             }
+                        
+                             if (index == 0 || index == 1) {
+                                 preIndex = 1;
+                             } else {
+                                 preIndex = index - 1;
+                             }
+                        
+                             if (index == endPage) {
+                                 nextIndex = endPage;
+                             } else {
+                                 nextIndex = index + 1;
+                             }
+                %>
 
+                <div class="pagination-bottom">
+                    <div class="-pagination">
+                        <ul class="pagination-list">
+                            <li class="page-item">
+                                <a href="admin?index=1&search=${keyword}" class="page-link">First</a>
+                            </li>
+                            <li class="page-item">
+                                <a href="admin?index=<%=preIndex%>&search=${keyword}" class="page-link">Previous</a>
+                            </li>
+
+                            <div class="-center">
+                                <ul class="pagination-list">
+                                    <% for (int i = windowStart; i <= windowEnd; i++) { %>
+                                    <li class="page-item <%= (i == index) ? "active" : "" %>">
+                                        <a href="admin?index=<%=i%>&search=${keyword}" class="page-link"><%=i%></a>
+                                    </li>
+                                    <% } %>
+                                </ul>
+                            </div>
+
+                            <li class="page-item">
+                                <a href="admin?index=<%=nextIndex%>&search=${keyword}" class="page-link">Next</a>
+                            </li>
+                            <li class="page-item">
+                                <a href="admin?index=<%=endPage%>&search=${keyword}" class="page-link">Last</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
 
         <script src="js/manager.js" type="text/javascript"></script>
+
 
 
         <div id="editEmployeeModal" class="modal fade">
@@ -246,7 +367,7 @@
             $(document).ready(function () {
                 $('.switch-checkbox').change(function () {
                     var isChecked = $(this).prop('checked');
-                    $('input[name="isAdmin"]').val(isChecked ? 1 : 0);
+                    $('input[name="isAdmin"]').val(isChecked ? "on" : "");
                 });
             });
         </script>
@@ -278,7 +399,7 @@
                 $('.delete').on('click', function () {
                     var username = $(this).data('username');
                     $('input[name="userName"]').val(username);
-                    $('#DeleteConfirm').modal('show');
+                    $('#deleteConfirm').modal('show');
                 });
             });
         </script>

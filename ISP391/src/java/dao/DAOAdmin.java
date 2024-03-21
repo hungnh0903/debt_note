@@ -53,6 +53,24 @@ public class DAOAdmin {
         return vector;
     }
 
+    public int totalUser(String user) {
+        int n = 0;
+        String query = "SELECT COUNT(*) FROM Users where userName like '%" + user + "%' ";
+        try {
+            Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            ResultSet rs = state.executeQuery(query);
+
+            while (rs.next()) {
+                n = rs.getInt(1);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+        return n;
+    }
+
     public int updateAdmin(String fullname, String userName, String address, String phone, int isAdmin) {
         int n = 0;
         String sql = "UPDATE Users "
@@ -111,13 +129,15 @@ public class DAOAdmin {
         return null;
     }
 
-    public Vector<Users> searchUser(String user) {
+    public Vector<Users> searchUser(String user, int index) {
         Vector<Users> vector = new Vector<>();
         try {
             String sql = "select * from Users "
-                    + "where `userName` like ?";
+                    + "where `userName` like ?"
+                    + " LIMIT ?, 10";
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
             ps.setString(1, "%" + user + "%");
+            ps.setInt(2, (index - 1) * 10);
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
@@ -146,7 +166,7 @@ public class DAOAdmin {
             db.closeConnection();
         }
     }
-    
+
     public int totalFeedback() {
         int n = 0;
         String query = "SELECT COUNT(*) FROM feedback";
@@ -186,7 +206,7 @@ public class DAOAdmin {
         }
         return list;
     }
-    
+
     public int sendFeedback(String text, int uid) {
         int n = 0;
         String sql = "insert into feedback ( description, isDelete, userID) values (?,0,?);";
@@ -213,5 +233,11 @@ public class DAOAdmin {
 
         int n = dao.totalFeedback();
         System.out.println(n);
+
+        System.out.println("Total users: " + dao.totalUser("a"));
+        Vector<Users> list = dao.searchUser("a", 2);
+        for (Users users : list) {
+            System.out.println(users);
+        }
     }
 }
