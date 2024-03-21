@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet,entity.Debtors,entity.Debt_Details,entity.Users" %>
+<%@page import="entity.User_Notification,java.util.Vector,java.sql.ResultSet,entity.Debtors,entity.Debt_Details" %>
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
@@ -52,7 +52,6 @@
                          >                       
                         <%                            
                             ResultSet rs = (ResultSet) request.getAttribute("rs_noti");
-                            Users user = (Users)session.getAttribute("user");
                             if (rs != null) {
                                 while (rs.next()) {
                                     String messageType = rs.getString("messageType");
@@ -69,8 +68,7 @@
                                         <p class="mess_content"><%=rs.getString("messageContent")%></p>
                                         <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p></a>
                                     <input type="hidden" id="note" value="<%=rs.getString("note")%>">
-                                    <input type="text" id="unoID" value="<%=rs.getInt("userID")%>">
-                                    <%if (rs.getInt("DebtConfirm") == 0) {%>                                    
+                                    <%if (rs.getInt("DebtConfirm") == 0) {%>
                                     <button onclick="confirmAction(document.getElementById('note').value, '<%=rs.getString("messageType")%>', '<%=rs.getString("unoID")%>')">Confirm</button>
                                     <%}%>
                                     <script>
