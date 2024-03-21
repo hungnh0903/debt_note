@@ -83,7 +83,7 @@ public class DebtController extends HttpServlet {
             } else {
                 String debtorUserID = request.getParameter("debtorUserID");
                 Users userDebtor = daoUser.getUser("SELECT * FROM Users WHERE id = " + debtorUserID);
-                Debtors debtorInList = daoDebt.getDebtorByUserName(userDebtor.getUid(), user.getUid());
+                Debtors debtorInList = daoDebt.getDebtorInList(userDebtor.getUid(), user.getUid());
                 // check this new debtor is exist in list
                 if (debtorInList != null) {
                     messDebt = "This debtor is already exist in your list";
@@ -234,7 +234,11 @@ public class DebtController extends HttpServlet {
             int id = Integer.parseInt(request.getParameter("note"));
             String messType = request.getParameter("messageType");
             if (messType.equals("Debtors")) {
+                Debtors debtor = daoDebt.getDebtor(id);
+                Debtors debtorReciever = daoDebt.getDebtorByUserName(debtor.getDebtorID(), debtor.getUid());
                 daoDebt.updateConfirmDebtor(id);
+                daoDebt.updateConfirmDebtor(debtorReciever.getDebtID());
+                
             } else if (messType.equals("Debt")) {
                 daoDebt_Detail.updateConfirmDebtDetail(id);
                 daoDebt.updateConfirmDebtor(id);

@@ -51,8 +51,7 @@ public class DownloadServlet extends HttpServlet {
 
                 // Retrieve file content stream from database
                 // Retrieve file content stream from database
-                byte[] fileContent = debtDetail.getPath();
-                InputStream inputStream = new ByteArrayInputStream(fileContent);
+                String fileContent = debtDetail.getPath();
                 OutputStream outputStream = response.getOutputStream();
                 byte[] buffer = new byte[1024];
                 int bytesRead;

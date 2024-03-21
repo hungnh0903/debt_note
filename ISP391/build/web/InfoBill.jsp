@@ -155,7 +155,7 @@
                 </div>
                 <div class="w3-col s8 w3-bar">
                     <span>Welcome<strong> <br> User: ${sessionScope.user.fullName}</strong></span><br>
-                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-envelope"></i></button>
+                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-bell" aria-hidden="true"></button>
                     <div id="dropdown-setting" class="dropdown-menu">
                         <%
                         ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
@@ -504,7 +504,7 @@
                             <div class="modal-body">
                                 <div class="bill-header">
                                     <h2>Bill Information</h2>
-                                    <div id="el2"><p class="medium text-muted m-3">ID: ${deptRepayId}</p></div>
+<!--                                    <div id="el2"><p class="medium text-muted m-3">ID: ${deptRepayId}</p></div>-->
                                 </div>
                                 <div class="bill-details">
                                     <div class="form-group">

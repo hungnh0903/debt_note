@@ -113,7 +113,7 @@
                 </div>
                 <div class="w3-col s8 w3-bar">
                     <span>Welcome<strong> <br> User: ${sessionScope.user.fullName}</strong></span><br>
-                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-envelope"></i></button>
+                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-bell" aria-hidden="true"></button>
                     <div id="dropdown-setting" class="dropdown-menu">
                         <%
                         ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
@@ -396,7 +396,7 @@
                                                         <table class="w3-table w3-striped w3-bordered w3-border w3-hoverable w3-white">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>ID</th>
+                                                                    <!--<th>ID</th>-->
                                                                     <th>Type</th>
                                                                     <th>Amount</th>
                                                                     <th>Created Date</th>
@@ -507,7 +507,7 @@
                                                             <c:forEach items="${listt}" var="o">
 
                                                                 <tr>
-                                                                    <td>${o.deptRepayId}</td>
+                                                                    <!--<td>${o.deptRepayId}</td>-->
                                                                     <td>${o.status == 1 ? "Debit" : "Credit"}</td>
                                                                     <td>${String.format("%,.0f", o.amount)} VND</td>
                                                                     <td>${o.createdDate}</td>

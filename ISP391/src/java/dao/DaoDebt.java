@@ -137,7 +137,7 @@ public class DaoDebt {
         return n;
     }
 
-    public int updateDebt(Debtors debt){
+    public int updateDebt(Debtors debt) {
         int n = 0;
         String sql = "UPDATE Debtors "
                 + "SET partnerName = ? "
@@ -146,7 +146,7 @@ public class DaoDebt {
                 + ", partnerEmail = ?"
                 + ", description = ? "
                 + "  WHERE id = ?";
-        
+
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
             pre.setString(1, debt.getPartnerName());
@@ -163,13 +163,13 @@ public class DaoDebt {
         }
         return n;
     }
-    
-    public int deleteDebt(Debtors debt){
+
+    public int deleteDebt(Debtors debt) {
         int n = 0;
         String sql = "UPDATE Debtors "
                 + "  SET isDelete = ? "
                 + "  WHERE id = ?";
-        
+
         try {
             PreparedStatement pre = db.getConnection().prepareStatement(sql);
             pre.setInt(1, debt.getIsDelete());
@@ -182,7 +182,7 @@ public class DaoDebt {
         }
         return n;
     }
-    
+
     public Debtors getDebtor(int debtID) {
         Debtors debt = new Debtors();
         String query = "SELECT * "
@@ -212,8 +212,7 @@ public class DaoDebt {
                 debt = new Debtors(id, uid, partnerName, partnerAddress,
                         partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
                         isDelete, deleteAt, deleteBy, description, debtorID, isConfirm);
-                
-                
+
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
@@ -223,8 +222,8 @@ public class DaoDebt {
 
         return debt;
     }
-    
-    public Debtors getDebtorByUserName (int userDebtorID, int userID){
+
+    public Debtors getDebtorByUserName(int userDebtorID, int userID) {
         Debtors debt = null;
         String query = "SELECT * "
                 + " FROM Debtors"
@@ -263,10 +262,58 @@ public class DaoDebt {
 
         return debt;
     }
-    
+
+    public Debtors getDebtorInList(int userDebtorID, int userID) {
+        Debtors debt = null;
+        String query = "SELECT * "
+                + " FROM Debtors"
+                + " WHERE debtorID = ? AND userID = ? AND isConfirm = 1 ";
+
+        try {
+            PreparedStatement ps = db.getConnection().prepareStatement(query);
+            ps.setInt(1, userDebtorID);
+            ps.setInt(2, userID);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                int uid = rs.getInt("userID");
+                String partnerName = rs.getString("partnerName");
+                String partnerAddress = rs.getString("partnerAddress");
+                String partnerPhone = rs.getString("partnerPhone");
+                String partnerEmail = rs.getString("partnerEmail");
+                Timestamp createdDate = rs.getTimestamp("createdDate");
+                String createBy = rs.getString("createdBy");
+                int isDelete = rs.getInt("isDelete");
+                Timestamp deleteAt = rs.getTimestamp("deletedAt");
+                String deleteBy = rs.getString("deletedBy");
+                String description = rs.getString("description");
+                int debtorID = rs.getInt("debtorID");
+                Double totalAmount = rs.getDouble("totalAmount");
+                int isConfirm = rs.getInt("isConfirm");
+                debt = new Debtors(id, uid, partnerName, partnerAddress,
+                        partnerPhone, partnerEmail, totalAmount, createdDate, createBy,
+                        isDelete, deleteAt, deleteBy, description, debtorID, isConfirm);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            db.closeConnection();
+        }
+
+        return debt;
+    }
+
     public ArrayList<Debtors> filterAndSortDebtors(int index, int uid, String keyword, String sortPartnerName, String sortTotalAmount, String sortCreateDate) {
         ArrayList<Debtors> debtorsList = new ArrayList<>();
-        String sql = "SELECT * FROM Debtors WHERE userID = ? AND isConfirm = 1 ";
+        String sql = "SELECT * FROM\n"
+                + " (SELECT d1.*\n"
+                + " FROM debtors d1 INNER JOIN debtors d2\n"
+                + " ON d1.userID = d2.debtorID AND d1.debtorID = d2.userID AND d1.isConfirm = d2.isConfirm AND d1.isConfirm= 1\n"
+                + " AND d1.userID = ?\n"
+                + " UNION\n"
+                + " SELECT *\n"
+                + " FROM debtors d\n"
+                + " WHERE d.userID = ? AND isConfirm = 1 AND debtorID = 0) AS TB ";
 
         if (keyword != null && !keyword.isEmpty()) {
             sql += "AND partnerName LIKE ? ";
@@ -315,13 +362,14 @@ public class DaoDebt {
 
         try ( PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
             ps.setInt(1, uid);
+            ps.setInt(2, uid);
             if (keyword != null && !keyword.isEmpty()) {
-                ps.setString(2, "%" + keyword + "%");
+                ps.setString(3, "%" + keyword + "%");
             }
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 debtorsList.add(new Debtors(rs.getInt(1), rs.getInt(2), rs.getString(3),
-                        rs.getString(4), rs.getString(5), rs.getString(6),  rs.getDouble(13),
+                        rs.getString(4), rs.getString(5), rs.getString(6), rs.getDouble(13),
                         rs.getTimestamp(7), rs.getString(8), rs.getInt(9), rs.getTimestamp(10), rs.getString(11), rs.getString(12), rs.getInt(14), rs.getInt(15)));
             }
         } catch (SQLException e) {
@@ -330,7 +378,7 @@ public class DaoDebt {
 
         return debtorsList;
     }
-    
+
     public void updateConfirmDebtor(int id) {
         try {
             // Cập nhật trạng thái là 1
@@ -345,8 +393,6 @@ public class DaoDebt {
             db.closeConnection();
         }
     }
-
-    
 
     public Vector<Debtors> getAllDebt(String sql) {
         Vector<Debtors> vector = new Vector<>();
@@ -385,8 +431,6 @@ public class DaoDebt {
             return debtList.get(0);
         }
     }
-
-    
 
     //delete debtor not confirm 
     public int deleteDebtor(int id) {

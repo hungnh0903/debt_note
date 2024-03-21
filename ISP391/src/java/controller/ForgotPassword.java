@@ -90,8 +90,8 @@ public class ForgotPassword extends HttpServlet {
                     request.getRequestDispatcher("ForgotPassword.jsp").forward(request, response);
                 } else {
                     String toEmail = user.getEmail();
-                    String fromEmail = "hungbluebanana@gmail.com";
-                    String password = "ciyp rkbl awio fkdg";
+                    String fromEmail = "botemailcode@gmail.com";
+                    String password = "qioj cduo nnxa rpxl";
 
                     try {
                         // config email

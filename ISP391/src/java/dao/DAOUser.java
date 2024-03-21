@@ -230,7 +230,7 @@ public class DAOUser {
 
     public ArrayList<Users> searchUser(String name, String userName) {
         ArrayList<Users> list = new ArrayList<>();
-        String sql = "select * from Users WHERE userName LIKE '%" + name + "%' AND userName != '" + userName + "'";
+        String sql = "select * from Users WHERE isDelete = 0 and userName LIKE '%" + name + "%' AND userName != '" + userName + "'";
         try {
 
             PreparedStatement ps = db.getConnection().prepareStatement(sql);
@@ -247,7 +247,6 @@ public class DAOUser {
         } finally {
             db.closeConnection();
         }
-
         return list;
     }
     
