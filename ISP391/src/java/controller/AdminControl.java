@@ -36,23 +36,44 @@ public class AdminControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         DAOAdmin dao = new DAOAdmin();
-        Vector<Users> str = dao.viewUsers();
+        String keyword = request.getParameter("search");
+        String indexStr = request.getParameter("index");
+        Vector<Users> str = null;
+        int index, count;
+        if (indexStr == null) {
+            index = 1;
+        } else {
+            index = Integer.parseInt(indexStr);
+        }
+        if (keyword != null && !keyword.isEmpty()) {
+            count = dao.totalUser(keyword);
+            str = dao.searchUser(keyword, index);
+        } else {
+            count = dao.totalUser("");
+            str = dao.searchUser("", index);
+        }
+        int endPage = count / 10;
+        if (count % 10 != 0) {
+            endPage++;
+        }
         HttpSession session = request.getSession();
         session.setAttribute("info", str);
         request.setAttribute("show", str);
+        request.setAttribute("count", count);
+        request.setAttribute("keyword", keyword);
+        request.setAttribute("index", index);
+        request.setAttribute("endPage", endPage);
         Users userList = (Users) session.getAttribute("user");
         int isAdmin = userList.getIsAdmin();
         int isDelete = userList.getIsDelete();
-        if(isAdmin == 1 && isDelete == 0){
-        request.getRequestDispatcher("AdminControl.jsp").forward(request, response);
-        }else if ( isDelete == 1){
-        request.getRequestDispatcher("Login.jsp").forward(request, response);
+        if (isAdmin == 1 && isDelete == 0) {
+            request.getRequestDispatcher("AdminControl.jsp").forward(request, response);
+        } else if (isDelete == 1) {
+            request.getRequestDispatcher("Login.jsp").forward(request, response);
         } else {
             request.getRequestDispatcher("Home.jsp").forward(request, response);
-        }         
+        }
     }
-            
-    
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
