@@ -3,14 +3,15 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/web/historyBill.jsp</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/src/java/controller/AdminControl.java</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/src/java/controller/EditAdmin.java</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/web/AdminControl.jsp</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/src/java/dao/DAOAdmin.java</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/src/java/controller/HomeControl.java</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/src/java/dao/DaoDebt.java</file>
-            <file>file:/D:/Documents/Java/git_isp391_nhom2/ISP391/web/Home.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/InfoBill.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/historyBill.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/Home.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/AddDebt.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/ForgotPassword.jsp</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/controller/ForgotPassword.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/controller/BillController.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/src/java/controller/DebtController.java</file>
+            <file>file:/D:/ss5/isp392/lab/git_isp391_nhom2/ISP391/web/Bill.jsp</file>
         </group>
     </open-files>
 </project-private>

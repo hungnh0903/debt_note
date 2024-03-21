@@ -410,7 +410,6 @@
                                                                 <input type="hidden" name="deptId" value="${deptId}">
                                                                 <input type="hidden" name="partnerName" value="${partnerName}">
                                                                 <tr>
-                                                                    <td></td>
                                                                     <td><select name="sortByStatus">
                                                                             <option value="" selected disabled hidden>All</option>
                                                                             <option value="Debit" ${sortByStatus == "Debit" ? "selected" : ""}>Debit</option>
