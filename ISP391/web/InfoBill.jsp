@@ -504,7 +504,7 @@
                             <div class="modal-body">
                                 <div class="bill-header">
                                     <h2>Bill Information</h2>
-                                    <div id="el2"><p class="medium text-muted m-3">ID: ${deptRepayId}</p></div>
+<!--                                    <div id="el2"><p class="medium text-muted m-3">ID: ${deptRepayId}</p></div>-->
                                 </div>
                                 <div class="bill-details">
                                     <div class="form-group">
