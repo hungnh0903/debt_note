@@ -102,7 +102,7 @@ public class DebtController extends HttpServlet {
                     }
                     // add user infor to debtor
                     Debtors debtOfDebtor = new Debtors(0, userDebtor.getUid(), user.getFullName(), user.getAddress(), user.getPhone(), user.getEmail(),
-                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid(), 0);
+                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid(), 1);
                     int m = daoDebt.addDebt(debtOfDebtor);
                     Debtors debtor = daoDebt.selectDebtorId(debtOfDebtor.getUid(), debtOfDebtor.getCreatedDate());                    
                     if (debtor != null) {
@@ -234,7 +234,10 @@ public class DebtController extends HttpServlet {
             int id = Integer.parseInt(request.getParameter("note"));
             String messType = request.getParameter("messageType");
             if (messType.equals("Debtors")) {
+                Debtors debtor = daoDebt.getDebtor(id);
+                Debtors debtorReciever = daoDebt.getDebtorByUserName(debtor.getDebtorID(), debtor.getUid());
                 daoDebt.updateConfirmDebtor(id);
+                daoDebt.updateConfirmDebtor(debtorReciever.getDebtID());
             } else if (messType.equals("Debt")) {
                 daoDebt_Detail.updateConfirmDebtDetail(id);
                 daoDebt.updateConfirmDebtor(id);
