@@ -340,7 +340,6 @@ public class BillController extends HttpServlet {
 //                        + debtDetail.getDeptRepayId() + "&partnerName=&deptId=" + debtDetail.getDeptId());
 //                rd.forward(request, response);
                 // calculate total amount in Debtor
-                response.sendRedirect("HomeControl");
             }
         }
 

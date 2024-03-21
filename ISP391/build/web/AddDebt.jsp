@@ -86,6 +86,7 @@
                                             <table class="data-table">
                                                 <thead>
                                                     <tr>
+                                                        <th>User Name</th>
                                                         <th>Name</th>
                                                         <th>Address</th>
                                                         <th>Phone number</th>
@@ -97,6 +98,7 @@
                                                 <tbody>
                                                     <c:forEach items="${listDebtor}" var="o">
                                                         <tr>
+                                                            <td>${o.userName}</td>
                                                             <td>${o.fullName}</td>
                                                             <td>${o.address}</td>
                                                             <td>${o.phone}</td>
