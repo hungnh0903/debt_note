@@ -35,8 +35,15 @@ public class SearchAdmin extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         String search = request.getParameter("search");
+        String indexStr = request.getParameter("index");
+        int index;
+        if (indexStr == null) {
+                    index = 1;
+                } else {
+                    index = Integer.parseInt(indexStr);
+                }
         DAOAdmin daoA = new DAOAdmin();
-        Vector<Users> vec = daoA.searchUser(search);
+        Vector<Users> vec = daoA.searchUser(search, index);
         request.setAttribute("show", vec);
         request.setAttribute("keep", search);
         request.getRequestDispatcher("AdminControl.jsp").forward(request, response);        

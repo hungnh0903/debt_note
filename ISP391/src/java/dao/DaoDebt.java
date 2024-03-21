@@ -47,7 +47,7 @@ public class DaoDebt {
 
     public int totalDebtSearchByName(int userID, String keyword) {
         int n = 0;
-        String query = "SELECT COUNT(*) FROM Debtors WHERE userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
+        String query = "SELECT COUNT(*) FROM Debtors WHERE isConfirm = 1 AND userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);

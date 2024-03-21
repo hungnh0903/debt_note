@@ -37,6 +37,7 @@
                                     <div class="card-header">
                                         <div class="pull-left">
                                             <div id="el1"><h3 class="mb-0">FeedBack</h3></div>
+                                            <div><h8>Total feedback: ${count}</h8></div>
                                         </div>
                                         <div class="pull-right">
                                             <a href="HomeControl"><button type="button" class="btn btn-secondary"><b>X</b></button></a>
