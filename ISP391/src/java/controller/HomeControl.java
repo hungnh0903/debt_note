@@ -88,7 +88,7 @@ public class HomeControl extends HttpServlet {
                             + "    noti.*, \n"
                             + "    user2.userName, \n"
                             + "    uno.isDelete AS 'unoDelete', \n"
-                            + "    uno.id AS 'unoID', \n"
+                            + "    uno.id AS 'unoID',\n"
                             + "    debtors.isConfirm AS 'DebtConfirm', \n"
                             + "    detail.isConfirm AS 'DetailConfirm',\n"
                             + "    CASE \n"
@@ -129,6 +129,7 @@ public class HomeControl extends HttpServlet {
                             + " order by uno.createdAt desc;");
                     request.setAttribute("rs_noti", rs);
                 }
+                
                 request.setAttribute("keyword", keyword);
                 request.setAttribute("index", index);
                 request.setAttribute("list", list);

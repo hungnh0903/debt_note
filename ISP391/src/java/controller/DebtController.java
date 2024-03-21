@@ -234,7 +234,11 @@ public class DebtController extends HttpServlet {
             int id = Integer.parseInt(request.getParameter("note"));
             String messType = request.getParameter("messageType");
             if (messType.equals("Debtors")) {
+                Debtors debtor = daoDebt.getDebtor(id);
+                Debtors debtorReciever = daoDebt.getDebtorByUserName(debtor.getDebtorID(), debtor.getUid());
                 daoDebt.updateConfirmDebtor(id);
+                daoDebt.updateConfirmDebtor(debtorReciever.getDebtID());
+                
             } else if (messType.equals("Debt")) {
                 daoDebt_Detail.updateConfirmDebtDetail(id);
                 daoDebt.updateConfirmDebtor(id);

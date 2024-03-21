@@ -25,7 +25,7 @@ public class Debt_Details {
     private int status;
     private int isConfirm;
     private String fileName;
-    private byte[] path;
+    private String path;
 
     public Debt_Details() {
     }
@@ -39,7 +39,7 @@ public class Debt_Details {
         this.isConfirm = isConfirm;
     }
 
-    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm, String fileName, byte[] path) {
+    public Debt_Details(int deptRepayId, int deptId, double amount, String description, Timestamp createdDate, String createBy, int isDelete, String deleteBy, Timestamp deleteAt, int status, int isConfirm, String fileName, String path) {
         this.deptRepayId = deptRepayId;
         this.deptId = deptId;
         this.amount = amount;
@@ -54,6 +54,8 @@ public class Debt_Details {
         this.fileName = fileName;
         this.path = path;
     }
+
+    
 
     
 
@@ -155,13 +157,13 @@ public class Debt_Details {
         this.fileName = fileName;
     }
 
-    public byte[] getPath() {
+    public String getPath() {
         return path;
     }
 
-    public void setPath(byte[] path) {
+    public void setPath(String path) {
         this.path = path;
-    }
+    }    
 
     @Override
     public String toString() {

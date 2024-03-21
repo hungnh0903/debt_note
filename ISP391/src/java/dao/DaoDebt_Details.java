@@ -47,7 +47,7 @@ public class DaoDebt_Details {
             pre.setInt(10, deptR.getStatus());
             pre.setInt(11, deptR.getIsConfirm());
             pre.setString(12, deptR.getFileName());
-            pre.setBytes(13, deptR.getPath());
+            pre.setString(13, deptR.getPath());
             n = pre.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -217,7 +217,7 @@ public class DaoDebt_Details {
                 historyList.add(new Debt_Details(rs.getInt("id"), rs.getInt("debtorID"), rs.getDouble("amount"),
                         rs.getString("description"), rs.getTimestamp("createdDate"), rs.getString("createdBy"),
                         rs.getInt("isDelete"), rs.getString("deletedBy"), rs.getTimestamp("deletedAt"),
-                        rs.getInt("type"), rs.getInt("isConfirm"), rs.getString("fileName"), rs.getBytes("path")));
+                        rs.getInt("type"), rs.getInt("isConfirm"), rs.getString("fileName"), rs.getString("path")));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -316,7 +316,7 @@ public class DaoDebt_Details {
                 vector.add(new Debt_Details(rs.getInt("id"), rs.getInt("debtorID"), rs.getDouble("amount"),
                         rs.getString("description"), rs.getTimestamp("createdDate"), rs.getString("createdBy"),
                         rs.getInt("isDelete"), rs.getString("deletedBy"), rs.getTimestamp("deletedAt"),
-                        rs.getInt("type"), rs.getInt("isConfirm"), rs.getString("fileName"), rs.getBytes("path")));
+                        rs.getInt("type"), rs.getInt("isConfirm"), rs.getString("fileName"), rs.getString("path")));
             }
         } catch (SQLException ex) {
             Logger.getLogger(DAOUser.class.getName()).log(Level.SEVERE, null, ex);

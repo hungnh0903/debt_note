@@ -497,7 +497,7 @@
 
                                                             <div class="form-group mt-1">
                                                                 <label class="form-control-placeholder" for="upload">Upload file</label>
-                                                                <input name="file" type="file" class="form-control">
+                                                                <input name="uploadFile" type="file" class="form-control">
                                                             </div>
 
                                                             <p class ="text-danger">${mess2}</p>
