@@ -123,7 +123,7 @@ public class BillController extends HttpServlet {
                 listt = daoDebtD.sortHistoryList(indexHistory, deptId, sortByStatus, sortByAmount, sortCreateDate);
                 countt = daoDebtD.totalDebtDetailAfterFilter(deptId, sortByStatus, sortByAmount, sortCreateDate);
             } else {
-                listt = daoDebtD.sortHistoryList(indexHistory, deptId, null, null, null);
+                listt = daoDebtD.sortHistoryList(indexHistory, deptId, null, null, "sortByCreateDateDesc");
                 countt = daoDebtD.totalDebtDetailAfterFilter(deptId, sortByStatus, sortByAmount, sortCreateDate);
             }
 
@@ -151,7 +151,7 @@ public class BillController extends HttpServlet {
             request.setAttribute("sortCreateDate", sortCreateDate);
 
             // Chuyển hướng đến trang historyBill.jsp để hiển thị kết quả
-            RequestDispatcher dispath = request.getRequestDispatcher("HistoryBill.jsp");
+            RequestDispatcher dispath = request.getRequestDispatcher("historyBill.jsp");
             dispath.forward(request, response);
         }
 
@@ -254,7 +254,8 @@ public class BillController extends HttpServlet {
 
                     // add debt note in debt_detail                
                     int n = daoDebtD.addDebtRepayment(debtR);
-
+                    response.sendRedirect("HomeControl");
+                    
                     // CREATE BILL FOR USER USE SYSTEM
                 } else {
                     // code của trang
@@ -269,7 +270,7 @@ public class BillController extends HttpServlet {
                         if (!Files.exists(Paths.get(realPath))) {
                             Files.createDirectory(Paths.get(realPath));
                         }
-                         part.write(realPath+"/"+fileName);
+//                        part.write(realPath+"/"+fileName);
 //                        InputStream input = part.getInputStream();
 //                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
 //                        byte[] buffer = new byte[1024];

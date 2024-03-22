@@ -65,7 +65,7 @@
 
                                             <div class="card-header">
                                                 <div class="pull-left">
-                                                    <h3 class="mb-0">Create new debt</h3>
+                                                    <h3 class="mb-0">Create new debtor</h3>
                                                 </div>
                                                 <div class="pull-right"></div>
                                             </div>

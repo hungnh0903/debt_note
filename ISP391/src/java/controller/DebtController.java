@@ -102,7 +102,7 @@ public class DebtController extends HttpServlet {
                     }
                     // add user infor to debtor
                     Debtors debtOfDebtor = new Debtors(0, userDebtor.getUid(), user.getFullName(), user.getAddress(), user.getPhone(), user.getEmail(),
-                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid(), 0);
+                            0, createdDate, user.getUserName(), 0, null, null, null, user.getUid(), 1);
                     int m = daoDebt.addDebt(debtOfDebtor);
                     Debtors debtor = daoDebt.selectDebtorId(debtOfDebtor.getUid(), debtOfDebtor.getCreatedDate());                    
                     if (debtor != null) {
@@ -215,29 +215,17 @@ public class DebtController extends HttpServlet {
             messDebt = "  ";
             response.sendRedirect("HomeControl?name=" + name + "&messDebt=" + messDebt);
         }
-        
-//        if (service.equals("confirmDebtor")) {
-//            int id = Integer.parseInt(request.getParameter("note"));
-//            String messType = request.getParameter("messageType");
-//            if (messType.equals("Debtors")) {
-//                daoDebt.updateConfirmDebtor(id);
-//            } else if (messType.equals("Debt")) {
-//                daoDebt_Detail.updateConfirmDebtDetail(id);
-//                daoDebt.updateConfirmDebtor(id);
-//            } else {
-//                response.sendRedirect("HomeControl");
-//            }
-//            response.sendRedirect("HomeControl");
-//        }
 
         if (service.equals("confirmDebtor")) {
             int id = Integer.parseInt(request.getParameter("note"));
             String messType = request.getParameter("messageType");
             if (messType.equals("Debtors")) {
-                Debtors debtor = daoDebt.getDebtor(id);
-                Debtors debtorReciever = daoDebt.getDebtorByUserName(debtor.getDebtorID(), debtor.getUid());
+                // create debtor for sender
                 daoDebt.updateConfirmDebtor(id);
-                daoDebt.updateConfirmDebtor(debtorReciever.getDebtID());
+                // create debtor for reciver 
+                Debtors debtorSender = daoDebt.getDebtor(id);
+                Debtors debtorReciver = daoDebt.getDebtorByUserName(debtorSender.getUid(), debtorSender.getDebtorID());
+                daoDebt.updateConfirmDebtor(debtorReciver.getDebtID());
                 
             } else if (messType.equals("Debt")) {
                 daoDebt_Detail.updateConfirmDebtDetail(id);

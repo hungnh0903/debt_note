@@ -47,7 +47,16 @@ public class DaoDebt {
 
     public int totalDebtSearchByName(int userID, String keyword) {
         int n = 0;
-        String query = "SELECT COUNT(*) FROM Debtors WHERE isConfirm = 1 AND userID = " + userID + " and ( partnerName like '%" + keyword + "%' )";
+        String query = "SELECT COUNT(*) FROM "
+                + " (SELECT d1.*"
+                + " FROM debtors d1 INNER JOIN debtors d2"
+                + " ON d1.userID = d2.debtorID AND d1.debtorID = d2.userID AND d1.isConfirm = d2.isConfirm AND d1.isConfirm= 1"
+                + " AND d1.userID = "+userID
+                + " UNION"
+                + " SELECT *"
+                + " FROM debtors d"
+                + " WHERE d.userID = " + userID +" AND isConfirm = 1 AND debtorID = 0) AS TB "
+                + "WHERE partnerName like '%" + keyword + "%'";
         try {
             Statement state = db.getConnection().createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ResultSet rs = state.executeQuery(query);
@@ -187,7 +196,7 @@ public class DaoDebt {
         Debtors debt = new Debtors();
         String query = "SELECT * "
                 + " FROM Debtors"
-                + " WHERE id = ? AND isConfirm != 0 ";
+                + " WHERE id = ? AND isConfirm != 0";
 
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(query);
@@ -305,18 +314,18 @@ public class DaoDebt {
 
     public ArrayList<Debtors> filterAndSortDebtors(int index, int uid, String keyword, String sortPartnerName, String sortTotalAmount, String sortCreateDate) {
         ArrayList<Debtors> debtorsList = new ArrayList<>();
-        String sql = "SELECT * FROM\n"
-                + " (SELECT d1.*\n"
-                + " FROM debtors d1 INNER JOIN debtors d2\n"
-                + " ON d1.userID = d2.debtorID AND d1.debtorID = d2.userID AND d1.isConfirm = d2.isConfirm AND d1.isConfirm= 1\n"
-                + " AND d1.userID = ?\n"
-                + " UNION\n"
-                + " SELECT *\n"
-                + " FROM debtors d\n"
+        String sql = "SELECT * FROM"
+                + " (SELECT d1.*"
+                + " FROM debtors d1 INNER JOIN debtors d2"
+                + " ON d1.userID = d2.debtorID AND d1.debtorID = d2.userID AND d1.isConfirm = d2.isConfirm AND d1.isConfirm= 1"
+                + " AND d1.userID = ?"
+                + " UNION"
+                + " SELECT *"
+                + " FROM debtors d"
                 + " WHERE d.userID = ? AND isConfirm = 1 AND debtorID = 0) AS TB ";
 
         if (keyword != null && !keyword.isEmpty()) {
-            sql += "AND partnerName LIKE ? ";
+            sql += " WHERE TB.partnerName LIKE ? ";
         }
 
         // Thêm điều kiện ORDER BY dựa trên giá trị của các dropdown

@@ -150,7 +150,7 @@ public class DaoDebt_Details {
 
     public ArrayList<Debt_Details> sortHistoryList(int index, int debtId, String sortStatus, String sortAmount, String sortCreateDate) {
         ArrayList<Debt_Details> historyList = new ArrayList<>();
-        String sql = "select * from debt_detail where debtorID = ? AND isConfirm = 1 ";
+        String sql = "select * from debt_detail where debtorID = ? ";
         if (sortStatus != null && !sortStatus.isEmpty()) {
             switch (sortStatus) {
                 case "Debit":
@@ -227,7 +227,7 @@ public class DaoDebt_Details {
 
     public int totalDebtDetailAfterFilter(int deptID, String sortStatus, String sortAmount, String sortCreateDate) {
         int count = 0;
-        String sql = "SELECT COUNT(*) FROM debt_detail WHERE debtorID = ? AND isConfirm = 1 ";
+        String sql = "SELECT COUNT(*) FROM debt_detail WHERE debtorID = ? ";
 
         if (sortStatus != null && !sortStatus.isEmpty()) {
             switch (sortStatus) {
@@ -371,10 +371,12 @@ public class DaoDebt_Details {
 
     public static void main(String[] args) {
         DaoDebt_Details dao = new DaoDebt_Details();
-        ArrayList<Debt_Details> list = dao.sortHistoryList(1, 62, "Debit", "", "sortByCreateDateDesc");
-        for (Debt_Details debt_Details : list) {
-            System.out.println(debt_Details);
-        }
-        System.out.println(dao.totalDebtDetailAfterFilter(62, "Credit", null, null));
+//        ArrayList<Debt_Details> list = dao.sortHistoryList(1, 62, "Debit", "", "sortByCreateDateDesc");
+//        for (Debt_Details debt_Details : list) {
+//            System.out.println(debt_Details);
+//        }
+//        System.out.println(dao.totalDebtDetailAfterFilter(62, "Credit", null, null));
+        Debt_Details dd = dao.findDebtDetailByID(194);
+        System.out.println(dd);
     }
 }

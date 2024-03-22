@@ -113,32 +113,112 @@
                 </div>
                 <div class="w3-col s8 w3-bar">
                     <span>Welcome<strong> <br> User: ${sessionScope.user.fullName}</strong></span><br>
-                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-bell" aria-hidden="true"></button>
-                    <div id="dropdown-setting" class="dropdown-menu">
-                        <%
-                        ResultSet rs = (ResultSet)request.getAttribute("rs_noti");
-                        if (rs != null) {
-                        while (rs.next()) {
-                        String messageType = rs.getString("messageType");
+                    <button class="w3-bar-item w3-button" data-toggle="dropdown" aria-expanded="false" ><i class="fa fa-bell" aria-hidden="true"></i></button>
+                    <div id="dropdown-setting" class="dropdown-menu"
+                         style="position: fixed;
+                         will-change: transform;
+                         top: 0px;
+                         left: 0px;
+                         width: 290px;
+                         transform: translate3d(12px, 25px, 0px);"
+                         >                       
+                        <%                            
+                            ResultSet rs = (ResultSet) request.getAttribute("rs_noti");
+                            if (rs != null) {
+                                while (rs.next()) {
+                                    String messageType = rs.getString("messageType");
                         %>
-                        <a class="dropdown-item" href="#">
-                            <div class="notification-list">
-                                <div class="notification-list_content">
-                                    <div class="notification-list_img">
-                                        <img src="https://i.imgur.com/CtAQDCP.jpg">
-                                    </div>
-                                    <div class="notification-list_detail">
-                                        <p><b><%=rs.getString("userName")%></b> reacted to your post</p>
-                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
-                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
-                                    </div>
+                        <div class="notification-list">
+                            <div class="notification-list_content">
+                                <div class="notification-list_img">
+                                    <img src="https://i.imgur.com/CtAQDCP.jpg">
                                 </div>
-                                <div class="notification-list_feature-img">
-                                    <a href="MessControl?service=deleteMess&messID=<%=rs.getString("unoID")%>"><i class="fa fa-trash" aria-hidden="true"></i>
-                                    </a>
+                                <div class="notification-list_detail">
+                                    <%if ("Debtors".equals(messageType)) {%>
+                                    <a href="DebtController?service=updateDebt&index=1&debtID=<%=rs.getString("note")%>">
+                                        <p><b><%=rs.getString("messageType")%></b></p>
+                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p></a>
+                                    <input type="hidden" id="note" value="<%=rs.getString("note")%>">
+                                    <%if (rs.getInt("DebtConfirm") == 0) {%>
+                                    <button onclick="confirmAction(document.getElementById('note').value, '<%=rs.getString("messageType")%>', '<%=rs.getString("unoID")%>')">Confirm</button>
+                                    <%}%>
+                                    <script>
+                                        function confirmAction(note, messageType, unoID) {
+                                            var confirmed = confirm("Are you sure you want to confirm this action?");
+                                            var note = document.getElementById('note').value;
+                                            if (confirmed) {
+                                                // Send AJAX request to update the status to 1 in the controller
+                                                var xhr = new XMLHttpRequest();
+                                                xhr.open("GET", "DebtController?service=confirmDebtor&note=" + encodeURIComponent(note) + "&messageType=Debtors", true);
+                                                xhr.onreadystatechange = function () {
+                                                    if (xhr.readyState == 4) {
+                                                        console.log("Requested URL: ", xhr.responseURL); // Log the requested URL
+                                                        console.log("XHR Status: ", xhr.status); // Log the status of the AJAX request
+                                                        if (xhr.status == 200) {
+                                                            // Do something if the update is successful
+                                                            console.log("Update successful");
+                                                            var button = document.querySelector("button[onclick*='" + messageType + "']");
+                                                            button.style.display = "none"; // Hide the button
+                                                        } else {
+                                                            console.log("Update failed");
+                                                        }
+                                                    }
+                                                };
+                                                xhr.send();
+                                            } else {
+                                                // Send AJAX request to delete the notification in the controller
+                                                var xhrDelete = new XMLHttpRequest();
+                                                xhrDelete.open("GET", "#" + encodeURIComponent(unoID), true);
+                                                xhrDelete.onreadystatechange = function () {
+                                                    if (xhrDelete.readyState == 4) {
+                                                        console.log("Requested URL: ", xhrDelete.responseURL); // Log the requested URL
+                                                        console.log("XHR Status: ", xhrDelete.status); // Log the status of the AJAX request
+                                                        if (xhrDelete.status == 200) {
+                                                            // Do something if the delete is successful
+                                                            console.log("Notification deleted successfully");
+                                                        } else {
+                                                            console.log("Delete failed");
+                                                        }
+                                                    }
+                                                };
+                                                xhrDelete.send();
+                                            }
+                                        }
+                                    </script>
+                                    <%} else if ("Debt".equals(messageType)) {%>
+                                    <a href="BillController?service=confirmBill&id=<%=rs.getString("note")%>">
+                                        <p><b><%=rs.getString("messageType")%></b></p>
+                                        <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                        <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p></a>                                 
+                                        <%} else {%>
+                                    <p><b><%=rs.getString("messageType")%></b></p>
+                                    <p class="mess_content"><%=rs.getString("messageContent")%></p>
+                                    <p class="text-muted"><small><%=rs.getString("timeSend")%> ago</small></p>
+                                    <%}%>
                                 </div>
                             </div>
-                        </a>
+                            <div class="notification-list_feature-img">
+                                <button onclick="deleteAction('<%=rs.getString("unoID")%>')"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                                <script>
+                                    function deleteAction(unoID) {
+                                        var confirmed = confirm("Are you sure you want to delete this notification?");
+                                        if (confirmed) {
+                                            // Send AJAX request to update the status to 1 in the controller
+                                            var xhr = new XMLHttpRequest();
+                                            xhr.open("GET", "MessControl?service=deleteMess&messID=" + unoID, true);
+                                            xhr.onreadystatechange = function () {
+                                                if (xhr.readyState == 4 && xhr.status == 200) {
+                                                    // Do something if the update is successful
+                                                    console.log("Status updated successfully");
+                                                }
+                                            };
+                                            xhr.send();
+                                        }
+                                    }
+                                </script>
+                            </div>
+                        </div>
                         <%}}%>
                     </div>
 
@@ -164,16 +244,7 @@
                 </c:if>
                 <a href="ForgotPassword?service=changePassword" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Change Password</a>
                 <a href="userControlURL?service=deleteUser" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  Delete Account</a>
-                <button class="w3-bar-item w3-button w3-padding" data-toggle="dropdown" aria-expanded="false" type="submit" name="submit"><i class="fa fa-history fa-fw"></i> History</button>
-                <div id="dropdown-setting" class="dropdown-menu">
-                    <a class="dropdown-item" href="userControlURL?service=updateUser">User: ${sessionScope.user.fullName}</a>
-                    <c:if test="${sessionScope.user.isAdmin == 1}">
-                        <a class="dropdown-item" href="admin">Admin Control</a>
-                    </c:if>
-                    <a class="dropdown-item" href="ForgotPassword?service=changePassword">Change Password</a>
-                    <a class="dropdown-item" href="Feedback.jsp">Send feedback</a>
-                    <a class="dropdown-item" href="Logout">Logout</a>
-                </div>
+
                 <br><br>
                 <br><br>
                 <br><br>
@@ -279,7 +350,7 @@
                             <!-- Trường ẩn để chứa giá trị keyword -->
                             <input type="hidden" name="keyword" value="${keyword}">
                         </form>
-
+                        
                         <c:forEach items="${list}" var="o">
                             <tr>
                                 <td class="ellipsis">${o.debtID}</td>
@@ -396,10 +467,10 @@
                                                         <table class="w3-table w3-striped w3-bordered w3-border w3-hoverable w3-white">
                                                             <thead>
                                                                 <tr>
-                                                                    <!--<th>ID</th>-->
                                                                     <th>Type</th>
                                                                     <th>Amount</th>
                                                                     <th>Created Date</th>
+                                                                    <th>Status</th>
                                                                     <th>Description</th>
                                                                     <th>Action</th>
                                                                 </tr>
@@ -425,6 +496,7 @@
                                                                             <option value="sortByCreateDateDesc" ${sortCreateDate == "sortByCreateDateDesc" ? "selected" : ""}>Latest creation date</option>
                                                                             <option value="sortByCreateDateAsc" ${sortCreateDate == "sortByCreateDateAsc" ? "selected" : ""}>Oldest creation date</option>
                                                                         </select></td>
+                                                                    <td></td>
                                                                     <td></td>
                                                                     <td>
                                                                         <button type="button" onclick="clearFilter()" class="btn btn-secondary">Clear Filter</button></td>
@@ -506,10 +578,10 @@
                                                             <c:forEach items="${listt}" var="o">
 
                                                                 <tr>
-                                                                    <!--<td>${o.deptRepayId}</td>-->
                                                                     <td>${o.status == 1 ? "Debit" : "Credit"}</td>
                                                                     <td>${String.format("%,.0f", o.amount)} VND</td>
                                                                     <td>${o.createdDate}</td>
+                                                                    <td>${o.isConfirm == 1 ? "Confirmed" : "Processing"}</td>
                                                                     <td>${o.description}</td>
                                                                     <td>
                                                                         <div>
