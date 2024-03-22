@@ -69,9 +69,9 @@ public class AdminControl extends HttpServlet {
         if (isAdmin == 1 && isDelete == 0) {
             request.getRequestDispatcher("AdminControl.jsp").forward(request, response);
         } else if (isDelete == 1) {
-            request.getRequestDispatcher("Login.jsp").forward(request, response);
+            request.getRequestDispatcher("ErrorPage.jsp").forward(request, response);
         } else {
-            request.getRequestDispatcher("Home.jsp").forward(request, response);
+            request.getRequestDispatcher("ErrorPage.jsp").forward(request, response);
         }
     }
 
