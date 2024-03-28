@@ -76,11 +76,11 @@ public class DaoDebt_Details {
         return n;
     }
 
-    public ArrayList<Debt_Details> selectDebt(int deptID) {
+    public ArrayList<Debt_Details> selectDebt(int debtorID) {
         ArrayList<Debt_Details> list = new ArrayList();
         String query = "SELECT id, type, amount, createdDate, description , isConfirm"
                 + " FROM debt_detail"
-                + " WHERE debtorID = " + deptID;
+                + " WHERE debtorID = " + debtorID;
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(query);
             ResultSet rs = ps.executeQuery();
@@ -102,11 +102,11 @@ public class DaoDebt_Details {
         return list;
     }
 
-    public Debt_Details chooseDebt(int deptID) {
+    public Debt_Details chooseDebt(int debtID) {
         Debt_Details dd = new Debt_Details();
         String query = "SELECT id, type, amount, createdDate, description, isConfirm "
                 + " FROM debt_detail"
-                + " WHERE id = " + deptID;
+                + " WHERE id = " + debtID;
         try {
             PreparedStatement ps = db.getConnection().prepareStatement(query);
             ResultSet rs = ps.executeQuery();
@@ -163,7 +163,9 @@ public class DaoDebt_Details {
                     break;
             }
         }
-        if (sortAmount != null && !sortAmount.isEmpty()) {
+        if ((sortAmount == null || sortAmount.isEmpty()) && (sortCreateDate == null || sortCreateDate.isEmpty())) {
+            sql += " ORDER BY id DESC";
+        } else if (sortAmount != null && !sortAmount.isEmpty()) {
             switch (sortAmount) {
                 case "sortByAmountAsc":
                     sql += " ORDER BY amount ASC";
@@ -303,7 +305,7 @@ public class DaoDebt_Details {
 
         return count;
     }
-    
+
     public Vector<Debt_Details> getAllDebtDetail(String sql) {
         Vector<Debt_Details> vector = new Vector<>();
         try {

@@ -566,11 +566,6 @@
                                                                 </script>
                                                             </div>
 
-                                                            <div class="form-group mt-1">
-                                                                <label class="form-control-placeholder" for="upload">Upload file</label>
-                                                                <input name="uploadFile" type="file" class="form-control">
-                                                            </div>
-
                                                             <p class ="text-danger">${mess2}</p>
                                                             <div style="display: flex; justify-content: center; align-items: center;">
                                                                 <button type="submit" name="submit" value="add" class="mr-1 btn-white-space btn btn-success">

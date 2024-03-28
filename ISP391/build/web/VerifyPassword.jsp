@@ -49,6 +49,7 @@
                                             <input type="text" name="userEnteredCaptcha" id="userEnteredCaptcha" class="form-control" required>                                    
                                         </div>
 
+                                        <p class ="text-danger">${mess}</p>
                                         <div class="col-12">
                                             <div class="d-grid">
                                                 <button class="btn bsb-btn-xl btn-success" type="submit" name="submit" value="delete">Delete</button>

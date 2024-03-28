@@ -172,9 +172,6 @@
                             <th>createdDate</th>
                             <th>updateAt</th>
                             <th>createBy</th>
-                            <th>isBanned</th>
-                            <th>Banned At</th>
-                            <th>Banned By</th>
                             <th>Action</th>
 
                     </thead>
@@ -193,28 +190,16 @@
                                     <td>${o.createdDate}</td>  
                                     <td>${o.updateAt}</td>
                                     <td>${o.createBy}</td>
-                                    <td>${o.isDelete == 1 ? 'Yes' : 'No'}</td>
-                                    <td>${o.deleteAt}</td>
-                                    <td>${o.deleteBy}</td>
 
                                     <td>
-                                        <c:if test="${o.isDelete == 0}">
-                                            <a href="#editEmployeeModal" class="edit" data-toggle="modal"
-                                               data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
-                                               data-address="${o.address}" data-phone="${o.phone}"
-                                               data-is-admin="${o.isAdmin}" >
-                                                <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
-                                            </a>
 
-                                            <a href="#deleteConfirm" class="delete" data-toggle="modal" data-username="${o.userName}" >
-                                                <i class="material-icons" data-toggle="tooltip" title="Ban">&#xE872;</i>
-                                            </a>
+                                        <a href="#editEmployeeModal" class="edit" data-toggle="modal"
+                                           data-user-id="${o.uid}" data-fullname="${o.fullName}" data-username="${o.userName}"
+                                           data-address="${o.address}" data-phone="${o.phone}"
+                                           data-is-admin="${o.isAdmin}" >
+                                            <i class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i>
+                                        </a>
 
-                                        </c:if>                     
-
-                                        <c:if test="${o.isDelete == 1}">
-                                            <a href="#reviveConfirmation" class="revive" data-toggle="modal" data-username="${o.userName}"><i class="material-icons" data-toggle="tooltip" title="UnBan">&#xE5D5;</i></a>
-                                        </c:if>
                                     </td>
                                 </tr>
                             </c:if>

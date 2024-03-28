@@ -508,19 +508,12 @@
                                         <label class="form-control-placeholder" for="amount">Amount</label>
                                         <input name="amount" type="text" class="form-control" value="${String.format('%,.0f', amount)} VND" readonly>
                                     </div>
-                                    <div class="form-group">
-                                        <label class="form-control-placeholder" for="fileName">File Name</label>
-                                        <input name="fileName" type="text" class="form-control" value="${fileName}" readonly>
-                                    </div>
-                                    <div class="form-group">
-                                        <a href="DownloadServlet?id=${deptRepayId}">Download</a>
-                                    </div>
                                 </div>
                                 <div class="bill-footer">  
                                     <a href="BillController?service=HistoryBill&deptId=${deptId}&partnerName=${partnerName}"><button type="button" class="btn btn-secondary">Come Back</button></a>
                                     <% Users user = (Users) session.getAttribute("user"); %>
                                     <%if ( (int)request.getAttribute("cf") == 0 && user.getUid() == (int)request.getAttribute("debtorID")){%>
-                                    <button onclick="confirmAction('${deptRepayId}')">Confirm</button>
+                                    <button class="btn btn-secondary" style="background-color: green" onclick="confirmAction('${deptRepayId}')">Confirm</button>
                                     <%}%>
                                     <script>
                                         function confirmAction(debtDetailID) {

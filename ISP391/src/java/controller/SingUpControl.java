@@ -77,9 +77,8 @@ public class SingUpControl extends HttpServlet {
                         Random random = new Random();
                         String code = String.format("%06d", random.nextInt(999999));
                         String toEmail = email;
-                        String fromEmail = "hungbluebanana@gmail.com";
-                        String passworEmail = "ciyp rkbl awio fkdg";
-
+                        String fromEmail = "botemailcode@gmail.com";
+                        String passworEmail = "qioj cduo nnxa rpxl";
                         try {
                             // config email
                             Properties pr = new Properties();

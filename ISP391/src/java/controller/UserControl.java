@@ -84,16 +84,31 @@ public class UserControl extends HttpServlet {
                 dispatcher.forward(request, response);
 
             } else {
-                String userName = user.getUserName();
-                dao.deleteUser(userName);
-                dispatcher = request.getRequestDispatcher("Login.jsp");
-                dispatcher.forward(request, response);
-            }
-        }
+                String password = request.getParameter("password");
 
+                if (password == "") {
+                    request.setAttribute("mess", "Invalid input. Please fill in all required fields.");
+                    request.getRequestDispatcher("VerifyPassword.jsp").forward(request, response);
+                    return;
+                } else {
+                    String realpw = user.getPassword();
+                    String userName = user.getUserName();
+                    if (password.equals("realpw")) {
+                        int n = dao.deleteUser(userName);
+                        dispatcher = request.getRequestDispatcher("Login.jsp");
+                        dispatcher.forward(request, response);
+                    } else {
+                        request.setAttribute("mess", "Wrong password.");
+                        request.getRequestDispatcher("VerifyPassword.jsp").forward(request, response);
+                    }
+                }
+
+            }
+
+        }
     }
 
-    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
+// <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
      * Handles the HTTP <code>GET</code> method.
      *
