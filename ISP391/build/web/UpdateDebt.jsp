@@ -352,7 +352,7 @@
                             <!-- Trường ẩn để chứa giá trị keyword -->
                             <input type="hidden" name="keyword" value="${keyword}">
                         </form>
-                        
+
                         <c:forEach items="${list}" var="o">
                             <tr>
                                 <td class="ellipsis">${o.debtID}</td>
@@ -489,9 +489,10 @@
 
                                                             <div class="form-group mt-1">
                                                                 <label class="form-control-placeholder" for="Amount">Total Amount</label>
-                                                                <input id="" name="amount" type="text" class="form-control" value="${String.format("%,.0f",totalAmount)}" readonly="">
+                                                                <label class="form-control">${String.format("%,.0f",totalAmount)}</label>
+                                                                <input id="" name="amount" type="hidden" class="form-control" value="${totalAmount}" readonly="">
                                                             </div>
-
+                                                            
                                                             <div class="form-group mt-1">
                                                                 <label class="form-control-placeholder" for="description">Description</label>
                                                                 <input id="" name="description" type="text" class="form-control" value="${description}">

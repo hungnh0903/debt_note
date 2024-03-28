@@ -54,7 +54,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <form action="SignUp" class="signin-form">
+                                <form action="SignUp" method="post" class="signin-form">
                                     <input type="hidden" name="service" value="signup">
                                     <div class="form-group mt-3">
                                         <input name="fullName" type="text" class="form-control" required>
